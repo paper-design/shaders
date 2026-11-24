@@ -50,10 +50,10 @@ export const spiralDef: ShaderDef = {
     {
       name: 'strokeTaper',
       type: 'number',
-      min: 0,
+      min: -1,
       max: 1,
       defaultValue: defaultParams.strokeTaper,
-      description: 'How much the stroke thins away from center (0 = full visibility)',
+      description: 'How much the stroke thins away from center (0 = constant width, negative = thins toward center)',
     },
     {
       name: 'strokeCap',
