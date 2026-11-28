@@ -423,7 +423,9 @@ export class ShaderMount {
   };
 
   /** Sets the provided uniform values into the WebGL program, can be a partial list of uniforms that have changed */
-  private setUniformValues = (updatedUniforms: ShaderMountUniforms) => {
+  private setUniformValues = (updatedUniforms: ShaderMountUniforms): boolean => {
+    let hasChanges = false;
+
     Object.entries(updatedUniforms).forEach(([key, value]) => {
       // Grab the value to use in the uniform cache
       let cacheValue: ShaderMountUniforms[keyof ShaderMountUniforms] | string = value;
@@ -436,6 +438,7 @@ export class ShaderMount {
       if (this.areUniformValuesEqual(this.uniformCache[key], cacheValue)) return;
       // Update the uniform cache if we are still here
       this.uniformCache[key] = cacheValue;
+      hasChanges = true;
 
       const location = this.uniformLocations[key];
       if (!location) {
@@ -500,6 +503,8 @@ export class ShaderMount {
         console.warn(`Unsupported uniform type for ${key}: ${typeof value}`);
       }
     });
+
+    return hasChanges;
   };
 
   /** Gets the current total animation time from 0ms */
@@ -558,10 +563,12 @@ export class ShaderMount {
 
   /** Update the uniforms that are provided by the outside shader, can be a partial set with only the uniforms that have changed */
   public setUniforms = (newUniforms: ShaderMountUniforms): void => {
-    this.setUniformValues(newUniforms);
+    const hasChanges = this.setUniformValues(newUniforms);
     this.providedUniforms = { ...this.providedUniforms, ...newUniforms };
 
-    this.renderUnlessAnimating();
+    if (hasChanges) {
+      this.renderUnlessAnimating();
+    }
   };
 
   /** Render right away only when the rAF loop isn't running */
