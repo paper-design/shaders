@@ -53,7 +53,7 @@ export const spiralDef: ShaderDef = {
       min: 0,
       max: 1,
       defaultValue: defaultParams.strokeTaper,
-      description: 'how much the stroke is loosing width away from center (0 = full visibility)',
+      description: 'How much the stroke thins away from center (0 = constant width)',
     },
     {
       name: 'strokeCap',
@@ -61,7 +61,7 @@ export const spiralDef: ShaderDef = {
       min: 0,
       max: 1,
       defaultValue: defaultParams.strokeCap,
-      description: 'Extra stroke width at the center (needs strokeWidth ≠ 0.5)',
+      description: 'Round cap at the start of the stroke (0 = pointed, 1 = round)',
     },
     {
       name: 'noise',
