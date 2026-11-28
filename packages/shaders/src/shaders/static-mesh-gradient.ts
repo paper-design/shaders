@@ -22,7 +22,7 @@ export const staticMeshGradientMeta = {
  * - u_waveXShift (float): Phase offset applied to the X-axis wave, needs waveX > 0 (0 to 1)
  * - u_waveY (float): Strength of sine wave distortion along Y axis (0 to 1)
  * - u_waveYShift (float): Phase offset applied to the Y-axis wave, needs waveY > 0 (0 to 1)
- * - u_mixing (float): Blending behavior, 0 = hard stripes, 0.5 = smooth, 1 = gradual blend, above 1 colors keep blending toward one average color, below 0 borders get crisper (0 to 1)
+ * - u_mixing (float): Blending behavior, 0 = crispest borders, 1 = nearly one average color (0 to 1)
  * - u_grainMixer (float): Strength of grain distortion applied to shape edges (0 to 1)
  * - u_grainOverlay (float): Post-processing black/white grain overlay (0 to 1)
  *
@@ -117,10 +117,14 @@ void main() {
   float totalWeight = 0.;
   float positionSeed = 25. + .33 * u_positions;
 
-  float mixing = pow(clamp(u_mixing, 0., 1.), .7);
+  float m = clamp(u_mixing, 0., 1.);
+  float mixingValue = m < .2 ? -2. * pow(1. - m / .2, 2.)
+    : m < .75 ? pow((m - .2) / .55, .6)
+    : 1. + 2. * pow((m - .75) / .25, 1.5);
+  float mixing = pow(clamp(mixingValue, 0., 1.), .7);
   float power = mix(2., 1., mixing);
-  float flatten = 1. / pow(max(u_mixing, 1.), 2.);
-  float sharpen = exp2(3. * max(-u_mixing, 0.));
+  float flatten = 1. / pow(max(mixingValue, 1.), 2.);
+  float sharpen = exp2(3. * max(-mixingValue, 0.));
 
   float weights[${ staticMeshGradientMeta.maxColorCount }];
   float maxWeight = 1e-20;

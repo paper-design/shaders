@@ -15,7 +15,7 @@ export const simplexNoiseMeta = {
  * - u_colors (vec4[]): Up to 10 base colors in RGBA
  * - u_colorsCount (float): Number of active colors
  * - u_stepsPerColor (float): Number of extra colors between base colors, 1 = N colors, 2 = 2×N, etc., needs 2+ colors (1 to 10)
- * - u_softness (float): Color transition sharpness, 0 = hard edge, 1 = smooth steps, 2 = steps fully blended into one gradient, needs 2+ colors (0 to 1, soft max 2)
+ * - u_softness (float): Color transition sharpness, 0 = hard edge, 1 = steps fully blended into one gradient, needs 2+ colors (0 to 1)
  *
  * Vertex shader outputs (used in fragment shader):
  * - v_patternUV (vec2): UV coordinates for pattern with global sizing (rotation, scale, offset, etc) applied
@@ -87,7 +87,7 @@ void main() {
     if (i >= int(u_colorsCount)) break;
 
     float localM = clamp(mixer - float(i - 1), 0., 1.);
-    localM = steppedSmooth(localM, steps, .5 * u_softness);
+    localM = steppedSmooth(localM, steps, u_softness);
 
     vec4 c = u_colors[i];
     c.rgb *= c.a;
@@ -99,7 +99,7 @@ void main() {
     if (mixer > (u_colorsCount - 1.)) {
       localM = mixer - (u_colorsCount - 1.);
     }
-    localM = steppedSmooth(localM, steps, .5 * u_softness);
+    localM = steppedSmooth(localM, steps, u_softness);
     vec4 cFst = u_colors[0];
     cFst.rgb *= cFst.a;
     vec4 cLast = u_colors[int(u_colorsCount - 1.)];

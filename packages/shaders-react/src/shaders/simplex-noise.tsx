@@ -36,7 +36,7 @@ export const bubblegumPreset: SimplexNoisePreset = {
     frame: 0,
     colors: ['#ffffff', '#ff9e9e', '#5f57ff', '#00f7ff'],
     stepsPerColor: 1,
-    softness: 1.0,
+    softness: 0.5,
     scale: 1.6,
   },
 };
