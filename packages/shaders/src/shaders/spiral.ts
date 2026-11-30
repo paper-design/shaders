@@ -81,8 +81,13 @@ void main() {
 
   float shape = 2. * abs(stripe - .5);
 
-  vec2 offsetGrad = vec2(dFdx(offset), dFdy(offset));
-  float fw = length(offsetGrad - round(offsetGrad));
+  vec2 uvDx = dFdx(uv);
+  vec2 uvDy = dFdy(uv);
+  float rGrad = max(r, 1e-3);
+  vec2 angleGrad = vec2(uv.x * uvDx.y - uv.y * uvDx.x, uv.x * uvDy.y - uv.y * uvDy.x) / rGrad / rGrad / TWO_PI;
+  float smoothOffset = offset - angle / TWO_PI;
+  vec2 offsetGrad = vec2(dFdx(smoothOffset), dFdy(smoothOffset)) + angleGrad;
+  float fw = length(offsetGrad);
   float pixelSize = fw;
   float softness = u_softness;
 
@@ -107,7 +112,7 @@ void main() {
     float grow = step(shape, capShape);
     pixelSize = mix(pixelSize, mix(distPixel, fw * widthFix, step(1., h)), grow);
     vec2 capGrad = vec2(dFdx(capDist), dFdy(capDist));
-    vec2 strokeGrad = widthFix * (offsetGrad - round(offsetGrad));
+    vec2 strokeGrad = widthFix * offsetGrad;
     float side = clamp(4. * sin(TWO_PI * stripe), -1., 1.);
     float blended = length(mix(capGrad, sign(side) * strokeGrad, h));
     float crossing = length(vec2((1. - h) * length(capGrad), h * length(strokeGrad)));
@@ -131,6 +136,7 @@ void main() {
   float res = mix(edge, edge * edge * (3. - 2. * edge), softness / (softness + pixelSize));
   res *= taperEnd;
   res = mix(res, 1., clamp(1. - width / max(pixelSize, 1e-4), 0., 1.));
+  res = mix(res, clamp(u_strokeWidth, 0., 1.) * clamp(taperFactor, 0., 1.), smoothstep(.3, .7, fw));
 
   vec3 fgColor = u_colorFront.rgb * u_colorFront.a;
   float fgOpacity = u_colorFront.a;
