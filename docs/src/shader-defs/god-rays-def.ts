@@ -42,7 +42,6 @@ export const godRaysDef: ShaderDef = {
       name: 'intensity',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.intensity,
       description: 'Visibility/strength of the rays',
     },
