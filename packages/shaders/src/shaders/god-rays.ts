@@ -104,7 +104,7 @@ void main() {
   float radius = length(shape_uv);
   float spots = 6.5 * abs(u_spotty);
 
-  float intensity = max(4. - 3. * u_intensity, .05);
+  float intensity = u_intensity <= 1. ? 4. - 3. * u_intensity : 1. / u_intensity;
 
   float midSize = 10. * abs(u_midSize);
   float ms_lo = 0.02 * midSize;
