@@ -82,7 +82,6 @@ export const staticRadialGradientDef: ShaderDef = {
       type: 'number',
       min: 0,
       recommendedRange: [0, 40],
-      step: 1,
       defaultValue: defaultParams.distortionFreq,
       description: 'Radial distortion frequency (needs distortion > 0)',
     },

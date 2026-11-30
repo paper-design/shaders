@@ -54,7 +54,6 @@ export const flutedGlassDef: ShaderDef = {
       type: 'number',
       min: 0,
       recommendedRange: [0.01, 1],
-      step: 0.001,
       defaultValue: defaultParams.size,
       description: 'The size of the distortion shape grid',
     },
