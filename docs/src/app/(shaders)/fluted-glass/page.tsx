@@ -12,6 +12,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { flutedGlassDef } from '@/shader-defs/fluted-glass-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -78,7 +79,7 @@ const FlutedGlassWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, ...levaRange(flutedGlassDef, 'scale'), order: 200 },
           shape: {
             value: defaults.shape,
             options: Object.keys(GlassGridShapes) as GlassGridShape[],
@@ -89,31 +90,31 @@ const FlutedGlassWithControls = () => {
             options: Object.keys(GlassDistortionShapes) as GlassDistortionShape[],
             order: 202,
           },
-          size: { value: defaults.size, min: 0.01, max: 1, step: 0.01, order: 203 },
-          highlights: { value: defaults.highlights, min: 0, max: 1, step: 0.01, order: 204 },
-          shadows: { value: defaults.shadows, min: 0, max: 1, step: 0.01, order: 205 },
-          angle: { value: defaults.angle, min: -360, max: 360, step: 1, order: 206 },
-          distortion: { value: defaults.distortion, min: 0, max: 1, step: 0.01, order: 207 },
-          shift: { value: defaults.shift, min: -1, max: 1, step: 0.01, order: 208 },
-          stretch: { value: defaults.stretch, min: 0, max: 1, step: 0.01, order: 209 },
-          blur: { value: defaults.blur, min: 0, max: 1, step: 0.01, order: 210 },
-          edges: { value: defaults.edges, min: 0, max: 1, step: 0.01, order: 211 },
+          size: { value: defaults.size, ...levaRange(flutedGlassDef, 'size'), order: 203 },
+          highlights: { value: defaults.highlights, ...levaRange(flutedGlassDef, 'highlights'), order: 204 },
+          shadows: { value: defaults.shadows, ...levaRange(flutedGlassDef, 'shadows'), order: 205 },
+          angle: { value: defaults.angle, ...levaRange(flutedGlassDef, 'angle', 1), order: 206 },
+          distortion: { value: defaults.distortion, ...levaRange(flutedGlassDef, 'distortion'), order: 207 },
+          shift: { value: defaults.shift, ...levaRange(flutedGlassDef, 'shift'), order: 208 },
+          stretch: { value: defaults.stretch, ...levaRange(flutedGlassDef, 'stretch'), order: 209 },
+          blur: { value: defaults.blur, ...levaRange(flutedGlassDef, 'blur'), order: 210 },
+          edges: { value: defaults.edges, ...levaRange(flutedGlassDef, 'edges'), order: 211 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 212 },
-          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 213 },
+          grainMixer: { value: defaults.grainMixer, ...levaRange(flutedGlassDef, 'grainMixer'), order: 212 },
+          grainOverlay: { value: defaults.grainOverlay, ...levaRange(flutedGlassDef, 'grainOverlay'), order: 213 },
         },
         { order: 300 }
       ),
       Margin: folder(
         {
-          marginLeft: { value: defaults.marginLeft, min: 0, max: 1, step: 0.01, order: 214 },
-          marginRight: { value: defaults.marginRight, min: 0, max: 1, step: 0.01, order: 215 },
-          marginTop: { value: defaults.marginTop, min: 0, max: 1, step: 0.01, order: 216 },
-          marginBottom: { value: defaults.marginBottom, min: 0, max: 1, step: 0.01, order: 217 },
+          marginLeft: { value: defaults.marginLeft, ...levaRange(flutedGlassDef, 'marginLeft'), order: 214 },
+          marginRight: { value: defaults.marginRight, ...levaRange(flutedGlassDef, 'marginRight'), order: 215 },
+          marginTop: { value: defaults.marginTop, ...levaRange(flutedGlassDef, 'marginTop'), order: 216 },
+          marginBottom: { value: defaults.marginBottom, ...levaRange(flutedGlassDef, 'marginBottom'), order: 217 },
         },
         { order: 400 }
       ),

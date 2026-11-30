@@ -9,6 +9,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { swirlDef } from '@/shader-defs/swirl-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,23 +26,23 @@ const SwirlWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, min: -10, max: 10, step: 0.01, order: 200 },
-          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
-          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 202 },
-          bandCount: { value: defaults.bandCount, min: 0, max: 15, step: 1, order: 203 },
-          twist: { value: defaults.twist, min: 0, max: 1, step: 0.01, order: 204 },
-          proportion: { value: defaults.proportion, min: 0, max: 1, step: 0.01, order: 205 },
-          center: { value: defaults.center, min: 0, max: 1, step: 0.01, order: 206 },
-          noise: { value: defaults.noise, min: 0, max: 1, step: 0.01, order: 207 },
-          noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 2, step: 0.01, order: 208 },
+          speed: { value: defaults.speed, ...levaRange(swirlDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(swirlDef, 'scale'), order: 201 },
+          softness: { value: defaults.softness, ...levaRange(swirlDef, 'softness'), order: 202 },
+          bandCount: { value: defaults.bandCount, ...levaRange(swirlDef, 'bandCount'), order: 203 },
+          twist: { value: defaults.twist, ...levaRange(swirlDef, 'twist'), order: 204 },
+          proportion: { value: defaults.proportion, ...levaRange(swirlDef, 'proportion'), order: 205 },
+          center: { value: defaults.center, ...levaRange(swirlDef, 'center'), order: 206 },
+          noise: { value: defaults.noise, ...levaRange(swirlDef, 'noise'), order: 207 },
+          noiseFrequency: { value: defaults.noiseFrequency, ...levaRange(swirlDef, 'noiseFrequency'), order: 208 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 209 },
-          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 210 },
-          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 211 },
+          offsetX: { value: defaults.offsetX, ...levaRange(swirlDef, 'offsetX'), order: 209 },
+          offsetY: { value: defaults.offsetY, ...levaRange(swirlDef, 'offsetY'), order: 210 },
+          rotation: { value: defaults.rotation, ...levaRange(swirlDef, 'rotation', 1), order: 211 },
         },
         { order: 300 }
       ),

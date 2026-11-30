@@ -11,6 +11,7 @@ import { ShaderDetails } from '@/components/shader-details';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { heatmapDef } from '@/shader-defs/heatmap-def';
+import { levaRange } from '@/helpers/leva-range';
 import { useColors } from '@/helpers/use-colors';
 import { levaImageButton } from '@/helpers/leva-image-button';
 
@@ -68,21 +69,21 @@ const HeatmapWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, min: 0, max: 5, step: 0.01, order: 200 },
-          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
-          angle: { value: defaults.angle, min: -360, max: 360, step: 1, order: 202 },
-          noise: { value: defaults.noise, min: 0, max: 1, step: 0.01, order: 203 },
-          innerGlow: { value: defaults.innerGlow, min: 0, max: 1, step: 0.01, order: 204 },
-          outerGlow: { value: defaults.outerGlow, min: 0, max: 1, step: 0.01, order: 205 },
-          contour: { value: defaults.contour, min: 0, max: 1, step: 0.001, order: 206 },
+          speed: { value: defaults.speed, ...levaRange(heatmapDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(heatmapDef, 'scale'), order: 201 },
+          angle: { value: defaults.angle, ...levaRange(heatmapDef, 'angle', 1), order: 202 },
+          noise: { value: defaults.noise, ...levaRange(heatmapDef, 'noise'), order: 203 },
+          innerGlow: { value: defaults.innerGlow, ...levaRange(heatmapDef, 'innerGlow'), order: 204 },
+          outerGlow: { value: defaults.outerGlow, ...levaRange(heatmapDef, 'outerGlow'), order: 205 },
+          contour: { value: defaults.contour, ...levaRange(heatmapDef, 'contour'), order: 206 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 207 },
-          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 208 },
-          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 209 },
+          rotation: { value: defaults.rotation, ...levaRange(heatmapDef, 'rotation', 1), order: 207 },
+          offsetX: { value: defaults.offsetX, ...levaRange(heatmapDef, 'offsetX'), order: 208 },
+          offsetY: { value: defaults.offsetY, ...levaRange(heatmapDef, 'offsetY'), order: 209 },
         },
         { order: 300 }
       ),

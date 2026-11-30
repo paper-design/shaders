@@ -10,6 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { smokeRingDef } from '@/shader-defs/smoke-ring-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -26,17 +27,15 @@ const SmokeRingWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, min: -10, max: 10, step: 0.01, order: 200 },
-          scale: { value: defaults.scale, min: 0.01, max: 2, step: 0.01, order: 201 },
-          thickness: { value: defaults.thickness, min: 0, max: 1, step: 0.01, order: 202 },
-          radius: { value: defaults.radius, min: 0, max: 1, step: 0.01, order: 203 },
-          innerShape: { value: defaults.innerShape, min: 0, max: 2, step: 0.01, order: 204 },
-          noiseScale: { value: defaults.noiseScale, min: 0, max: 5, step: 0.01, order: 205 },
+          speed: { value: defaults.speed, ...levaRange(smokeRingDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(smokeRingDef, 'scale'), order: 201 },
+          thickness: { value: defaults.thickness, ...levaRange(smokeRingDef, 'thickness'), order: 202 },
+          radius: { value: defaults.radius, ...levaRange(smokeRingDef, 'radius'), order: 203 },
+          innerShape: { value: defaults.innerShape, ...levaRange(smokeRingDef, 'innerShape'), order: 204 },
+          noiseScale: { value: defaults.noiseScale, ...levaRange(smokeRingDef, 'noiseScale'), order: 205 },
           noiseIterations: {
             value: defaults.noiseIterations,
-            min: 1,
-            max: smokeRingMeta.maxNoiseIterations,
-            step: 1,
+            ...levaRange(smokeRingDef, 'noiseIterations'),
             order: 206,
           },
         },
@@ -44,9 +43,9 @@ const SmokeRingWithControls = () => {
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 207 },
-          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 208 },
-          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 209 },
+          offsetX: { value: defaults.offsetX, ...levaRange(smokeRingDef, 'offsetX'), order: 207 },
+          offsetY: { value: defaults.offsetY, ...levaRange(smokeRingDef, 'offsetY'), order: 208 },
+          rotation: { value: defaults.rotation, ...levaRange(smokeRingDef, 'rotation', 1), order: 209 },
         },
         { order: 300 }
       ),

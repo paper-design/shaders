@@ -5,11 +5,12 @@ import { useControls, button, folder } from 'leva';
 import { setParamsSafe, useResetLevaParams } from '@/helpers/use-reset-leva-params';
 import { usePresetHighlight } from '@/helpers/use-preset-highlight';
 import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
-import { ShaderFit, lensDistortionMeta } from '@paper-design/shaders';
+import { ShaderFit } from '@paper-design/shaders';
 import { levaImageButton } from '@/helpers/leva-image-button';
 import { useState, useEffect, useCallback } from 'react';
 import { ShaderDetails } from '@/components/shader-details';
 import { lensDistortionDef } from '@/shader-defs/lens-distortion-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -68,30 +69,42 @@ const LensDistortionWithControls = () => {
     return {
       Parameters: folder(
         {
-          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
-          spread: { value: defaults.spread, min: 0, max: 1, step: 0.01, order: 201 },
-          bias: { value: defaults.bias, min: -1, max: 1, step: 0.01, order: 202 },
-          angle: { value: defaults.angle, min: -360, max: 360, step: 1, order: 203 },
-          perspective: { value: defaults.perspective, min: 0, max: 1, step: 0.01, order: 204 },
-          count: { value: defaults.count, min: 2, max: lensDistortionMeta.maxSamples, step: 1, order: 205 },
-          dispersion: { value: defaults.dispersion, min: 0, max: 1, step: 0.01, order: 206 },
-          dispersionShift: { value: defaults.dispersionShift, min: -1, max: 1, step: 0.01, order: 207 },
-          dispersionColor: { value: defaults.dispersionColor, min: 0, max: 1, step: 0.01, order: 208 },
-          focusCenter: { value: defaults.focusCenter, min: 0, max: 1, step: 0.01, order: 209 },
-          focusEdges: { value: defaults.focusEdges, min: 0, max: 1, step: 0.01, order: 210 },
-          swirl: { value: defaults.swirl, min: -1, max: 1, step: 0.01, order: 211 },
-          noise: { value: defaults.noise, min: 0, max: 1, step: 0.01, order: 212 },
-          noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 1, step: 0.01, order: 213 },
-          noiseOffset: { value: defaults.noiseOffset, min: 0, max: 1, step: 0.01, order: 214 },
-          lensBulge: { value: defaults.lensBulge, min: -1, max: 1, step: 0.01, order: 215 },
-          lensCircle: { value: defaults.lensCircle, min: 0, max: 1, step: 0.01, order: 216 },
+          scale: { value: defaults.scale, ...levaRange(lensDistortionDef, 'scale'), order: 200 },
+          spread: { value: defaults.spread, ...levaRange(lensDistortionDef, 'spread'), order: 201 },
+          bias: { value: defaults.bias, ...levaRange(lensDistortionDef, 'bias'), order: 202 },
+          angle: { value: defaults.angle, ...levaRange(lensDistortionDef, 'angle', 1), order: 203 },
+          perspective: { value: defaults.perspective, ...levaRange(lensDistortionDef, 'perspective'), order: 204 },
+          count: { value: defaults.count, ...levaRange(lensDistortionDef, 'count'), order: 205 },
+          dispersion: { value: defaults.dispersion, ...levaRange(lensDistortionDef, 'dispersion'), order: 206 },
+          dispersionShift: {
+            value: defaults.dispersionShift,
+            ...levaRange(lensDistortionDef, 'dispersionShift'),
+            order: 207,
+          },
+          dispersionColor: {
+            value: defaults.dispersionColor,
+            ...levaRange(lensDistortionDef, 'dispersionColor'),
+            order: 208,
+          },
+          focusCenter: { value: defaults.focusCenter, ...levaRange(lensDistortionDef, 'focusCenter'), order: 209 },
+          focusEdges: { value: defaults.focusEdges, ...levaRange(lensDistortionDef, 'focusEdges'), order: 210 },
+          swirl: { value: defaults.swirl, ...levaRange(lensDistortionDef, 'swirl'), order: 211 },
+          noise: { value: defaults.noise, ...levaRange(lensDistortionDef, 'noise'), order: 212 },
+          noiseFrequency: {
+            value: defaults.noiseFrequency,
+            ...levaRange(lensDistortionDef, 'noiseFrequency'),
+            order: 213,
+          },
+          noiseOffset: { value: defaults.noiseOffset, ...levaRange(lensDistortionDef, 'noiseOffset'), order: 214 },
+          lensBulge: { value: defaults.lensBulge, ...levaRange(lensDistortionDef, 'lensBulge'), order: 215 },
+          lensCircle: { value: defaults.lensCircle, ...levaRange(lensDistortionDef, 'lensCircle'), order: 216 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 217 },
-          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 218 },
+          grainMixer: { value: defaults.grainMixer, ...levaRange(lensDistortionDef, 'grainMixer'), order: 217 },
+          grainOverlay: { value: defaults.grainOverlay, ...levaRange(lensDistortionDef, 'grainOverlay'), order: 218 },
         },
         { order: 300 }
       ),
@@ -104,8 +117,8 @@ const LensDistortionWithControls = () => {
       ImageOptions: folder(
         {
           fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
-          imageX: { value: defaults.imageX, min: -1, max: 1, step: 0.01, order: 201 },
-          imageY: { value: defaults.imageY, min: -1, max: 1, step: 0.01, order: 202 },
+          imageX: { value: defaults.imageX, ...levaRange(lensDistortionDef, 'imageX'), order: 201 },
+          imageY: { value: defaults.imageY, ...levaRange(lensDistortionDef, 'imageY'), order: 202 },
         },
         { order: 1 }
       ),

@@ -17,6 +17,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { halftoneDotsDef } from '@/shader-defs/halftone-dots-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -82,7 +83,7 @@ const HalftoneDotsWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, ...levaRange(halftoneDotsDef, 'scale'), order: 200 },
           type: {
             value: defaults.type,
             options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
@@ -95,17 +96,17 @@ const HalftoneDotsWithControls = () => {
             options: Object.keys(HalftoneDotsGrids) as HalftoneDotsGrid[],
             order: 204,
           },
-          size: { value: defaults.size, min: 0.01, max: 1, step: 0.01, order: 205 },
-          radius: { value: defaults.radius, min: 0, max: 2, step: 0.01, order: 206 },
-          contrast: { value: defaults.contrast, min: 0, max: 1, step: 0.01, order: 207 },
+          size: { value: defaults.size, ...levaRange(halftoneDotsDef, 'size'), order: 205 },
+          radius: { value: defaults.radius, ...levaRange(halftoneDotsDef, 'radius'), order: 206 },
+          contrast: { value: defaults.contrast, ...levaRange(halftoneDotsDef, 'contrast'), order: 207 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 208 },
-          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 209 },
-          grainSize: { value: defaults.grainSize, min: 0, max: 1, step: 0.01, order: 210 },
+          grainMixer: { value: defaults.grainMixer, ...levaRange(halftoneDotsDef, 'grainMixer'), order: 208 },
+          grainOverlay: { value: defaults.grainOverlay, ...levaRange(halftoneDotsDef, 'grainOverlay'), order: 209 },
+          grainSize: { value: defaults.grainSize, ...levaRange(halftoneDotsDef, 'grainSize'), order: 210 },
         },
         { order: 300 }
       ),

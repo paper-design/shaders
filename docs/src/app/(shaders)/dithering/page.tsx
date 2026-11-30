@@ -10,6 +10,7 @@ import { DitheringShape, DitheringShapes, DitheringType, DitheringTypes } from '
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { ditheringDef } from '@/shader-defs/dithering-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -33,19 +34,19 @@ const DitheringWithControls = () => {
       ),
       Parameters: folder(
         {
-          speed: { value: defaults.speed, min: 0, max: 5, step: 0.01, order: 200 },
-          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
+          speed: { value: defaults.speed, ...levaRange(ditheringDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(ditheringDef, 'scale'), order: 201 },
           type: { value: defaults.type, options: Object.keys(DitheringTypes) as DitheringType[], order: 202 },
           shape: { value: defaults.shape, options: Object.keys(DitheringShapes) as DitheringShape[], order: 203 },
-          size: { value: defaults.size, min: 0.1, max: 120, step: 0.1, order: 204 },
+          size: { value: defaults.size, ...levaRange(ditheringDef, 'size', 0.1), order: 204 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 205 },
-          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 206 },
-          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 207 },
+          offsetX: { value: defaults.offsetX, ...levaRange(ditheringDef, 'offsetX'), order: 205 },
+          offsetY: { value: defaults.offsetY, ...levaRange(ditheringDef, 'offsetY'), order: 206 },
+          rotation: { value: defaults.rotation, ...levaRange(ditheringDef, 'rotation', 1), order: 207 },
         },
         { order: 300 }
       ),

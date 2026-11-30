@@ -5,12 +5,13 @@ import { useControls, button, folder } from 'leva';
 import { setParamsSafe, useResetLevaParams } from '@/helpers/use-reset-leva-params';
 import { usePresetHighlight } from '@/helpers/use-preset-highlight';
 import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
-import { ShaderFit, paperTextureMeta } from '@paper-design/shaders';
+import { ShaderFit } from '@paper-design/shaders';
 import { levaImageButton, levaDeleteImageButton } from '@/helpers/leva-image-button';
 import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { paperTextureDef } from '@/shader-defs/paper-texture-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -77,43 +78,41 @@ const PaperTextureWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
-          seed: { value: defaults.seed, min: 0, step: 1, max: 1000, order: 201 },
-          angle: { value: defaults.angle, min: -360, max: 360, step: 1, order: 202 },
-          roughness: { value: defaults.roughness, min: 0, max: 1, step: 0.01, order: 203 },
-          roughnessSize: { value: defaults.roughnessSize, min: 0, max: 1, step: 0.01, order: 204 },
-          roughnessRows: { value: defaults.roughnessRows, min: 0, max: 1, step: 0.01, order: 205 },
-          fiber: { value: defaults.fiber, min: 0, max: 1, step: 0.01, order: 206 },
-          fiberSize: { value: defaults.fiberSize, min: 0, max: 1, step: 0.01, order: 207 },
-          drops: { value: defaults.drops, min: 0, max: 1, step: 0.01, order: 208 },
+          scale: { value: defaults.scale, ...levaRange(paperTextureDef, 'scale'), order: 200 },
+          seed: { value: defaults.seed, ...levaRange(paperTextureDef, 'seed', 1), order: 201 },
+          angle: { value: defaults.angle, ...levaRange(paperTextureDef, 'angle', 1), order: 202 },
+          roughness: { value: defaults.roughness, ...levaRange(paperTextureDef, 'roughness'), order: 203 },
+          roughnessSize: { value: defaults.roughnessSize, ...levaRange(paperTextureDef, 'roughnessSize'), order: 204 },
+          roughnessRows: { value: defaults.roughnessRows, ...levaRange(paperTextureDef, 'roughnessRows'), order: 205 },
+          fiber: { value: defaults.fiber, ...levaRange(paperTextureDef, 'fiber'), order: 206 },
+          fiberSize: { value: defaults.fiberSize, ...levaRange(paperTextureDef, 'fiberSize'), order: 207 },
+          drops: { value: defaults.drops, ...levaRange(paperTextureDef, 'drops'), order: 208 },
         },
         { order: 200 }
       ),
       Folds: folder(
         {
-          folds: { value: defaults.folds, min: 0, max: 1, step: 0.01, order: 209 },
-          foldSizeX: { value: defaults.foldSizeX, min: 0, max: 1, step: 0.01, order: 210 },
-          foldSizeY: { value: defaults.foldSizeY, min: 0, max: 1, step: 0.01, order: 211 },
-          foldOffsetX: { value: defaults.foldOffsetX, min: 0, max: 1, step: 0.01, order: 212 },
-          foldOffsetY: { value: defaults.foldOffsetY, min: 0, max: 1, step: 0.01, order: 213 },
+          folds: { value: defaults.folds, ...levaRange(paperTextureDef, 'folds'), order: 209 },
+          foldSizeX: { value: defaults.foldSizeX, ...levaRange(paperTextureDef, 'foldSizeX'), order: 210 },
+          foldSizeY: { value: defaults.foldSizeY, ...levaRange(paperTextureDef, 'foldSizeY'), order: 211 },
+          foldOffsetX: { value: defaults.foldOffsetX, ...levaRange(paperTextureDef, 'foldOffsetX'), order: 212 },
+          foldOffsetY: { value: defaults.foldOffsetY, ...levaRange(paperTextureDef, 'foldOffsetY'), order: 213 },
         },
         { order: 300 }
       ),
       Wrinkles: folder(
         {
-          wrinkles: { value: defaults.wrinkles, min: 0, max: 1, step: 0.01, order: 214 },
-          wrinkleSize: { value: defaults.wrinkleSize, min: 0, max: 1, step: 0.01, order: 215 },
+          wrinkles: { value: defaults.wrinkles, ...levaRange(paperTextureDef, 'wrinkles'), order: 214 },
+          wrinkleSize: { value: defaults.wrinkleSize, ...levaRange(paperTextureDef, 'wrinkleSize'), order: 215 },
         },
         { order: 400 }
       ),
       Crumples: folder(
         {
-          crumples: { value: defaults.crumples, min: 0, max: 1, step: 0.01, order: 216 },
+          crumples: { value: defaults.crumples, ...levaRange(paperTextureDef, 'crumples'), order: 216 },
           crumpleCount: {
             value: defaults.crumpleCount,
-            min: 2,
-            max: paperTextureMeta.maxCrumpleCount,
-            step: 1,
+            ...levaRange(paperTextureDef, 'crumpleCount'),
             order: 217,
           },
         },
@@ -130,8 +129,8 @@ const PaperTextureWithControls = () => {
         {
           fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
           clip: { value: defaults.clip, order: 201 },
-          distortion: { value: defaults.distortion, min: -1, max: 1, step: 0.01, order: 202 },
-          blending: { value: defaults.blending, min: 0, max: 1, step: 0.01, order: 203 },
+          distortion: { value: defaults.distortion, ...levaRange(paperTextureDef, 'distortion'), order: 202 },
+          blending: { value: defaults.blending, ...levaRange(paperTextureDef, 'blending'), order: 203 },
         },
         { order: 1 }
       ),

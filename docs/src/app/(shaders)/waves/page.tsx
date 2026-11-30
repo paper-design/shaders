@@ -9,6 +9,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { wavesDef } from '@/shader-defs/waves-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -26,19 +27,19 @@ const WavesWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 200 },
-          frequency: { value: defaults.frequency, min: 0, max: 2, step: 0.01, order: 201 },
-          amplitude: { value: defaults.amplitude, min: 0, max: 10, step: 0.01, order: 202 },
-          spacing: { value: defaults.spacing, min: 0, max: 10, step: 0.01, order: 203 },
-          proportion: { value: defaults.proportion, min: 0, max: 1, step: 0.01, order: 204 },
-          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 205 },
-          shape: { value: defaults.shape, min: 0, max: 3, step: 0.01, order: 206 },
+          scale: { value: defaults.scale, ...levaRange(wavesDef, 'scale'), order: 200 },
+          frequency: { value: defaults.frequency, ...levaRange(wavesDef, 'frequency'), order: 201 },
+          amplitude: { value: defaults.amplitude, ...levaRange(wavesDef, 'amplitude'), order: 202 },
+          spacing: { value: defaults.spacing, ...levaRange(wavesDef, 'spacing'), order: 203 },
+          proportion: { value: defaults.proportion, ...levaRange(wavesDef, 'proportion'), order: 204 },
+          softness: { value: defaults.softness, ...levaRange(wavesDef, 'softness'), order: 205 },
+          shape: { value: defaults.shape, ...levaRange(wavesDef, 'shape'), order: 206 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 207 },
+          rotation: { value: defaults.rotation, ...levaRange(wavesDef, 'rotation', 1), order: 207 },
         },
         { order: 300 }
       ),

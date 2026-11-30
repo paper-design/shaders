@@ -9,6 +9,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { dotGridDef } from '@/shader-defs/dot-grid-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -32,18 +33,18 @@ const DotGridWithControls = () => {
             options: Object.keys(DotGridShapes) as DotGridShape[],
             order: 200,
           },
-          size: { value: defaults.size, min: 0, max: 100, step: 0.1, order: 201 },
-          gapX: { value: defaults.gapX, min: 0, max: 1000, step: 1, order: 202 },
-          gapY: { value: defaults.gapY, min: 0, max: 1000, step: 1, order: 203 },
-          strokeWidth: { value: defaults.strokeWidth, min: 0, max: 100, step: 0.1, order: 204 },
-          sizeRange: { value: defaults.sizeRange, min: 0, max: 1, step: 0.01, order: 205 },
-          opacityRange: { value: defaults.opacityRange, min: 0, max: 1, step: 0.01, order: 206 },
+          size: { value: defaults.size, ...levaRange(dotGridDef, 'size', 0.1), order: 201 },
+          gapX: { value: defaults.gapX, ...levaRange(dotGridDef, 'gapX', 1), order: 202 },
+          gapY: { value: defaults.gapY, ...levaRange(dotGridDef, 'gapY', 1), order: 203 },
+          strokeWidth: { value: defaults.strokeWidth, ...levaRange(dotGridDef, 'strokeWidth', 0.1), order: 204 },
+          sizeRange: { value: defaults.sizeRange, ...levaRange(dotGridDef, 'sizeRange'), order: 205 },
+          opacityRange: { value: defaults.opacityRange, ...levaRange(dotGridDef, 'opacityRange'), order: 206 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 207 },
+          rotation: { value: defaults.rotation, ...levaRange(dotGridDef, 'rotation', 1), order: 207 },
         },
         { order: 300 }
       ),

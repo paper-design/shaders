@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { halftoneCmykDef } from '@/shader-defs/halftone-cmyk-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -79,42 +80,42 @@ const HalftoneCmykWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, ...levaRange(halftoneCmykDef, 'scale'), order: 200 },
           type: {
             value: defaults.type,
             options: Object.keys(HalftoneCmykTypes) as HalftoneCmykType[],
             order: 201,
           },
-          size: { value: defaults.size, min: 0.01, max: 1, step: 0.01, order: 202 },
-          gridNoise: { value: defaults.gridNoise, min: 0, max: 1, step: 0.01, order: 203 },
-          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 204 },
-          contrast: { value: defaults.contrast, min: 0, max: 2, step: 0.01, order: 205 },
+          size: { value: defaults.size, ...levaRange(halftoneCmykDef, 'size'), order: 202 },
+          gridNoise: { value: defaults.gridNoise, ...levaRange(halftoneCmykDef, 'gridNoise'), order: 203 },
+          softness: { value: defaults.softness, ...levaRange(halftoneCmykDef, 'softness'), order: 204 },
+          contrast: { value: defaults.contrast, ...levaRange(halftoneCmykDef, 'contrast'), order: 205 },
         },
         { order: 200 }
       ),
       Gain: folder(
         {
-          gainC: { value: defaults.gainC, min: -1, max: 1, step: 0.01, order: 206 },
-          gainM: { value: defaults.gainM, min: -1, max: 1, step: 0.01, order: 207 },
-          gainY: { value: defaults.gainY, min: -1, max: 1, step: 0.01, order: 208 },
-          gainK: { value: defaults.gainK, min: -1, max: 1, step: 0.01, order: 209 },
+          gainC: { value: defaults.gainC, ...levaRange(halftoneCmykDef, 'gainC'), order: 206 },
+          gainM: { value: defaults.gainM, ...levaRange(halftoneCmykDef, 'gainM'), order: 207 },
+          gainY: { value: defaults.gainY, ...levaRange(halftoneCmykDef, 'gainY'), order: 208 },
+          gainK: { value: defaults.gainK, ...levaRange(halftoneCmykDef, 'gainK'), order: 209 },
         },
         { order: 300 }
       ),
       Flood: folder(
         {
-          floodC: { value: defaults.floodC, min: 0, max: 1, step: 0.01, order: 210 },
-          floodM: { value: defaults.floodM, min: 0, max: 1, step: 0.01, order: 211 },
-          floodY: { value: defaults.floodY, min: 0, max: 1, step: 0.01, order: 212 },
-          floodK: { value: defaults.floodK, min: 0, max: 1, step: 0.01, order: 213 },
+          floodC: { value: defaults.floodC, ...levaRange(halftoneCmykDef, 'floodC'), order: 210 },
+          floodM: { value: defaults.floodM, ...levaRange(halftoneCmykDef, 'floodM'), order: 211 },
+          floodY: { value: defaults.floodY, ...levaRange(halftoneCmykDef, 'floodY'), order: 212 },
+          floodK: { value: defaults.floodK, ...levaRange(halftoneCmykDef, 'floodK'), order: 213 },
         },
         { order: 400 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 214 },
-          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 215 },
-          grainSize: { value: defaults.grainSize, min: 0, max: 1, step: 0.01, order: 216 },
+          grainMixer: { value: defaults.grainMixer, ...levaRange(halftoneCmykDef, 'grainMixer'), order: 214 },
+          grainOverlay: { value: defaults.grainOverlay, ...levaRange(halftoneCmykDef, 'grainOverlay'), order: 215 },
+          grainSize: { value: defaults.grainSize, ...levaRange(halftoneCmykDef, 'grainSize'), order: 216 },
         },
         { order: 500 }
       ),
