@@ -52,8 +52,8 @@ export const dotOrbitDef: ShaderDef = {
     {
       name: 'spreading',
       type: 'number',
-      min: 0,
-      max: 1,
+      min: -2,
+      max: 2,
       defaultValue: defaultParams.spreading,
       description: 'Maximum orbit distance (dots are static at spreading = 0)',
     },

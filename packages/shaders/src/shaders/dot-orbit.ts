@@ -19,7 +19,7 @@ export const dotOrbitMeta = {
  * - u_stepsPerColor (float): Number of extra colors between base colors, 1 = N colors, 2 = 2×N, etc., needs 2+ colors (1 to 4)
  * - u_size (float): Dot radius relative to cell size (0 to 1)
  * - u_sizeRange (float): Random variation in shape size, 0 = uniform, higher = random up to base size (0 to 1)
- * - u_spreading (float): Maximum orbit distance around cell center, dots are static at 0 (0 to 1)
+ * - u_spreading (float): Maximum orbit distance around cell center, dots are static at 0 (-2 to 2)
  * - u_noiseTexture (sampler2D): Pre-computed randomizer source texture
  *
  * Vertex shader outputs (used in fragment shader):
