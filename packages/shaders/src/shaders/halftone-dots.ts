@@ -216,9 +216,7 @@ void main() {
   }
 
   float cellsPerSide = mix(300., 7., pow(u_size, .7));
-  if (u_size < 0.) {
-    cellsPerSide = 300. * (1. - u_size);
-  } else if (u_size > 1.) {
+  if (u_size > 1.) {
     cellsPerSide = 7. / u_size;
   }
   cellsPerSide /= stepMultiplier;

@@ -216,9 +216,7 @@ void main() {
   vec2 uv = v_imageUV;
 
   float cellsPerSide = mix(400.0, 7.0, pow(u_size, 0.7));
-  if (u_size < 0.) {
-    cellsPerSide = 400. * (1. - u_size);
-  } else if (u_size > 1.) {
+  if (u_size > 1.) {
     cellsPerSide = 7. / u_size;
   }
   float cellSizeY = 1.0 / cellsPerSide;
@@ -326,17 +324,19 @@ void main() {
   opacity += shape;
   opacity = clamp(opacity, 0., 1.);
 
-  float grainOverlay = mix(noiseValues.g, noiseValues.b, .5);
-  grainOverlay = pow(grainOverlay, 1.3);
+  if (u_grainOverlay > 0.) {
+    float grainOverlay = mix(noiseValues.g, noiseValues.b, .5);
+    grainOverlay = pow(grainOverlay, 1.3);
 
-  float grainOverlayV = grainOverlay * 2. - 1.;
-  vec3 grainOverlayColor = vec3(step(0., grainOverlayV));
-  float grainOverlayStrength = (u_grainOverlay <= 1. ? u_grainOverlay : sqrt(u_grainOverlay)) * abs(grainOverlayV);
-  grainOverlayStrength = pow(grainOverlayStrength, .8);
-  color = mix(color, grainOverlayColor, min(1., .5 * grainOverlayStrength));
+    float grainOverlayV = grainOverlay * 2. - 1.;
+    vec3 grainOverlayColor = vec3(step(0., grainOverlayV));
+    float grainOverlayStrength = (u_grainOverlay <= 1. ? u_grainOverlay : sqrt(u_grainOverlay)) * abs(grainOverlayV);
+    grainOverlayStrength = pow(grainOverlayStrength, .8);
+    color = mix(color, grainOverlayColor, min(1., .5 * grainOverlayStrength));
 
-  opacity += .5 * grainOverlayStrength;
-  opacity = clamp(opacity, 0., 1.);
+    opacity += .5 * grainOverlayStrength;
+    opacity = clamp(opacity, 0., 1.);
+  }
 
   fragColor = vec4(color, opacity);
 }
