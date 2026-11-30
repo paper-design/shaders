@@ -23,12 +23,17 @@ const DotOrbitWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 4, step: 1, order: 200 },
-      size: { value: defaults.size, min: 0, max: 1, order: 201 },
-      sizeRange: { value: defaults.sizeRange, min: 0, max: 1, order: 202 },
-      spreading: { value: defaults.spreading, min: 0, max: 1, order: 203 },
-      speed: { value: defaults.speed, min: 0, max: 20, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 10, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
+          size: { value: defaults.size, min: 0, max: 1, step: 0.01, order: 202 },
+          sizeRange: { value: defaults.sizeRange, min: 0, max: 1, step: 0.01, order: 203 },
+          spreading: { value: defaults.spreading, min: 0, max: 1, step: 0.01, order: 204 },
+          stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 4, step: 1, order: 205 },
+        },
+        { order: 200 }
+      ),
     };
   }, [colors.length]);
 

@@ -10,11 +10,6 @@ export const imageDitheringDef: ShaderDef = {
     'A dithering image filter with support for 4 dithering modes and multiple color palettes (2-color, 3-color, and multicolor options, using either predefined colors or colors sampled from the original image).',
   params: [
     {
-      name: 'image',
-      type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
-    },
-    {
       name: 'colorBack',
       type: 'string',
       defaultValue: defaultParams.colorBack,
@@ -33,7 +28,20 @@ export const imageDitheringDef: ShaderDef = {
       type: 'string',
       defaultValue: defaultParams.colorHighlight,
       isColor: true,
-      description: 'The secondary foreground color (set it same as colorFront to get a classic 2-color dithering), needs originalColors off',
+      description:
+        'The secondary foreground color (set it same as colorFront to get a classic 2-color dithering), needs originalColors off',
+    },
+    {
+      name: 'image',
+      type: 'HTMLImageElement | string',
+      description: 'The image to use for the effect',
+    },
+    {
+      name: 'type',
+      type: 'enum',
+      defaultValue: defaultParams.type,
+      description: 'Dithering type',
+      options: ['random', '2x2', '4x4', '8x8'],
     },
     {
       name: 'originalColors',
@@ -50,17 +58,9 @@ export const imageDitheringDef: ShaderDef = {
       options: ['true', 'false'],
     },
     {
-      name: 'type',
-      type: 'enum',
-      defaultValue: defaultParams.type,
-      description: 'Dithering type',
-      options: ['random', '2x2', '4x4', '8x8'],
-    },
-    {
       name: 'size',
       type: 'number',
-      min: 0.5,
-      max: 20,
+      min: 0,
       defaultValue: defaultParams.size,
       description: 'Pixel size of dithering grid; linked to the screen space, not to the image box',
     },

@@ -25,17 +25,27 @@ const GodRaysWithControls = () => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       colorBloom: { value: toHsla(defaults.colorBloom), order: 101 },
-      bloom: { value: defaults.bloom, min: 0, max: 1, order: 200 },
-      intensity: { value: defaults.intensity, min: 0, max: 1, order: 201 },
-      density: { value: defaults.density, min: 0, max: 1, order: 204 },
-      spotty: { value: defaults.spotty, min: 0, max: 1, order: 205 },
-      midSize: { value: defaults.midSize, min: 0, max: 1, order: 206 },
-      midIntensity: { value: defaults.midIntensity, min: 0, max: 1, order: 207 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: -10, max: 10, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
+          intensity: { value: defaults.intensity, min: 0, max: 1, step: 0.01, order: 202 },
+          density: { value: defaults.density, min: 0, max: 1, step: 0.01, order: 203 },
+          spotty: { value: defaults.spotty, min: 0, max: 1, step: 0.01, order: 204 },
+          midSize: { value: defaults.midSize, min: 0, max: 10, step: 0.01, order: 205 },
+          midIntensity: { value: defaults.midIntensity, min: 0, max: 1, step: 0.01, order: 206 },
+          bloom: { value: defaults.bloom, min: 0, max: 1, step: 0.01, order: 207 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 208 },
+          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 209 },
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 210 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

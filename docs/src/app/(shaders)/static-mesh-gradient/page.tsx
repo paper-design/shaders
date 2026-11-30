@@ -22,18 +22,33 @@ const StaticMeshGradientWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      positions: { value: defaults.positions, min: 0, max: 100, order: 200 },
-      waveX: { value: defaults.waveX, min: 0, max: 1, order: 201 },
-      waveXShift: { value: defaults.waveXShift, min: 0, max: 1, order: 202 },
-      waveY: { value: defaults.waveY, min: 0, max: 1, order: 203 },
-      waveYShift: { value: defaults.waveYShift, min: 0, max: 1, order: 204 },
-      mixing: { value: defaults.mixing, min: 0, max: 1, order: 205 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 206 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 207 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 300 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 301 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 302 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 303 },
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 200 },
+          positions: { value: defaults.positions, min: 0, max: 100, step: 0.1, order: 201 },
+          waveX: { value: defaults.waveX, min: 0, max: 1, step: 0.01, order: 202 },
+          waveXShift: { value: defaults.waveXShift, min: 0, max: 1, step: 0.01, order: 203 },
+          waveY: { value: defaults.waveY, min: 0, max: 1, step: 0.01, order: 204 },
+          waveYShift: { value: defaults.waveYShift, min: 0, max: 1, step: 0.01, order: 205 },
+          mixing: { value: defaults.mixing, min: 0, max: 1, step: 0.01, order: 206 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 207 },
+          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 208 },
+        },
+        { order: 300 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 209 },
+          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 210 },
+          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 211 },
+        },
+        { order: 400 }
+      ),
     };
   }, [colors.length]);
 

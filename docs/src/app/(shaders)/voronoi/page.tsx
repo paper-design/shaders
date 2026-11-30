@@ -25,13 +25,23 @@ const VoronoiWithControls = () => {
     return {
       colorGlow: { value: toHsla(defaults.colorGlow), order: 100 },
       colorGap: { value: toHsla(defaults.colorGap), order: 101 },
-      stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 3, step: 1, order: 200 },
-      distortion: { value: defaults.distortion, min: 0, max: 0.5, order: 201 },
-      gap: { value: defaults.gap, min: 0, max: 0.1, order: 202 },
-      glow: { value: defaults.glow, min: 0, max: 1, order: 203 },
-      speed: { value: defaults.speed, min: 0, max: 1, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 10, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 201 },
+          stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 5, step: 1, order: 202 },
+          glow: { value: defaults.glow, min: 0, max: 1, step: 0.01, order: 203 },
+          gap: { value: defaults.gap, min: 0, max: 0.1, step: 0.001, order: 204 },
+          distortion: { value: defaults.distortion, min: 0, max: 0.5, step: 0.01, order: 205 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 206 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

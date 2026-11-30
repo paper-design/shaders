@@ -24,13 +24,6 @@ export const ditheringDef: ShaderDef = {
       description: 'The foreground (ink) color',
     },
     {
-      name: 'shape',
-      type: 'enum',
-      defaultValue: defaultParams.shape,
-      description: 'Shape pattern type',
-      options: ['simplex', 'warp', 'dots', 'wave', 'ripple', 'swirl', 'sphere'],
-    },
-    {
       name: 'type',
       type: 'enum',
       defaultValue: defaultParams.type,
@@ -38,10 +31,16 @@ export const ditheringDef: ShaderDef = {
       options: ['random', '2x2', '4x4', '8x8'],
     },
     {
+      name: 'shape',
+      type: 'enum',
+      defaultValue: defaultParams.shape,
+      description: 'Shape pattern type',
+      options: ['simplex', 'warp', 'dots', 'wave', 'ripple', 'swirl', 'sphere'],
+    },
+    {
       name: 'size',
       type: 'number',
-      min: 1,
-      max: 20,
+      min: 0,
       defaultValue: defaultParams.size,
       description: 'Pixel size of dithering grid',
     },

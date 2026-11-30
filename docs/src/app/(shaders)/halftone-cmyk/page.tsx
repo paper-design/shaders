@@ -67,38 +67,68 @@ const HalftoneCmykWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorC: { value: toHsla(defaults.colorC), order: 101 },
-      colorM: { value: toHsla(defaults.colorM), order: 102 },
-      colorY: { value: toHsla(defaults.colorY), order: 103 },
-      colorK: { value: toHsla(defaults.colorK), order: 104 },
-      size: { value: defaults.size, min: 0, max: 1, step: 0.01, order: 120 },
-      gridNoise: { value: defaults.gridNoise, min: 0, max: 1, step: 0.01, order: 121 },
-      type: {
-        value: defaults.type,
-        options: Object.keys(HalftoneCmykTypes) as HalftoneCmykType[],
-        order: 123,
-      },
-      softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 124 },
-      contrast: { value: defaults.contrast, min: 0, max: 2, step: 0.01, order: 130 },
-      floodC: { value: defaults.floodC, min: 0, max: 1, step: 0.01, order: 210 },
-      floodM: { value: defaults.floodM, min: 0, max: 1, step: 0.01, order: 211 },
-      floodY: { value: defaults.floodY, min: 0, max: 1, step: 0.01, order: 212 },
-      floodK: { value: defaults.floodK, min: 0, max: 1, step: 0.01, order: 213 },
-      gainC: { value: defaults.gainC, min: -1, max: 1, step: 0.01, order: 200 },
-      gainM: { value: defaults.gainM, min: -1, max: 1, step: 0.01, order: 201 },
-      gainY: { value: defaults.gainY, min: -1, max: 1, step: 0.01, order: 202 },
-      gainK: { value: defaults.gainK, min: -1, max: 1, step: 0.01, order: 203 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 350 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 351 },
-      grainSize: { value: defaults.grainSize, min: 0, max: 1, order: 350 },
-       scale: { value: defaults.scale, min: 0.1, max: 4, order: 420 },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 450 },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorC: { value: toHsla(defaults.colorC), order: 101 },
+          colorM: { value: toHsla(defaults.colorM), order: 102 },
+          colorY: { value: toHsla(defaults.colorY), order: 103 },
+          colorK: { value: toHsla(defaults.colorK), order: 104 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
+          type: {
+            value: defaults.type,
+            options: Object.keys(HalftoneCmykTypes) as HalftoneCmykType[],
+            order: 201,
+          },
+          size: { value: defaults.size, min: 0.01, max: 1, step: 0.01, order: 202 },
+          gridNoise: { value: defaults.gridNoise, min: 0, max: 1, step: 0.01, order: 203 },
+          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 204 },
+          contrast: { value: defaults.contrast, min: 0, max: 2, step: 0.01, order: 205 },
+        },
+        { order: 200 }
+      ),
+      Gain: folder(
+        {
+          gainC: { value: defaults.gainC, min: -1, max: 1, step: 0.01, order: 206 },
+          gainM: { value: defaults.gainM, min: -1, max: 1, step: 0.01, order: 207 },
+          gainY: { value: defaults.gainY, min: -1, max: 1, step: 0.01, order: 208 },
+          gainK: { value: defaults.gainK, min: -1, max: 1, step: 0.01, order: 209 },
+        },
+        { order: 300 }
+      ),
+      Flood: folder(
+        {
+          floodC: { value: defaults.floodC, min: 0, max: 1, step: 0.01, order: 210 },
+          floodM: { value: defaults.floodM, min: 0, max: 1, step: 0.01, order: 211 },
+          floodY: { value: defaults.floodY, min: 0, max: 1, step: 0.01, order: 212 },
+          floodK: { value: defaults.floodK, min: 0, max: 1, step: 0.01, order: 213 },
+        },
+        { order: 400 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 214 },
+          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 215 },
+          grainSize: { value: defaults.grainSize, min: 0, max: 1, step: 0.01, order: 216 },
+        },
+        { order: 500 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
         { order: 0 }
+      ),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+        },
+        { order: 1 }
       ),
       Presets: folder(presets, { order: -1 }),
     };
@@ -116,7 +146,7 @@ const HalftoneCmykWithControls = () => {
       <ShaderContainer shaderDef={halftoneCmykDef} currentParams={params}>
         <HalftoneCmyk onClick={handleClick} {...params} image={image} />
       </ShaderContainer>
-      <div onClick={handleClick} className="text-current/70 mx-auto mb-48 mt-16 w-fit select-none text-base">
+      <div onClick={handleClick} className="mx-auto mt-16 mb-48 w-fit text-base text-current/70 select-none">
         Click to change the sample image
       </div>
       <ShaderDetails shaderDef={halftoneCmykDef} currentParams={params} />

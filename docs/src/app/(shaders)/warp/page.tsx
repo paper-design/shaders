@@ -22,16 +22,26 @@ const WarpWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      proportion: { value: defaults.proportion, min: 0, max: 1, order: 100 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 101 },
-      distortion: { value: defaults.distortion, min: 0, max: 1, order: 102 },
-      swirl: { value: defaults.swirl, min: 0, max: 1, order: 103 },
-      swirlIterations: { value: defaults.swirlIterations, min: 2, max: 20, step: 1, order: 104 },
-      shape: { value: defaults.shape, options: Object.keys(WarpPatterns) as WarpPattern[], order: 105 },
-      shapeScale: { value: defaults.shapeScale, min: 0, max: 1, order: 106 },
-      speed: { value: defaults.speed, min: 0, max: 20, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 20, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 201 },
+          shape: { value: defaults.shape, options: Object.keys(WarpPatterns) as WarpPattern[], order: 202 },
+          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 203 },
+          proportion: { value: defaults.proportion, min: 0, max: 1, step: 0.01, order: 204 },
+          swirl: { value: defaults.swirl, min: 0, max: 2, step: 0.01, order: 205 },
+          swirlIterations: { value: defaults.swirlIterations, min: 1, max: 20, step: 1, order: 206 },
+          distortion: { value: defaults.distortion, min: 0, max: 2, step: 0.01, order: 207 },
+          shapeScale: { value: defaults.shapeScale, min: 0, max: 2, step: 0.01, order: 208 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 209 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

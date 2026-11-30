@@ -9,11 +9,6 @@ export const halftoneDotsDef: ShaderDef = {
   description: 'A halftone-dot image filter featuring customizable grids, color palettes, and dot styles',
   params: [
     {
-      name: 'image',
-      type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
-    },
-    {
       name: 'colorBack',
       type: 'string',
       defaultValue: defaultParams.colorBack,
@@ -28,11 +23,9 @@ export const halftoneDotsDef: ShaderDef = {
       description: 'Foreground color (needs originalColors off)',
     },
     {
-      name: 'originalColors',
-      type: 'boolean',
-      defaultValue: defaultParams.originalColors,
-      description: 'Use the sampled image’s original colors instead of colorFront',
-      options: ['true', 'false'],
+      name: 'image',
+      type: 'HTMLImageElement | string',
+      description: 'The image to use for the effect',
     },
     {
       name: 'type',
@@ -40,6 +33,13 @@ export const halftoneDotsDef: ShaderDef = {
       defaultValue: defaultParams.type,
       description: 'Dot style',
       options: ['classic', 'gooey', 'holes', 'soft'],
+    },
+    {
+      name: 'originalColors',
+      type: 'boolean',
+      defaultValue: defaultParams.originalColors,
+      description: 'Use the sampled image’s original colors instead of colorFront',
+      options: ['true', 'false'],
     },
     {
       name: 'inverted',
@@ -59,7 +59,6 @@ export const halftoneDotsDef: ShaderDef = {
       name: 'size',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.size,
       description: 'Grid size relative to the image box',
     },
@@ -67,7 +66,6 @@ export const halftoneDotsDef: ShaderDef = {
       name: 'radius',
       type: 'number',
       min: 0,
-      max: 2,
       defaultValue: defaultParams.radius,
       description: 'Maximum dot size (relative to the grid cell)',
     },
@@ -75,7 +73,6 @@ export const halftoneDotsDef: ShaderDef = {
       name: 'contrast',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.contrast,
       description:
         'Contrast applied to the sampled image (at 0 the luminance is flat, so all the dots get equal size and the image content is lost; with originalColors on the dots still take their color from the image)',
@@ -84,7 +81,6 @@ export const halftoneDotsDef: ShaderDef = {
       name: 'grainMixer',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.grainMixer,
       description: 'Strength of grain distortion applied to shape edges',
     },
@@ -92,7 +88,6 @@ export const halftoneDotsDef: ShaderDef = {
       name: 'grainOverlay',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.grainOverlay,
       description: 'Post-processing b/w grain overlay',
     },
@@ -100,9 +95,9 @@ export const halftoneDotsDef: ShaderDef = {
       name: 'grainSize',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.grainSize,
-      description: 'The scale applied to both grain distortion and grain overlay (needs grainMixer or grainOverlay > 0)',
+      description:
+        'The scale applied to both grain distortion and grain overlay (needs grainMixer or grainOverlay > 0)',
     },
     ...staticImageCommonParams,
   ],

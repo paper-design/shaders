@@ -22,15 +22,30 @@ const MeshGradientWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      distortion: { value: defaults.distortion, min: 0, max: 1, order: 200 },
-      swirl: { value: defaults.swirl, min: 0, max: 1, order: 201 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 202 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 203 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 5, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 201 },
+          distortion: { value: defaults.distortion, min: 0, max: 1, step: 0.01, order: 202 },
+          swirl: { value: defaults.swirl, min: 0, max: 1, step: 0.01, order: 203 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 204 },
+          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 205 },
+        },
+        { order: 300 }
+      ),
+      Transform: folder(
+        {
+          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 206 },
+          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 207 },
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 208 },
+        },
+        { order: 400 }
+      ),
     };
   }, [colors.length]);
 

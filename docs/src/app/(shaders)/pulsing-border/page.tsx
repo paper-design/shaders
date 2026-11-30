@@ -23,37 +23,51 @@ const PulsingBorderWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      roundness: { value: defaults.roundness, min: 0, max: 1, order: 200 },
-      thickness: { value: defaults.thickness, min: 0, max: 1, order: 201 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 202 },
-      aspectRatio: {
-        value: defaults.aspectRatio,
-        options: Object.keys(PulsingBorderAspectRatios) as PulsingBorderAspectRatio[],
-        order: 204,
-      },
-      intensity: { value: defaults.intensity, min: 0, max: 1, order: 205 },
-      bloom: { value: defaults.bloom, min: 0, max: 1, order: 206 },
-      spots: {
-        value: defaults.spots,
-        min: 1,
-        max: pulsingBorderMeta.maxSpots,
-        step: 1,
-        order: 207,
-      },
-      spotSize: { value: defaults.spotSize, min: 0, max: 1, order: 206 },
-      pulse: { value: defaults.pulse, min: 0, max: 1, order: 207 },
-      smoke: { value: defaults.smoke, min: 0, max: 1, order: 208 },
-      smokeSize: { value: defaults.smokeSize, min: 0, max: 1, order: 209 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
-      // margin: { value: defaults.margin, min: 0, max: 1, order: 403 },
-      marginLeft: { value: defaults.marginLeft, min: 0, max: 1, order: 403 },
-      marginRight: { value: defaults.marginRight, min: 0, max: 1, order: 403 },
-      marginTop: { value: defaults.marginTop, min: 0, max: 1, order: 403 },
-      marginBottom: { value: defaults.marginBottom, min: 0, max: 1, order: 403 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 5, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 2, step: 0.01, order: 201 },
+          aspectRatio: {
+            value: defaults.aspectRatio,
+            options: Object.keys(PulsingBorderAspectRatios) as PulsingBorderAspectRatio[],
+            order: 202,
+          },
+          roundness: { value: defaults.roundness, min: 0, max: 1, step: 0.01, order: 203 },
+          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 204 },
+          thickness: { value: defaults.thickness, min: 0, max: 1, step: 0.01, order: 205 },
+          intensity: { value: defaults.intensity, min: 0, max: 1, step: 0.01, order: 206 },
+          bloom: { value: defaults.bloom, min: 0, max: 1, step: 0.01, order: 207 },
+          spots: {
+            value: defaults.spots,
+            min: 1,
+            max: pulsingBorderMeta.maxSpots,
+            step: 1,
+            order: 208,
+          },
+          spotSize: { value: defaults.spotSize, min: 0, max: 1, step: 0.01, order: 209 },
+          pulse: { value: defaults.pulse, min: 0, max: 1, step: 0.01, order: 210 },
+          smoke: { value: defaults.smoke, min: 0, max: 1, step: 0.01, order: 211 },
+          smokeSize: { value: defaults.smokeSize, min: 0, max: 1, step: 0.01, order: 212 },
+        },
+        { order: 200 }
+      ),
+      Margins: folder(
+        {
+          marginLeft: { value: defaults.marginLeft, min: 0, max: 1, step: 0.01, order: 213 },
+          marginRight: { value: defaults.marginRight, min: 0, max: 1, step: 0.01, order: 214 },
+          marginTop: { value: defaults.marginTop, min: 0, max: 1, step: 0.01, order: 215 },
+          marginBottom: { value: defaults.marginBottom, min: 0, max: 1, step: 0.01, order: 216 },
+        },
+        { order: 300 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 217 },
+          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 218 },
+          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 219 },
+        },
+        { order: 400 }
+      ),
     };
   }, [colors.length]);
 

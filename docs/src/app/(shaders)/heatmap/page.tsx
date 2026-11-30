@@ -65,17 +65,27 @@ const HeatmapWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 102 },
-      contour: { value: defaults.contour, min: 0, max: 1, order: 103 },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 104 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 105 },
-      innerGlow: { value: defaults.innerGlow, min: 0, max: 1, order: 106 },
-      outerGlow: { value: defaults.outerGlow, min: 0, max: 1, order: 107 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 5, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
+          angle: { value: defaults.angle, min: -360, max: 360, step: 1, order: 202 },
+          noise: { value: defaults.noise, min: 0, max: 1, step: 0.01, order: 203 },
+          innerGlow: { value: defaults.innerGlow, min: 0, max: 1, step: 0.01, order: 204 },
+          outerGlow: { value: defaults.outerGlow, min: 0, max: 1, step: 0.01, order: 205 },
+          contour: { value: defaults.contour, min: 0, max: 1, step: 0.001, order: 206 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 207 },
+          offsetX: { value: defaults.offsetX, min: -1, max: 1, step: 0.01, order: 208 },
+          offsetY: { value: defaults.offsetY, min: -1, max: 1, step: 0.01, order: 209 },
+        },
+        { order: 300 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton((img?: HTMLImageElement) => setImage(img ?? '')),

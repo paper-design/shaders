@@ -17,16 +17,31 @@ const { worldWidth, worldHeight, ...defaults } = wavesPresets[0].params;
 const WavesWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorFront: { value: toHsla(defaults.colorFront), order: 101 },
-      frequency: { value: defaults.frequency, min: 0, max: 2, order: 300 },
-      amplitude: { value: defaults.amplitude, min: 0, max: 1, order: 301 },
-      spacing: { value: defaults.spacing, min: 0, max: 2, order: 302 },
-      proportion: { value: defaults.proportion, min: 0, max: 1, order: 303 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 304 },
-      shape: { value: defaults.shape, min: 0, max: 3, order: 350 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 400 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 401 },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorFront: { value: toHsla(defaults.colorFront), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 200 },
+          frequency: { value: defaults.frequency, min: 0, max: 2, step: 0.01, order: 201 },
+          amplitude: { value: defaults.amplitude, min: 0, max: 10, step: 0.01, order: 202 },
+          spacing: { value: defaults.spacing, min: 0, max: 10, step: 0.01, order: 203 },
+          proportion: { value: defaults.proportion, min: 0, max: 1, step: 0.01, order: 204 },
+          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 205 },
+          shape: { value: defaults.shape, min: 0, max: 3, step: 0.01, order: 206 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 207 },
+        },
+        { order: 300 }
+      ),
     };
   });
 

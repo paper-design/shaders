@@ -24,16 +24,6 @@ export const dotOrbitDef: ShaderDef = {
       description: 'Background color',
     },
     {
-      name: 'stepsPerColor',
-      type: 'number',
-      min: 1,
-      max: 4,
-      step: 1,
-      defaultValue: defaultParams.stepsPerColor,
-      description:
-        'Number of extra colors between base colors (1 = N color palette, 2 = 2×N color palette, 3 = 3×N color palette, etc), needs 2+ colors',
-    },
-    {
       name: 'size',
       type: 'number',
       min: 0,
@@ -45,7 +35,6 @@ export const dotOrbitDef: ShaderDef = {
       name: 'sizeRange',
       type: 'number',
       min: 0,
-      max: 1,
       defaultValue: defaultParams.sizeRange,
       description: 'Random variation in shape size (0 = uniform size, higher = random value up to base size)',
     },
@@ -56,6 +45,16 @@ export const dotOrbitDef: ShaderDef = {
       max: 2,
       defaultValue: defaultParams.spreading,
       description: 'Maximum orbit distance (dots are static at spreading = 0)',
+    },
+    {
+      name: 'stepsPerColor',
+      type: 'number',
+      min: 1,
+      max: 4,
+      step: 1,
+      defaultValue: defaultParams.stepsPerColor,
+      description:
+        'Number of extra colors between base colors (1 = N color palette, 2 = 2×N color palette, 3 = 3×N color palette, etc), needs 2+ colors',
     },
     ...animatedCommonParams,
   ],

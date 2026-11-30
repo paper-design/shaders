@@ -66,33 +66,48 @@ const LensDistortionWithControls = () => {
       ])
     );
     return {
-      spread: { value: defaults.spread, min: 0, max: 1, order: 100 },
-      bias: { value: defaults.bias, min: -1, max: 1, order: 101 },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 102 },
-      perspective: { value: defaults.perspective, min: 0, max: 1, order: 103 },
-      count: { value: defaults.count, min: 2, max: lensDistortionMeta.maxSamples, step: 1, order: 104 },
-      dispersion: { value: defaults.dispersion, min: 0, max: 1, order: 105 },
-      dispersionShift: { value: defaults.dispersionShift, min: -1, max: 1, order: 106 },
-      dispersionColor: { value: defaults.dispersionColor, min: 0, max: 1, order: 107 },
-      focusCenter: { value: defaults.focusCenter, min: 0, max: 1, order: 204 },
-      focusEdges: { value: defaults.focusEdges, min: 0, max: 1, order: 205 },
-      swirl: { value: defaults.swirl, min: -1, max: 1, order: 280 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 300 },
-      noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 1, order: 301 },
-      noiseOffset: { value: defaults.noiseOffset, min: 0, max: 1, order: 302 },
-      lensBulge: { value: defaults.lensBulge, min: -1, max: 1, order: 400 },
-      lensCircle: { value: defaults.lensCircle, min: 0, max: 1, order: 402 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 409 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 410 },
-      imageX: { value: defaults.imageX, min: -1, max: 1, order: 411 },
-      imageY: { value: defaults.imageY, min: -1, max: 1, order: 412 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 450 },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 451 },
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
+          spread: { value: defaults.spread, min: 0, max: 1, step: 0.01, order: 201 },
+          bias: { value: defaults.bias, min: -1, max: 1, step: 0.01, order: 202 },
+          angle: { value: defaults.angle, min: -360, max: 360, step: 1, order: 203 },
+          perspective: { value: defaults.perspective, min: 0, max: 1, step: 0.01, order: 204 },
+          count: { value: defaults.count, min: 2, max: lensDistortionMeta.maxSamples, step: 1, order: 205 },
+          dispersion: { value: defaults.dispersion, min: 0, max: 1, step: 0.01, order: 206 },
+          dispersionShift: { value: defaults.dispersionShift, min: -1, max: 1, step: 0.01, order: 207 },
+          dispersionColor: { value: defaults.dispersionColor, min: 0, max: 1, step: 0.01, order: 208 },
+          focusCenter: { value: defaults.focusCenter, min: 0, max: 1, step: 0.01, order: 209 },
+          focusEdges: { value: defaults.focusEdges, min: 0, max: 1, step: 0.01, order: 210 },
+          swirl: { value: defaults.swirl, min: -1, max: 1, step: 0.01, order: 211 },
+          noise: { value: defaults.noise, min: 0, max: 1, step: 0.01, order: 212 },
+          noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 1, step: 0.01, order: 213 },
+          noiseOffset: { value: defaults.noiseOffset, min: 0, max: 1, step: 0.01, order: 214 },
+          lensBulge: { value: defaults.lensBulge, min: -1, max: 1, step: 0.01, order: 215 },
+          lensCircle: { value: defaults.lensCircle, min: 0, max: 1, step: 0.01, order: 216 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 217 },
+          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 218 },
+        },
+        { order: 300 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
         { order: 0 }
+      ),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          imageX: { value: defaults.imageX, min: -1, max: 1, step: 0.01, order: 201 },
+          imageY: { value: defaults.imageY, min: -1, max: 1, step: 0.01, order: 202 },
+        },
+        { order: 1 }
       ),
       Presets: folder(presets, { order: -1 }),
     };

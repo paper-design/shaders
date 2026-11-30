@@ -23,11 +23,21 @@ const SimplexNoiseWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 10, step: 1, order: 300 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 301 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 400 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 401 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 402 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 10, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 10, step: 0.01, order: 201 },
+          stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 10, step: 1, order: 202 },
+          softness: { value: defaults.softness, min: 0, max: 1, step: 0.01, order: 203 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 204 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

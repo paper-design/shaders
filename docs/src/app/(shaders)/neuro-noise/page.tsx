@@ -23,14 +23,29 @@ const NeuroNoiseWithControls = () => {
     );
 
     return {
-      colorFront: { value: toHsla(defaults.colorFront), order: 100 },
-      colorMid: { value: toHsla(defaults.colorMid), order: 101 },
-      colorBack: { value: toHsla(defaults.colorBack), order: 102 },
-      brightness: { value: defaults.brightness, min: 0, max: 1, order: 200 },
-      contrast: { value: defaults.contrast, min: 0, max: 1, order: 201 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
+      Colors: folder(
+        {
+          colorFront: { value: toHsla(defaults.colorFront), order: 100 },
+          colorMid: { value: toHsla(defaults.colorMid), order: 101 },
+          colorBack: { value: toHsla(defaults.colorBack), order: 102 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, min: 0, max: 10, step: 0.01, order: 200 },
+          scale: { value: defaults.scale, min: 0.01, max: 4, step: 0.01, order: 201 },
+          brightness: { value: defaults.brightness, min: 0, max: 1, step: 0.01, order: 202 },
+          contrast: { value: defaults.contrast, min: 0, max: 1, step: 0.01, order: 203 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, min: -360, max: 360, step: 1, order: 204 },
+        },
+        { order: 300 }
+      ),
       Presets: folder(presets, { order: -1 }),
     };
   });

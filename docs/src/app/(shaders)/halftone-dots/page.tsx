@@ -73,33 +73,53 @@ const HalftoneDotsWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorFront: { value: toHsla(defaults.colorFront), order: 101 },
-      originalColors: { value: defaults.originalColors, order: 102 },
-      type: {
-        value: defaults.type,
-        options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
-        order: 201,
-      },
-      grid: {
-        value: defaults.grid,
-        options: Object.keys(HalftoneDotsGrids) as HalftoneDotsGrid[],
-        order: 202,
-      },
-      inverted: { value: defaults.inverted, order: 203 },
-      size: { value: defaults.size, min: 0, max: 1, step: 0.001, order: 300 },
-      radius: { value: defaults.radius, min: 0, max: 2, order: 301 },
-      contrast: { value: defaults.contrast, min: 0, max: 1, order: 302 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 350 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 351 },
-      grainSize: { value: defaults.grainSize, min: 0, max: 1, order: 352 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 400 },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 450 },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorFront: { value: toHsla(defaults.colorFront), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, min: 0.1, max: 4, step: 0.01, order: 200 },
+          type: {
+            value: defaults.type,
+            options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
+            order: 201,
+          },
+          originalColors: { value: defaults.originalColors, order: 202 },
+          inverted: { value: defaults.inverted, order: 203 },
+          grid: {
+            value: defaults.grid,
+            options: Object.keys(HalftoneDotsGrids) as HalftoneDotsGrid[],
+            order: 204,
+          },
+          size: { value: defaults.size, min: 0.01, max: 1, step: 0.01, order: 205 },
+          radius: { value: defaults.radius, min: 0, max: 2, step: 0.01, order: 206 },
+          contrast: { value: defaults.contrast, min: 0, max: 1, step: 0.01, order: 207 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, min: 0, max: 1, step: 0.01, order: 208 },
+          grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, step: 0.01, order: 209 },
+          grainSize: { value: defaults.grainSize, min: 0, max: 1, step: 0.01, order: 210 },
+        },
+        { order: 300 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
         { order: 0 }
+      ),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+        },
+        { order: 1 }
       ),
       Presets: folder(presets, { order: -1 }),
     };
