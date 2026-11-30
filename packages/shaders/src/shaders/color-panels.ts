@@ -77,7 +77,7 @@ vec3 getPanel(float angle, vec2 uv, vec2 uvPx, float invLength, float aa) {
   float cosA = cos(angle);
 
   float denom = sinA - uv.y * cosA;
-  if (abs(denom) < 1e-5) return vec3(0.);
+  if (abs(denom) < 1e-4) return vec3(0.);
 
   float z = uv.y / denom;
 
@@ -90,7 +90,8 @@ vec3 getPanel(float angle, vec2 uv, vec2 uvPx, float invLength, float aa) {
   float zOffset = zRatio - .5;
   float left = -.5 + zOffset * u_angle1;
   float right = .5 - zOffset * u_angle2;
-  float dzRatio = sinA / (denom * denom * zLimit);
+  float invDenom = 1. / denom;
+  float dzRatio = sinA * invDenom * invDenom / zLimit;
   float dxdx = (cosA * z + 1.) * invLength;
   float dxdy = uv.x * cosA * dzRatio * zLimit * invLength;
   float aaLeft = max(aa, dot(abs(vec2(dxdx, dxdy - u_angle1 * dzRatio)), uvPx));
