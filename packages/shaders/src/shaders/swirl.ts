@@ -78,7 +78,7 @@ void main() {
   float angle_norm = angle / TWO_PI;
 
   float twist = 3. * max(u_twist, 0.);
-  float twistPow = min(pow(l, -twist), 1e30);
+  float twistPow = min(pow(l, -twist), 1e4);
   float offset = twistPow + angle_norm;
   float offsetAA = fwidth(twistPow) + min(fwidth(angle_norm), fwidth(fract(angle_norm + .5)));
 
