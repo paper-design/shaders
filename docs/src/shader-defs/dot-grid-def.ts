@@ -33,7 +33,7 @@ export const dotGridDef: ShaderDef = {
       name: 'shape',
       type: 'enum',
       defaultValue: defaultParams.shape,
-      description: 'The shape type',
+      description: 'Shape type',
       options: ['circle', 'diamond', 'square', 'triangle'],
     },
     {
@@ -66,7 +66,7 @@ export const dotGridDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 100],
       defaultValue: defaultParams.strokeWidth,
-      description: 'The outline stroke width, pixels (needs colorStroke alpha > 0)',
+      description: 'Outline stroke width, pixels (needs colorStroke alpha > 0)',
     },
     {
       name: 'sizeRange',

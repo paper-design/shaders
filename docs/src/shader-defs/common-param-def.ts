@@ -56,12 +56,12 @@ export const commonParams: Record<string, CommonParamDef> = {
   worldWidth: {
     name: 'worldWidth',
     type: 'number',
-    description: "Virtual width of the graphic before it's scaled to fit the canvas",
+    description: 'Virtual graphic width before scaling to fit the canvas',
   },
   worldHeight: {
     name: 'worldHeight',
     type: 'number',
-    description: "Virtual height of the graphic before it's scaled to fit the canvas",
+    description: 'Virtual graphic height before scaling to fit the canvas',
   },
   originX: {
     name: 'originX',

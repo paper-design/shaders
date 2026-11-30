@@ -46,7 +46,7 @@ export const halftoneCmykDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'type',
@@ -170,7 +170,7 @@ export const halftoneCmykDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.grainSize,
       description:
-        'Size of grain texture, applied to both grain and overlay (relative to image box), needs grainMixer or grainOverlay > 0',
+        'Grain texture size for both grain and overlay, relative to image box (needs grainMixer or grainOverlay > 0)',
     },
     ...staticImageCommonParams.map((p): typeof p => (p.name === 'scale' ? { ...p, recommendedRange: [0.1, 4] } : p)),
   ],

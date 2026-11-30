@@ -15,14 +15,14 @@ export const paperTextureDef: ShaderDef = {
       defaultValue: defaultParams.colorBack,
       isColor: true,
       description:
-        'The color behind the paper sheet, visible where clip cuts the image away, or through a semi-transparent colorPaper or colorShadow',
+        'Color behind the paper sheet, visible where clip cuts the image away, or through a semi-transparent colorPaper or colorShadow',
     },
     {
       name: 'colorPaper',
       type: 'string',
       defaultValue: defaultParams.colorPaper,
       isColor: true,
-      description: 'The color of the paper sheet, can be blended into the image',
+      description: 'Color of the paper sheet, can be blended into the image',
     },
     {
       name: 'colorShadow',
@@ -30,12 +30,12 @@ export const paperTextureDef: ShaderDef = {
       defaultValue: defaultParams.colorShadow,
       isColor: true,
       description:
-        'The color of the patterns (grain, fiber, crumples, wrinkles and folds) over the paper sheet, can be blended into the image',
+        'Color of the patterns (grain, fiber, crumples, wrinkles and folds) over the paper sheet, can be blended into the image',
     },
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image over the paper texture; it can be blended into the texture and bend by it',
+      description: 'Image over the paper texture; it can be blended into the texture and bend by it',
     },
     {
       name: 'clip',
@@ -73,7 +73,7 @@ export const paperTextureDef: ShaderDef = {
       recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
       description:
-        'Direction the surface is lit from, clockwise from the top of the canvas; it also sets the direction of the roughness rows (needs crumples, wrinkles, folds, roughnessRows or drops > 0)',
+        'Light direction, clockwise from the canvas top; also sets the direction of the roughness rows (needs crumples, wrinkles, folds, roughnessRows or drops > 0)',
     },
     {
       name: 'roughness',
@@ -97,7 +97,7 @@ export const paperTextureDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.roughnessRows,
       description:
-        'Lines the roughness pattern up into stripes: 0 = even scatter, 1 = laid-paper rows; the rows run across the direction set by angle (needs roughness > 0)',
+        'Aligns roughness into stripes: 0 = even scatter, 1 = laid-paper rows running across the angle direction (needs roughness > 0)',
     },
     {
       name: 'fiber',
@@ -121,7 +121,7 @@ export const paperTextureDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.drops,
       description:
-        'Visibility of the speckle pattern; unlike the other patterns it darkens the image rather than adding a shape colored by colorShadow',
+        'Speckle visibility; unlike other patterns it darkens the image instead of adding a colorShadow shape',
     },
     {
       name: 'folds',
@@ -167,7 +167,7 @@ export const paperTextureDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.wrinkles,
       description:
-        'A pattern of facets covering the surface evenly; the wrinkle lines visually resemble the crumple lines, but they repeat across the surface instead of being counted; wrinkles are shaped by a combination of seed and angle values',
+        'Even facet pattern over the surface; looks like crumple lines but repeats instead of being counted; shaped by seed and angle',
     },
     {
       name: 'wrinkleSize',
@@ -182,7 +182,7 @@ export const paperTextureDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.crumples,
-      description: 'A set of irregular folding lines, shaped by a combination of seed and angle values',
+      description: 'Set of irregular folding lines, shaped by a combination of seed and angle values',
     },
     {
       name: 'crumpleCount',

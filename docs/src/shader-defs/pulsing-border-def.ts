@@ -35,7 +35,7 @@ export const pulsingBorderDef: ShaderDef = {
       min: 0,
       max: 1,
       defaultValue: defaultParams.roundness,
-      description: 'The border radius',
+      description: 'Border radius',
     },
     {
       name: 'softness',
@@ -51,7 +51,7 @@ export const pulsingBorderDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.thickness,
-      description: 'The border base width',
+      description: 'Border base width',
     },
     {
       name: 'intensity',
@@ -67,7 +67,7 @@ export const pulsingBorderDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.bloom,
-      description: 'The power of glow (0 = normal color blending, 1 = fully additive blending)',
+      description: 'Power of glow (0 = normal color blending, 1 = fully additive blending)',
     },
     {
       name: 'spots',
@@ -107,7 +107,7 @@ export const pulsingBorderDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.smokeSize,
-      description: 'The size of the smoke effect (needs smoke > 0)',
+      description: 'Size of the smoke effect (needs smoke > 0)',
     },
     {
       name: 'marginLeft',

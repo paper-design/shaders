@@ -28,7 +28,7 @@ export const smokeRingDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.thickness,
-      description: 'The thickness of the ring shape',
+      description: 'Thickness of the ring shape',
     },
     {
       name: 'radius',
@@ -36,7 +36,7 @@ export const smokeRingDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.radius,
-      description: 'The radius of the ring shape',
+      description: 'Radius of the ring shape',
     },
     {
       name: 'innerShape',
@@ -44,7 +44,7 @@ export const smokeRingDef: ShaderDef = {
       min: 0,
       max: 2,
       defaultValue: defaultParams.innerShape,
-      description: 'The ring inner fill (needs radius > 0)',
+      description: 'Ring inner fill (needs radius > 0)',
     },
     {
       name: 'noiseScale',
@@ -52,7 +52,7 @@ export const smokeRingDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 5],
       defaultValue: defaultParams.noiseScale,
-      description: 'The noise frequency',
+      description: 'Noise frequency',
     },
     {
       name: 'noiseIterations',
@@ -61,7 +61,7 @@ export const smokeRingDef: ShaderDef = {
       max: 8,
       step: 1,
       defaultValue: defaultParams.noiseIterations,
-      description: 'A number of noise layers, more layers gives more details',
+      description: 'Number of noise layers, more layers gives more details',
     },
     ...animatedCommonParams.map((p): typeof p =>
       p.name === 'speed'

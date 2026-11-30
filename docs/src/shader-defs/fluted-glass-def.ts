@@ -33,20 +33,20 @@ export const flutedGlassDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'shape',
       type: 'enum',
       defaultValue: defaultParams.shape,
-      description: 'The shape of the grid',
+      description: 'Shape of the grid',
       options: ['pattern', 'wave', 'lines', 'linesIrregular', 'zigzag'],
     },
     {
       name: 'distortionShape',
       type: 'enum',
       defaultValue: defaultParams.distortionShape,
-      description: 'The shape of the distortion',
+      description: 'Shape of the distortion',
       options: ['prism', 'lens', 'contour', 'cascade', 'flat'],
     },
     {
@@ -55,7 +55,7 @@ export const flutedGlassDef: ShaderDef = {
       min: 0,
       recommendedRange: [0.01, 1],
       defaultValue: defaultParams.size,
-      description: 'The size of the distortion shape grid',
+      description: 'Size of the distortion shape grid',
     },
     {
       name: 'highlights',
@@ -72,7 +72,7 @@ export const flutedGlassDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.shadows,
       description:
-        'A color gradient added over both image and background, following the distortion shape (needs colorShadow alpha > 0)',
+        'Color gradient added over both image and background, following the distortion shape (needs colorShadow alpha > 0)',
     },
     {
       name: 'angle',
@@ -87,7 +87,7 @@ export const flutedGlassDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.distortion,
-      description: 'The power of distortion applied within each stripe',
+      description: 'Power of distortion applied within each stripe',
     },
     {
       name: 'shift',

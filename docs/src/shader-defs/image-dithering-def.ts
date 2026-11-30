@@ -29,12 +29,12 @@ export const imageDitheringDef: ShaderDef = {
       defaultValue: defaultParams.colorHighlight,
       isColor: true,
       description:
-        'The secondary foreground color (set it same as colorFront to get a classic 2-color dithering), needs originalColors off',
+        'Secondary foreground color (set it same as colorFront to get a classic 2-color dithering), needs originalColors off',
     },
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'type',

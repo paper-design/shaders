@@ -26,14 +26,14 @@ export const heatmapDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'angle',
       type: 'number',
       recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
-      description: 'The direction of the heatwaves (angle relative to the shape), needs innerGlow or outerGlow > 0',
+      description: 'Direction of the heatwaves (angle relative to the shape), needs innerGlow or outerGlow > 0',
     },
     {
       name: 'noise',
@@ -49,7 +49,7 @@ export const heatmapDef: ShaderDef = {
       defaultValue: defaultParams.innerGlow,
       min: 0,
       recommendedRange: [0, 1],
-      description: 'The size of the heated area inside the input shape',
+      description: 'Size of the heated area inside the input shape',
     },
     {
       name: 'outerGlow',
@@ -57,14 +57,14 @@ export const heatmapDef: ShaderDef = {
       defaultValue: defaultParams.outerGlow,
       min: 0,
       recommendedRange: [0, 1],
-      description: 'The size of the heated area outside the input shape',
+      description: 'Size of the heated area outside the input shape',
     },
     {
       name: 'contour',
       type: 'number',
       recommendedRange: [0, 1],
       defaultValue: defaultParams.contour,
-      description: 'The heat intensity near the edges of the input shape',
+      description: 'Heat intensity near the edges of the input shape',
     },
     // {
     //   name: 'suspendWhenProcessingImage',

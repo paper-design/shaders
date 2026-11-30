@@ -26,7 +26,7 @@ export const waterDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'caustic',
@@ -58,7 +58,7 @@ export const waterDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.highlights,
       description:
-        'A coloring added over the image/background, following the caustic shape (needs colorHighlight alpha > 0)',
+        'Coloring added over the image/background, following the caustic shape (needs colorHighlight alpha > 0)',
     },
     {
       name: 'layering',
@@ -66,7 +66,7 @@ export const waterDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.layering,
-      description: 'The power of 2nd layer of caustic distortion (needs caustic or highlights > 0)',
+      description: 'Power of 2nd layer of caustic distortion (needs caustic or highlights > 0)',
     },
     {
       name: 'waves',

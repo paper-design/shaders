@@ -44,7 +44,7 @@ export const godRaysDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.density,
-      description: 'The number of rays',
+      description: 'Number of rays',
     },
     {
       name: 'spotty',
@@ -52,7 +52,7 @@ export const godRaysDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.spotty,
-      description: 'The length of the rays',
+      description: 'Length of the rays',
     },
     {
       name: 'midSize',

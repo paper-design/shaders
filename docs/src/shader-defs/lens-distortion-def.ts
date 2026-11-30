@@ -12,21 +12,21 @@ export const lensDistortionDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'imageX',
       type: 'number',
       recommendedRange: [-1, 1],
       defaultValue: defaultParams.imageX,
-      description: 'Pans the image horizontally behind the effect, without moving the effect itself. 0 is centred',
+      description: 'Pans the image horizontally behind the effect without moving the effect (0 = centered)',
     },
     {
       name: 'imageY',
       type: 'number',
       recommendedRange: [-1, 1],
       defaultValue: defaultParams.imageY,
-      description: 'Pans the image vertically behind the effect, without moving the effect itself. 0 is centred',
+      description: 'Pans the image vertically behind the effect without moving the effect (0 = centered)',
     },
     {
       name: 'spread',
@@ -34,7 +34,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.spread,
       description:
-        'Strength of the color split - how far the color layers are pushed apart. This is the master dial for the chromatic aberration; at 0 there is no split and all the other color controls do nothing',
+        'Color split strength, how far the layers are pushed apart; the master control for chromatic aberration: at 0 there is no split and other color controls do nothing',
     },
     {
       name: 'bias',
@@ -42,7 +42,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [-1, 1],
       defaultValue: defaultParams.bias,
       description:
-        'Bias of the color spread: warps how the colors distribute along it. 0 spaces them evenly; toward +/-1 they bunch toward one end of the fan and spread out at the other (needs spread > 0, count > 2)',
+        'Color distribution along the spread: 0 = even, toward ±1 = bunched at one end of the fan and spread out at the other (needs spread > 0, count > 2)',
     },
     {
       name: 'angle',
@@ -57,7 +57,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.perspective,
       description:
-        'Perspective of the spread: shapes its direction from a straight line to a radial burst. At 0 all layers spread along the straight line set by angle; at 1 they radiate outward from the centre (needs spread > 0)',
+        'Spread direction: 0 = straight line along angle, 1 = radial burst from the center (needs spread > 0)',
     },
     {
       name: 'count',
@@ -67,7 +67,7 @@ export const lensDistortionDef: ShaderDef = {
       step: 1,
       defaultValue: defaultParams.count,
       description:
-        'Number of colored layers making the spread - more layers blend into a blur, fewer stay as separate ghosted copies (needs spread > 0)',
+        'Number of color layers in the spread: more blend into a blur, fewer stay as separate ghost copies (needs spread > 0)',
     },
     {
       name: 'dispersion',
@@ -76,7 +76,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.dispersion,
       description:
-        'Overall amount of color dispersion: at 1 each layer takes its own color from the spectrum, giving the chromatic aberration look; at 0 every layer keeps the original image color, so the spread reads as a plain blur (needs spread > 0)',
+        'Color dispersion: 1 = each layer gets its own spectrum color for a chromatic aberration look, 0 = all layers keep the image color for a plain blur (needs spread > 0)',
     },
     {
       name: 'dispersionShift',
@@ -84,7 +84,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [-1, 1],
       defaultValue: defaultParams.dispersionShift,
       description:
-        'Balances the dispersion between a soft circular zone at the centre of the image and the rest of it: 0 applies it evenly over the whole image, -1 keeps it in the centre only, 1 keeps it at the edges only (needs spread > 0, dispersion > 0)',
+        'Where dispersion applies: 0 = whole image, -1 = soft circular center zone only, 1 = edges only (needs spread > 0, dispersion > 0)',
     },
     {
       name: 'dispersionColor',
@@ -101,7 +101,7 @@ export const lensDistortionDef: ShaderDef = {
       max: 1,
       defaultValue: defaultParams.focusCenter,
       description:
-        'Reduces the spread distance in a circular zone at the centre of the image. 0 keeps the full layers spread in the middle, higher values move the layers closer building an illusion of focus (needs spread > 0)',
+        'Reduces the spread in a circular center zone: 0 = full spread, higher = layers move closer, creating a focus illusion (needs spread > 0)',
     },
     {
       name: 'focusEdges',
@@ -110,7 +110,7 @@ export const lensDistortionDef: ShaderDef = {
       max: 1,
       defaultValue: defaultParams.focusEdges,
       description:
-        'Reduces the spread distance along the image edges. 0 keeps the full layers spread at the edges, 1 restores the original image at the edges regardless of the chosen spread distance (needs spread > 0)',
+        'Reduces the spread along the image edges: 0 = full spread, 1 = original image at the edges whatever the spread (needs spread > 0)',
     },
     {
       name: 'swirl',
@@ -118,7 +118,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [-1, 1],
       defaultValue: defaultParams.swirl,
       description:
-        'Bends the spread around the centre of the image, so the layers trail along circles like a vortex. Each layer is rotated around the centre by an angle growing along the spread, and the effect fades out beyond the inscribed circle (needs spread > 0)',
+        'Bends the spread around the image center so layers trail along circles like a vortex; each layer rotates by an angle growing along the spread, fading out beyond the inscribed circle (needs spread > 0)',
     },
     {
       name: 'noise',
@@ -141,8 +141,7 @@ export const lensDistortionDef: ShaderDef = {
       type: 'number',
       recommendedRange: [0, 1],
       defaultValue: defaultParams.noiseOffset,
-      description:
-        'Shifts the noise pattern diagonally, can be used as a seed to get a different scatter (needs spread > 0, noise > 0)',
+      description: 'Moves the noise diagonally; works as a seed for a different scatter (needs spread > 0, noise > 0)',
     },
     {
       name: 'lensBulge',
@@ -150,7 +149,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [-1, 1],
       defaultValue: defaultParams.lensBulge,
       description:
-        'Lens warp of the image geometry, applied before the color spread. 0 is flat, positive bulges out like a fisheye, negative pinches in like a pincushion. Strong positive values fade out the corners of the image',
+        'Lens warp of the image geometry, applied before the color spread: 0 = flat, positive = fisheye bulge, negative = pincushion; strong positive values fade the corners',
     },
     {
       name: 'lensCircle',
@@ -158,7 +157,7 @@ export const lensDistortionDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.lensCircle,
       description:
-        'Squeezes pixels outside the circle inward. 0 is off, 1 gives the image exact circular shape with any lensBulge value. Near the rim it also turns the spread radial and damps it, keeping the circular edge clean',
+        'Squeezes pixels outside the circle inward: 0 = off, 1 = exact circular image at any lensBulge; near the rim it also makes the spread radial and damps it, keeping the edge clean',
     },
     {
       name: 'grainMixer',

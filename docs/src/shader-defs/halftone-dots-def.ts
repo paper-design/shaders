@@ -25,7 +25,7 @@ export const halftoneDotsDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'The image to use for the effect',
+      description: 'Image to use for the effect',
     },
     {
       name: 'type',
@@ -78,7 +78,7 @@ export const halftoneDotsDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.contrast,
       description:
-        'Contrast applied to the sampled image (at 0 the luminance is flat, so all the dots get equal size and the image content is lost; with originalColors on the dots still take their color from the image)',
+        'Contrast of the sampled image: at 0 luminance is flat, so all dots are equal size and the image is lost (with originalColors, dots still take the image colors)',
     },
     {
       name: 'grainMixer',
@@ -102,8 +102,7 @@ export const halftoneDotsDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.grainSize,
-      description:
-        'The scale applied to both grain distortion and grain overlay (needs grainMixer or grainOverlay > 0)',
+      description: 'Scale of both grain distortion and grain overlay (needs grainMixer or grainOverlay > 0)',
     },
     ...staticImageCommonParams.map((p): typeof p => (p.name === 'scale' ? { ...p, recommendedRange: [0.1, 4] } : p)),
   ],

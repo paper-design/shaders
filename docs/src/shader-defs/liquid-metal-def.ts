@@ -25,13 +25,13 @@ export const liquidMetalDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'An optional image used as an effect mask. A transparent background is required.',
+      description: 'Optional image used as an effect mask. A transparent background is required.',
     },
     {
       name: 'shape',
       type: 'enum',
       defaultValue: defaultParams.shape,
-      description: 'The predefined shape used as an effect mask (none = the effect fills the canvas), needs no image',
+      description: 'Predefined shape used as an effect mask (none = the effect fills the canvas), needs no image',
       options: ['none', 'circle', 'daisy', 'diamond', 'metaballs'],
     },
     {
@@ -69,7 +69,7 @@ export const liquidMetalDef: ShaderDef = {
       type: 'number',
       recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
-      description: 'The direction of pattern animation (angle relative to the shape)',
+      description: 'Direction of pattern animation (angle relative to the shape)',
     },
     {
       name: 'shiftRed',

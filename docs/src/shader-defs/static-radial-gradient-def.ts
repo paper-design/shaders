@@ -29,7 +29,7 @@ export const staticRadialGradientDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 3],
       defaultValue: defaultParams.radius,
-      description: 'The size of the shape',
+      description: 'Size of the shape',
     },
     {
       name: 'focalDistance',

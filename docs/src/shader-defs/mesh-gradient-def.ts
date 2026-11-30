@@ -21,14 +21,14 @@ export const meshGradientDef: ShaderDef = {
       type: 'number',
       recommendedRange: [0, 1],
       defaultValue: defaultParams.distortion,
-      description: 'The power of organic noise distortion',
+      description: 'Power of organic noise distortion',
     },
     {
       name: 'swirl',
       type: 'number',
       recommendedRange: [0, 1],
       defaultValue: defaultParams.swirl,
-      description: 'The power of vortex distortion',
+      description: 'Power of vortex distortion',
     },
     {
       name: 'grainMixer',

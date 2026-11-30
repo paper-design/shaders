@@ -32,13 +32,13 @@ export const gemSmokeDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'An optional image used as an effect mask. A transparent background is required.',
+      description: 'Optional image used as an effect mask. A transparent background is required.',
     },
     {
       name: 'shape',
       type: 'enum',
       defaultValue: defaultParams.shape,
-      description: 'The predefined shape used as an effect mask (needs no image)',
+      description: 'Predefined shape used as an effect mask (needs no image)',
       options: ['none', 'circle', 'daisy', 'diamond', 'metaballs'],
     },
     {
@@ -46,7 +46,7 @@ export const gemSmokeDef: ShaderDef = {
       type: 'number',
       recommendedRange: [0, 1],
       defaultValue: defaultParams.size,
-      description: 'The size of smoke shape relative to the image box',
+      description: 'Size of smoke shape relative to the image box',
     },
     {
       name: 'outerDistortion',
@@ -54,7 +54,7 @@ export const gemSmokeDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.outerDistortion,
       description:
-        'The power of smoke distortion outside the input shape (shape defined by alpha channel), needs outerGlow > 0',
+        'Power of smoke distortion outside the input shape, defined by the alpha channel (needs outerGlow > 0)',
     },
     {
       name: 'innerDistortion',
@@ -62,7 +62,7 @@ export const gemSmokeDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.innerDistortion,
       description:
-        'The power of smoke distortion inside the input shape (shape defined by alpha channel), needs innerGlow > 0',
+        'Power of smoke distortion inside the input shape, defined by the alpha channel (needs innerGlow > 0)',
     },
     {
       name: 'outerGlow',
@@ -70,7 +70,7 @@ export const gemSmokeDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.outerGlow,
-      description: 'The visibility of smoke shape out of the input shape (shape defined by alpha channel)',
+      description: 'Visibility of smoke shape out of the input shape (shape defined by alpha channel)',
     },
     {
       name: 'innerGlow',
@@ -78,7 +78,7 @@ export const gemSmokeDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 1],
       defaultValue: defaultParams.innerGlow,
-      description: 'The visibility of smoke shape inside the input shape (shape defined by alpha channel)',
+      description: 'Visibility of smoke shape inside the input shape (shape defined by alpha channel)',
     },
     {
       name: 'offset',

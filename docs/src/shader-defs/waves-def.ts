@@ -43,7 +43,7 @@ export const wavesDef: ShaderDef = {
       min: 0,
       recommendedRange: [0, 10],
       defaultValue: defaultParams.spacing,
-      description: 'The space between every two wavy lines',
+      description: 'Space between every two wavy lines',
     },
     {
       name: 'proportion',
@@ -68,7 +68,7 @@ export const wavesDef: ShaderDef = {
       max: 3,
       defaultValue: defaultParams.shape,
       description:
-        'Line shape control: zigzag at 0, sine at 1, irregular waves at 2 and 3. Intermediate values morph gradually between these shapes (needs amplitude > 0, frequency > 0)',
+        'Line shape: 0 = zigzag, 1 = sine, 2 and 3 = irregular waves, morphing gradually in between (needs amplitude > 0, frequency > 0)',
     },
     ...staticCommonParams.map((p): typeof p => (p.name === 'scale' ? { ...p, recommendedRange: [0.01, 10] } : p)),
   ],

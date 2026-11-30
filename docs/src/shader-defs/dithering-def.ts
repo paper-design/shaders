@@ -21,7 +21,7 @@ export const ditheringDef: ShaderDef = {
       type: 'string',
       defaultValue: defaultParams.colorFront,
       isColor: true,
-      description: 'The foreground (ink) color',
+      description: 'Foreground (ink) color',
     },
     {
       name: 'type',

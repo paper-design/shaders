@@ -36,8 +36,7 @@ export const voronoiDef: ShaderDef = {
       max: 5,
       step: 1,
       defaultValue: defaultParams.stepsPerColor,
-      description:
-        'Number of extra colors between base colors (1 = N color palette, 2 = 2×N color palette, 3 = 3×N color palette, etc), needs 2+ colors',
+      description: 'Number of extra colors between base colors (1 = N colors, 2 = 2×N, 3 = 3×N, …), needs 2+ colors',
     },
     {
       name: 'glow',

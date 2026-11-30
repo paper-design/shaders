@@ -28,7 +28,7 @@ export const metaballsDef: ShaderDef = {
       min: 0,
       recommendedRange: [0.01, 1.25],
       defaultValue: defaultParams.size,
-      description: 'The size of the balls',
+      description: 'Size of the balls',
     },
     {
       name: 'count',
