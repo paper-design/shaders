@@ -14,12 +14,12 @@ import { declarePI, rotation2, proceduralHash21 } from '../shader-utils.js';
  * - u_type (float): Dot style (0 = classic, 1 = gooey, 2 = holes, 3 = soft)
  * - u_inverted (bool): Inverts the image luminance, doesn't affect the color scheme, needs contrast > 0
  * - u_grid (float): Grid type (0 = square, 1 = hex)
- * - u_size (float): Grid size relative to the image box (0 to 1, soft: below 0 cells keep shrinking, above 1 they keep growing)
- * - u_radius (float): Maximum dot size relative to grid cell (0 to 2)
- * - u_contrast (float): Contrast applied to the sampled image, at 0 the luminance is flat so all the dots get equal size (0 to 1)
- * - u_grainMixer (float): Strength of grain distortion applied to shape edges, above 1 the grain eats into more of the shapes (0 to 1)
- * - u_grainOverlay (float): Post-processing black/white grain overlay (0 to 1)
- * - u_grainSize (float): Scale applied to both grain distortion and grain overlay, needs grainMixer or grainOverlay > 0 (0 to 1, soft: above 1 grain keeps growing, below 0 it keeps getting finer)
+ * - u_size (float): Grid size relative to the image box (min 0, recommended 0.01 to 1)
+ * - u_radius (float): Maximum dot size, relative to the grid cell (min 0, recommended 0 to 2)
+ * - u_contrast (float): Contrast of the sampled image: at 0 luminance is flat, so all dots are equal size and the image is lost, with originalColors, dots still take the image colors (min 0, recommended 0 to 1)
+ * - u_grainMixer (float): Strength of grain distortion applied to shape edges (min 0, recommended 0 to 1)
+ * - u_grainOverlay (float): Post-processing b/w grain overlay (min 0, recommended 0 to 1)
+ * - u_grainSize (float): Scale of both grain distortion and grain overlay, needs grainMixer or grainOverlay > 0 (min 0, recommended 0 to 1)
  *
  * Vertex shader outputs (used in fragment shader):
  * - v_imageUV (vec2): Image UV coordinates with global sizing (rotation, scale, offset, etc) applied
@@ -30,10 +30,10 @@ import { declarePI, rotation2, proceduralHash21 } from '../shader-utils.js';
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */

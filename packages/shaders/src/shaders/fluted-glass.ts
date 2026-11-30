@@ -14,23 +14,23 @@ import { declarePI, rotation2, proceduralHash21 } from '../shader-utils.js';
  * - u_colorBack (vec4): Background color in RGBA
  * - u_colorShadow (vec4): Shadows color in RGBA, needs shadows > 0
  * - u_colorHighlight (vec4): Highlights color in RGBA, needs highlights > 0
- * - u_shadows (float): Color gradient added over image and background, following distortion shape, needs colorShadow alpha > 0 (0 to 1)
- * - u_highlights (float): Thin strokes along distortion shape, useful for antialiasing on small grid (0 to 1)
- * - u_size (float): Size of the distortion shape grid (0 to 1, soft max: above 1 flutes keep widening)
+ * - u_shadows (float): Color gradient added over both image and background, following the distortion shape, needs colorShadow alpha > 0 (min 0, recommended 0 to 1)
+ * - u_highlights (float): Thin strokes along distortion shape; useful for antialiasing on the small grid (0 to 1)
+ * - u_size (float): Size of the distortion shape grid (min 0, recommended 0.01 to 1)
  * - u_shape (float): Grid shape (1 = lines, 2 = linesIrregular, 3 = wave, 4 = zigzag, 5 = pattern)
- * - u_angle (float): Direction of the grid relative to the image in degrees (0 to 360)
+ * - u_angle (float): Direction of the grid relative to the image in degrees
  * - u_distortionShape (float): Shape of distortion (1 = prism, 2 = lens, 3 = contour, 4 = cascade, 5 = flat)
- * - u_distortion (float): Power of distortion applied within each stripe (0 to 1)
- * - u_shift (float): Texture shift in direction opposite to the grid, needs distortion > 0 (-1 to 1)
- * - u_stretch (float): Extra distortion along the grid lines (0 to 1)
- * - u_blur (float): One-directional blur over the image and extra blur around edges (0 to 1)
- * - u_edges (float): Glass distortion and softness on the image edges (0 to 1)
+ * - u_distortion (float): Power of distortion applied within each stripe (min 0, recommended 0 to 1)
+ * - u_shift (float): Texture shift in direction opposite to the grid, needs distortion > 0 (no limits, recommended -1 to 1)
+ * - u_stretch (float): Extra distortion along the grid lines (no limits, recommended 0 to 1)
+ * - u_blur (float): One-directional blur over the image and extra blur around the edges (0 to 1)
+ * - u_edges (float): Glass distortion and softness on the image edges (min 0, recommended 0 to 1)
  * - u_marginLeft (float): Distance from the left edge to the effect (0 to 1)
  * - u_marginRight (float): Distance from the right edge to the effect (0 to 1)
  * - u_marginTop (float): Distance from the top edge to the effect (0 to 1)
  * - u_marginBottom (float): Distance from the bottom edge to the effect (0 to 1)
- * - u_grainMixer (float): Strength of grain distortion applied to shape edges, needs distortion > 0 (0 to 1)
- * - u_grainOverlay (float): Post-processing black/white grain overlay (0 to 1)
+ * - u_grainMixer (float): Strength of grain distortion applied to the shapes’ edges, needs distortion > 0 (min 0, recommended 0 to 1)
+ * - u_grainOverlay (float): Post-processing b/w grain overlay (min 0, recommended 0 to 1)
  *
  * Vertex shader outputs (used in fragment shader):
  * - v_imageUV (vec2): Image UV coordinates with global sizing (rotation, scale, offset, etc) applied
@@ -41,10 +41,10 @@ import { declarePI, rotation2, proceduralHash21 } from '../shader-utils.js';
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */

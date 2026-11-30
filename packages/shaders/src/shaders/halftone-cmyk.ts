@@ -14,21 +14,21 @@ import { declarePI } from '../shader-utils.js';
  * - u_colorM (vec4): Magenta ink color in RGBA
  * - u_colorY (vec4): Yellow ink color in RGBA
  * - u_colorK (vec4): Black ink color in RGBA
- * - u_size (float): Halftone cell size (0 to 1, soft: below 0 cells keep shrinking, above 1 they keep growing)
- * - u_contrast (float): Image contrast adjustment (0 to 2)
- * - u_softness (float): Edge softness of dots (0 to 1)
- * - u_grainSize (float): Size of grain texture, applied to both grain and overlay, needs grainMixer or grainOverlay > 0 (0 to 1, soft: above 1 grain keeps growing, below 0 it keeps getting finer)
- * - u_grainMixer (float): Strength of grain affecting dot size (0 to 1)
- * - u_grainOverlay (float): Strength of grain overlay on final output (0 to 1)
- * - u_gridNoise (float): Strength of smooth noise applied to both dot positions and color sampling, positions only with sharp type (0 to 1)
- * - u_floodC (float): Flat cyan dot size adjustment applied uniformly, needs colorC alpha > 0, negative values shrink every dot (0 to 1)
- * - u_floodM (float): Flat magenta dot size adjustment applied uniformly, needs colorM alpha > 0, negative values shrink every dot (0 to 1)
- * - u_floodY (float): Flat yellow dot size adjustment applied uniformly, needs colorY alpha > 0, negative values shrink every dot (0 to 1)
- * - u_floodK (float): Flat black dot size adjustment applied uniformly, needs colorK alpha > 0, negative values shrink every dot (0 to 1)
- * - u_gainC (float): Proportional cyan dot size gain, needs colorC alpha > 0 (enhances existing dots, -1 to 1)
- * - u_gainM (float): Proportional magenta dot size gain, needs colorM alpha > 0 (enhances existing dots, -1 to 1)
- * - u_gainY (float): Proportional yellow dot size gain, needs colorY alpha > 0 (enhances existing dots, -1 to 1)
- * - u_gainK (float): Proportional black dot size gain, needs colorK alpha > 0 (enhances existing dots, -1 to 1)
+ * - u_size (float): Grid size, relative to image box (min 0, recommended 0.01 to 1)
+ * - u_contrast (float): Input image contrast (no limits, recommended 0 to 2)
+ * - u_softness (float): Dots edge softness (0 to 1)
+ * - u_grainSize (float): Grain texture size for both grain and overlay, relative to image box, needs grainMixer or grainOverlay > 0 (min 0, recommended 0 to 1)
+ * - u_grainMixer (float): Strength of grain disturbing dots shape (min 0, recommended 0 to 1)
+ * - u_grainOverlay (float): Post-processing b/w grain overlay (min 0, recommended 0 to 1)
+ * - u_gridNoise (float): Displaces both dot positions and color sampling points (positions only with sharp type); naturally makes the background more visible (0 to 1)
+ * - u_floodC (float): Uniform cyan flood applied to all dots, needs colorC alpha > 0 (no limits, recommended 0 to 1)
+ * - u_floodM (float): Uniform magenta flood applied to all dots, needs colorM alpha > 0 (no limits, recommended 0 to 1)
+ * - u_floodY (float): Uniform yellow flood applied to all dots, needs colorY alpha > 0 (no limits, recommended 0 to 1)
+ * - u_floodK (float): Uniform black flood applied to all dots, needs colorK alpha > 0 (no limits, recommended 0 to 1)
+ * - u_gainC (float): Proportional cyan gain that enhances existing dots, needs colorC alpha > 0 (-1 to 1)
+ * - u_gainM (float): Proportional magenta gain that enhances existing dots, needs colorM alpha > 0 (-1 to 1)
+ * - u_gainY (float): Proportional yellow gain that enhances existing dots, needs colorY alpha > 0 (-1 to 1)
+ * - u_gainK (float): Proportional black gain that enhances existing dots, needs colorK alpha > 0 (-1 to 1)
  * - u_type (float): Dot shape style (0 = dots, 1 = ink, 2 = sharp)
  * - u_noiseTexture (sampler2D): Pre-computed randomizer source texture
  *
@@ -41,10 +41,10 @@ import { declarePI } from '../shader-utils.js';
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */

@@ -17,26 +17,26 @@ export const paperTextureMeta = {
  * - u_colorBack (vec4): Color behind the paper sheet in RGBA
  * - u_colorPaper (vec4): Color of the paper sheet in RGBA
  * - u_colorShadow (vec4): Color of the patterns over the paper sheet in RGBA
- * - u_blending (float): Amount of image-to-paper blending, needs image (0 to 1)
- * - u_distortion (float): How much the image bends with the paper surface, needs image (-1 to 1)
+ * - u_blending (float): Amount of image-to-paper blending (0 = original image color, 1 = image multiplied with the paper pattern), needs image (min 0, recommended 0 to 1)
+ * - u_distortion (float): How much the image bends with the paper surface; negative values bend it the opposite way, needs image (no limits, recommended -1 to 1)
  * - u_clip (bool): Cuts the paper sheet to the image frame, needs image
- * - u_angle (float): Direction the surface is lit from in degrees, also the roughness rows direction, needs crumples, wrinkles, folds, roughnessRows or drops > 0 (0 to 360)
- * - u_seed (float): Seed applied to every pattern (0 to 1000)
- * - u_roughness (float): Fine grain covering the surface evenly (0 to 1)
- * - u_roughnessSize (float): Scale of the roughness grain, needs roughness > 0 (0 to 1, soft: keeps growing above 1)
- * - u_roughnessRows (float): Lines the roughness up into stripes, 0 = even scatter, 1 = laid-paper rows, needs roughness > 0 (0 to 1)
- * - u_fiber (float): Curly thread-like noise covering the surface evenly (0 to 1)
- * - u_fiberSize (float): Scale of the fiber noise, needs fiber > 0 (0 to 1, soft: keeps growing above 1)
- * - u_folds (float): Straight vertical and horizontal fold lines producing ridges and valleys (0 to 1)
- * - u_foldSizeX (float): Size of the vertical folds, needs folds > 0 (0 to 1, soft: keeps growing above 1)
- * - u_foldSizeY (float): Size of the horizontal folds, needs folds > 0 (0 to 1, soft: keeps growing above 1)
- * - u_foldOffsetX (float): Shifts the vertical folds across the surface, needs folds > 0 (0 to 1)
- * - u_foldOffsetY (float): Shifts the horizontal folds across the surface, needs folds > 0 (0 to 1)
- * - u_wrinkles (float): Crumple-like facets repeating across the surface (0 to 1)
- * - u_wrinkleSize (float): Scale of the wrinkle facets, needs wrinkles > 0 (0 to 1, soft: keeps growing above 1)
- * - u_crumples (float): A set of irregular folding lines (0 to 1)
- * - u_crumpleCount (float): Number of facets in the crumple field, needs crumples > 0 (2 to 15)
- * - u_drops (float): Visibility of the speckle pattern, darkens the image instead of coloring it (0 to 1)
+ * - u_angle (float): Light direction in degrees, clockwise from the canvas top; also sets the direction of the roughness rows, needs crumples, wrinkles, folds, roughnessRows or drops > 0
+ * - u_seed (float): Seed applied to every pattern: crumples, wrinkles, folds, roughness, fiber and drops (no limits, recommended 0 to 1000)
+ * - u_roughness (float): Fine grain covering the surface evenly (min 0, recommended 0 to 1)
+ * - u_roughnessSize (float): Scale of the roughness grain, needs roughness > 0 (no limits, recommended 0 to 1)
+ * - u_roughnessRows (float): Aligns roughness into stripes: 0 = even scatter, 1 = laid-paper rows running across the angle direction, needs roughness > 0 (min 0, recommended 0 to 1)
+ * - u_fiber (float): Curly thread-like noise covering the surface evenly (min 0, recommended 0 to 1)
+ * - u_fiberSize (float): Scale of the fiber noise, needs fiber > 0 (no limits, recommended 0 to 1)
+ * - u_folds (float): Straight vertical and horizontal fold lines producing ridges and valleys, depending on the angle value (0 to 1)
+ * - u_foldSizeX (float): Size of the vertical folds; higher values give fewer and wider folds, needs folds > 0 (no limits, recommended 0 to 1)
+ * - u_foldSizeY (float): Size of the horizontal folds; higher values give fewer and wider folds, needs folds > 0 (no limits, recommended 0 to 1)
+ * - u_foldOffsetX (float): Shifts the vertical folds across the surface, needs folds > 0 (no limits, recommended 0 to 1)
+ * - u_foldOffsetY (float): Shifts the horizontal folds across the surface, needs folds > 0 (no limits, recommended 0 to 1)
+ * - u_wrinkles (float): Even facet pattern over the surface; looks like crumple lines but repeats instead of being counted; shaped by seed and angle (min 0, recommended 0 to 1)
+ * - u_wrinkleSize (float): Scale of the wrinkle facets, needs wrinkles > 0 (no limits, recommended 0 to 1)
+ * - u_crumples (float): Set of irregular folding lines, shaped by a combination of seed and angle values (min 0, recommended 0 to 1)
+ * - u_crumpleCount (float): Number of facets in the crumple field, needs crumples > 0 (2 to 15, integer)
+ * - u_drops (float): Speckle visibility; unlike other patterns it darkens the image instead of adding a colorShadow shape (min 0, recommended 0 to 1)
  * - u_noiseTexture (sampler2D): Pre-computed randomizer source texture
  *
  * Vertex shader outputs (used in fragment shader):
@@ -48,10 +48,10 @@ export const paperTextureMeta = {
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.01 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */
