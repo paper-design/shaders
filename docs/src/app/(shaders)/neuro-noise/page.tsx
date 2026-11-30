@@ -8,6 +8,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { neuroNoiseDef } from '@/shader-defs/neuro-noise-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -23,14 +24,29 @@ const NeuroNoiseWithControls = () => {
     );
 
     return {
-      colorFront: { value: toHsla(defaults.colorFront), order: 100 },
-      colorMid: { value: toHsla(defaults.colorMid), order: 101 },
-      colorBack: { value: toHsla(defaults.colorBack), order: 102 },
-      brightness: { value: defaults.brightness, min: 0, max: 1, order: 200 },
-      contrast: { value: defaults.contrast, min: 0, max: 1, order: 201 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
+      Colors: folder(
+        {
+          colorFront: { value: toHsla(defaults.colorFront), order: 100 },
+          colorMid: { value: toHsla(defaults.colorMid), order: 101 },
+          colorBack: { value: toHsla(defaults.colorBack), order: 102 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(neuroNoiseDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(neuroNoiseDef, 'scale'), order: 201 },
+          brightness: { value: defaults.brightness, ...levaRange(neuroNoiseDef, 'brightness'), order: 202 },
+          contrast: { value: defaults.contrast, ...levaRange(neuroNoiseDef, 'contrast'), order: 203 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(neuroNoiseDef, 'rotation', 1), order: 204 },
+        },
+        { order: 300 }
+      ),
       Presets: folder(presets, { order: -1 }),
     };
   });

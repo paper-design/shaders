@@ -19,11 +19,10 @@ export const simplexNoiseDef: ShaderDef = {
       name: 'stepsPerColor',
       type: 'number',
       min: 1,
-      max: 10,
+      recommendedRange: [1, 10],
       step: 1,
       defaultValue: defaultParams.stepsPerColor,
-      description:
-        'Number of extra colors between base colors (1 = N color palette, 2 = 2×N color palette, 3 = 3×N color palette, etc), needs 2+ colors',
+      description: 'Number of extra colors between base colors (1 = N colors, 2 = 2×N, 3 = 3×N, …), needs 2+ colors',
     },
     {
       name: 'softness',
@@ -33,6 +32,12 @@ export const simplexNoiseDef: ShaderDef = {
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient), needs 2+ colors',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

@@ -10,6 +10,7 @@ import { simplexNoiseMeta } from '@paper-design/shaders';
 import { useColors } from '@/helpers/use-colors';
 import { ShaderDetails } from '@/components/shader-details';
 import { simplexNoiseDef } from '@/shader-defs/simplex-noise-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -23,11 +24,21 @@ const SimplexNoiseWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 10, step: 1, order: 300 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 301 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 400 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 401 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 402 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(simplexNoiseDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(simplexNoiseDef, 'scale'), order: 201 },
+          stepsPerColor: { value: defaults.stepsPerColor, ...levaRange(simplexNoiseDef, 'stepsPerColor'), order: 202 },
+          softness: { value: defaults.softness, ...levaRange(simplexNoiseDef, 'softness'), order: 203 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(simplexNoiseDef, 'rotation', 1), order: 204 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

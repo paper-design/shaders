@@ -18,10 +18,10 @@ import { proceduralHash21, declarePI } from '../shader-utils.js';
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_image (sampler2D): Source image texture, premultiplied alpha
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  * - u_colorFront (vec4): Foreground color in RGBA, needs originalColors off
@@ -30,8 +30,8 @@ import { proceduralHash21, declarePI } from '../shader-utils.js';
  * - u_originalColors (bool): Use the original colors of the image instead of the color palette
  * - u_inverted (bool): Inverts the image luminance, doesn't affect the color scheme
  * - u_type (float): Dithering type (1 = random, 2 = 2x2 Bayer, 3 = 4x4 Bayer, 4 = 8x8 Bayer)
- * - u_pxSize (float): Pixel size of dithering grid (0.5 to 20)
- * - u_colorSteps (float): Number of colors to use, applies to both color modes (1 to 7)
+ * - u_pxSize (float): Pixel size of dithering grid; linked to the screen space, not to the image box (min 0, recommended 0.1 to 120)
+ * - u_colorSteps (float): Number of colors to use, applies to both color modes (1 to 7, integer)
  *
  */
 

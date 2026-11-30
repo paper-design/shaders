@@ -25,55 +25,21 @@ export const liquidMetalDef: ShaderDef = {
     {
       name: 'image',
       type: 'HTMLImageElement | string',
-      description: 'An optional image used as an effect mask. A transparent background is required.',
+      description: 'Optional image used as an effect mask. A transparent background is required.',
     },
     {
       name: 'shape',
       type: 'enum',
       defaultValue: defaultParams.shape,
-      description:
-        'The predefined shape used as an effect mask (none = the effect fills the canvas), needs no image',
+      description: 'Predefined shape used as an effect mask (none = the effect fills the canvas), needs no image',
       options: ['none', 'circle', 'daisy', 'diamond', 'metaballs'],
     },
     {
       name: 'repetition',
       type: 'number',
-      min: 1,
-      max: 10,
+      recommendedRange: [1, 10],
       defaultValue: defaultParams.repetition,
       description: 'Density of pattern stripes',
-    },
-    {
-      name: 'softness',
-      type: 'number',
-      min: 0,
-      max: 1,
-      defaultValue: defaultParams.softness,
-      description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
-    },
-    {
-      name: 'shiftRed',
-      type: 'number',
-      min: -1,
-      max: 1,
-      defaultValue: defaultParams.shiftRed,
-      description: 'R-channel dispersion',
-    },
-    {
-      name: 'shiftBlue',
-      type: 'number',
-      min: -1,
-      max: 1,
-      defaultValue: defaultParams.shiftBlue,
-      description: 'B-channel dispersion',
-    },
-    {
-      name: 'distortion',
-      type: 'number',
-      min: 0,
-      max: 1,
-      defaultValue: defaultParams.distortion,
-      description: 'Noise distortion over the stripes pattern',
     },
     {
       name: 'contour',
@@ -84,12 +50,40 @@ export const liquidMetalDef: ShaderDef = {
       description: 'Strength of the distortion on the shape edges',
     },
     {
+      name: 'distortion',
+      type: 'number',
+      recommendedRange: [0, 1],
+      defaultValue: defaultParams.distortion,
+      description: 'Noise distortion over the stripes pattern',
+    },
+    {
+      name: 'softness',
+      type: 'number',
+      min: 0,
+      recommendedRange: [0, 1],
+      defaultValue: defaultParams.softness,
+      description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
+    },
+    {
       name: 'angle',
       type: 'number',
+      recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
-      min: 0,
-      max: 360,
-      description: 'The direction of pattern animation (angle relative to the shape)',
+      description: 'Direction of pattern animation (angle relative to the shape)',
+    },
+    {
+      name: 'shiftRed',
+      type: 'number',
+      recommendedRange: [-1, 1],
+      defaultValue: defaultParams.shiftRed,
+      description: 'R-channel dispersion',
+    },
+    {
+      name: 'shiftBlue',
+      type: 'number',
+      recommendedRange: [-1, 1],
+      defaultValue: defaultParams.shiftBlue,
+      description: 'B-channel dispersion',
     },
     // {
     //   name: 'isImage',
@@ -103,6 +97,12 @@ export const liquidMetalDef: ShaderDef = {
     //   description: 'TODO',
     //   options: ['true', 'false'],
     // },
-    ...animatedImageCommonParams,
+    ...animatedImageCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

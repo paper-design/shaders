@@ -10,6 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { metaballsDef } from '@/shader-defs/metaballs-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -24,13 +25,23 @@ const MetaballsWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      count: { value: defaults.count, min: 1, max: metaballsMeta.maxBallsCount, order: 200 },
-      size: { value: defaults.size, min: 0, max: 1, order: 201 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(metaballsDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(metaballsDef, 'scale'), order: 201 },
+          size: { value: defaults.size, ...levaRange(metaballsDef, 'size'), order: 202 },
+          count: { value: defaults.count, ...levaRange(metaballsDef, 'count'), order: 203 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          offsetX: { value: defaults.offsetX, ...levaRange(metaballsDef, 'offsetX'), order: 204 },
+          offsetY: { value: defaults.offsetY, ...levaRange(metaballsDef, 'offsetY'), order: 205 },
+          rotation: { value: defaults.rotation, ...levaRange(metaballsDef, 'rotation', 1), order: 206 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

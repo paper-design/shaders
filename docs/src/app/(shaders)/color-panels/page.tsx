@@ -11,6 +11,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { colorPanelsDef } from '@/shader-defs/color-panels-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,20 +26,30 @@ const ColorPanelsWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      density: { value: defaults.density, min: 0.25, max: 7, order: 200 },
-      angle1: { value: defaults.angle1, min: -1, max: 1, order: 201 },
-      angle2: { value: defaults.angle2, min: -1, max: 1, order: 202 },
-      length: { value: defaults.length, min: 0, max: 3, order: 203 },
-      edges: { value: defaults.edges, order: 204 },
-      blur: { value: defaults.blur, min: 0, max: 0.5, order: 205 },
-      fadeIn: { value: defaults.fadeIn, min: 0, max: 1, order: 205 },
-      fadeOut: { value: defaults.fadeOut, min: 0, max: 1, order: 207 },
-      gradient: { value: defaults.gradient, min: 0, max: 1, order: 208 },
-      speed: { value: defaults.speed, min: 0, max: 4, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(colorPanelsDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(colorPanelsDef, 'scale'), order: 201 },
+          density: { value: defaults.density, ...levaRange(colorPanelsDef, 'density'), order: 202 },
+          angle1: { value: defaults.angle1, ...levaRange(colorPanelsDef, 'angle1'), order: 203 },
+          angle2: { value: defaults.angle2, ...levaRange(colorPanelsDef, 'angle2'), order: 204 },
+          length: { value: defaults.length, ...levaRange(colorPanelsDef, 'length'), order: 205 },
+          edges: { value: defaults.edges, order: 206 },
+          blur: { value: defaults.blur, ...levaRange(colorPanelsDef, 'blur'), order: 207 },
+          fadeIn: { value: defaults.fadeIn, ...levaRange(colorPanelsDef, 'fadeIn'), order: 208 },
+          fadeOut: { value: defaults.fadeOut, ...levaRange(colorPanelsDef, 'fadeOut'), order: 209 },
+          gradient: { value: defaults.gradient, ...levaRange(colorPanelsDef, 'gradient'), order: 210 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(colorPanelsDef, 'rotation', 1), order: 211 },
+          offsetX: { value: defaults.offsetX, ...levaRange(colorPanelsDef, 'offsetX'), order: 212 },
+          offsetY: { value: defaults.offsetY, ...levaRange(colorPanelsDef, 'offsetY'), order: 213 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

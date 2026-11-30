@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { waterDef } from '@/shader-defs/water-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -67,23 +68,38 @@ const WaterWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorHighlight: { value: toHsla(defaults.colorHighlight), order: 101 },
-      highlights: { value: defaults.highlights, min: 0, max: 1, order: 200 },
-      layering: { value: defaults.layering, min: 0, max: 1, order: 201 },
-      edges: { value: defaults.edges, min: 0, max: 1, order: 202 },
-      waves: { value: defaults.waves, min: 0, max: 1, order: 203 },
-      caustic: { value: defaults.caustic, min: 0, max: 1, order: 204 },
-      size: { value: defaults.size, min: 0.01, max: 7, order: 205 },
-      speed: { value: defaults.speed, min: 0, max: 3, order: 300 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 301 },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 302 },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorHighlight: { value: toHsla(defaults.colorHighlight), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(waterDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(waterDef, 'scale'), order: 201 },
+          size: { value: defaults.size, ...levaRange(waterDef, 'size'), order: 202 },
+          highlights: { value: defaults.highlights, ...levaRange(waterDef, 'highlights'), order: 203 },
+          layering: { value: defaults.layering, ...levaRange(waterDef, 'layering'), order: 204 },
+          waves: { value: defaults.waves, ...levaRange(waterDef, 'waves'), order: 205 },
+        },
+        { order: 200 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
           ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
         },
         { order: 0 }
+      ),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          caustic: { value: defaults.caustic, ...levaRange(waterDef, 'caustic'), order: 201 },
+          edges: { value: defaults.edges, ...levaRange(waterDef, 'edges'), order: 202 },
+        },
+        { order: 1 }
       ),
       Presets: folder(presets, { order: -1 }),
     };

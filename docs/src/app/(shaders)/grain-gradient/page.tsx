@@ -10,6 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { grainGradientDef } from '@/shader-defs/grain-gradient-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -24,19 +25,29 @@ const GrainGradientWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 200 },
-      intensity: { value: defaults.intensity, min: 0, max: 1, order: 201 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 202 },
-      shape: {
-        value: defaults.shape,
-        options: Object.keys(GrainGradientShapes) as GrainGradientShape[],
-        order: 203,
-      },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(grainGradientDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(grainGradientDef, 'scale'), order: 201 },
+          shape: {
+            value: defaults.shape,
+            options: Object.keys(GrainGradientShapes) as GrainGradientShape[],
+            order: 202,
+          },
+          softness: { value: defaults.softness, ...levaRange(grainGradientDef, 'softness'), order: 203 },
+          intensity: { value: defaults.intensity, ...levaRange(grainGradientDef, 'intensity'), order: 204 },
+          noise: { value: defaults.noise, ...levaRange(grainGradientDef, 'noise'), order: 205 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(grainGradientDef, 'rotation', 1), order: 206 },
+          offsetX: { value: defaults.offsetX, ...levaRange(grainGradientDef, 'offsetX'), order: 207 },
+          offsetY: { value: defaults.offsetY, ...levaRange(grainGradientDef, 'offsetY'), order: 208 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

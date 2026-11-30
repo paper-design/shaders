@@ -33,11 +33,26 @@ export const voronoiDef: ShaderDef = {
       name: 'stepsPerColor',
       type: 'number',
       min: 1,
-      max: 3,
+      max: 5,
       step: 1,
       defaultValue: defaultParams.stepsPerColor,
-      description:
-        'Number of extra colors between base colors (1 = N color palette, 2 = 2×N color palette, 3 = 3×N color palette, etc), needs 2+ colors',
+      description: 'Number of extra colors between base colors (1 = N colors, 2 = 2×N, 3 = 3×N, …), needs 2+ colors',
+    },
+    {
+      name: 'glow',
+      type: 'number',
+      min: 0,
+      recommendedRange: [0, 1],
+      defaultValue: defaultParams.glow,
+      description: 'Strength of the radial inner shadow inside cells (needs colorGlow alpha > 0)',
+    },
+    {
+      name: 'gap',
+      type: 'number',
+      min: 0,
+      recommendedRange: [0, 0.1],
+      defaultValue: defaultParams.gap,
+      description: 'Width of the border/gap between cells',
     },
     {
       name: 'distortion',
@@ -47,22 +62,12 @@ export const voronoiDef: ShaderDef = {
       defaultValue: defaultParams.distortion,
       description: 'Strength of noise-driven displacement of cell centers',
     },
-    {
-      name: 'gap',
-      type: 'number',
-      min: 0,
-      max: 0.1,
-      defaultValue: defaultParams.gap,
-      description: 'Width of the border/gap between cells',
-    },
-    {
-      name: 'glow',
-      type: 'number',
-      min: 0,
-      max: 1,
-      defaultValue: defaultParams.glow,
-      description: 'Strength of the radial inner shadow inside cells (needs colorGlow alpha > 0)',
-    },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

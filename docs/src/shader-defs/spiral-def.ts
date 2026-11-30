@@ -24,6 +24,14 @@ export const spiralDef: ShaderDef = {
       description: 'Foreground (ink) color',
     },
     {
+      name: 'softness',
+      type: 'number',
+      min: 0,
+      recommendedRange: [0, 1],
+      defaultValue: defaultParams.softness,
+      description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
+    },
+    {
       name: 'density',
       type: 'number',
       min: 0,
@@ -34,8 +42,7 @@ export const spiralDef: ShaderDef = {
     {
       name: 'distortion',
       type: 'number',
-      min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.distortion,
       description: 'Power of shape distortion applied along the spiral',
     },
@@ -50,8 +57,9 @@ export const spiralDef: ShaderDef = {
     {
       name: 'strokeTaper',
       type: 'number',
-      min: 0,
+      min: -1,
       max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.strokeTaper,
       description: 'How much the stroke thins away from center (0 = constant width)',
     },
@@ -67,7 +75,7 @@ export const spiralDef: ShaderDef = {
       name: 'noise',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.noise,
       description: 'Noise distortion applied over the canvas (needs noiseFrequency > 0)',
     },
@@ -75,18 +83,16 @@ export const spiralDef: ShaderDef = {
       name: 'noiseFrequency',
       type: 'number',
       min: 0,
-      max: 1,
+      max: 2,
       defaultValue: defaultParams.noiseFrequency,
       description: 'Noise frequency (needs noise > 0)',
     },
-    {
-      name: 'softness',
-      type: 'number',
-      min: 0,
-      max: 1,
-      defaultValue: defaultParams.softness,
-      description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
-    },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [-10, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

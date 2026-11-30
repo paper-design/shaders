@@ -34,7 +34,7 @@ export const perlinNoiseDef: ShaderDef = {
       name: 'softness',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
@@ -48,14 +48,6 @@ export const perlinNoiseDef: ShaderDef = {
       description: 'Perlin noise octaves number (more octaves for more detailed patterns)',
     },
     {
-      name: 'persistence',
-      type: 'number',
-      min: 0.3,
-      max: 1,
-      defaultValue: defaultParams.persistence,
-      description: 'Roughness, falloff between octaves (needs octaveCount > 1)',
-    },
-    {
       name: 'lacunarity',
       type: 'number',
       min: 1.5,
@@ -63,6 +55,19 @@ export const perlinNoiseDef: ShaderDef = {
       defaultValue: defaultParams.lacunarity,
       description: 'Frequency step, typically around 2. Defines how compressed the pattern is (needs octaveCount > 1)',
     },
-    ...animatedCommonParams,
+    {
+      name: 'persistence',
+      type: 'number',
+      recommendedRange: [0, 1],
+      defaultValue: defaultParams.persistence,
+      description: 'Roughness, falloff between octaves (needs octaveCount > 1)',
+    },
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 3] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

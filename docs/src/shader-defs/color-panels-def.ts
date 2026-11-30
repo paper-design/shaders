@@ -25,24 +25,22 @@ export const colorPanelsDef: ShaderDef = {
     {
       name: 'density',
       type: 'number',
-      min: 0.25,
-      max: 7,
+      min: 0,
+      recommendedRange: [0, 7],
       defaultValue: defaultParams.density,
       description: 'Angle between every 2 panels',
     },
     {
       name: 'angle1',
       type: 'number',
-      min: -1,
-      max: 1,
+      recommendedRange: [-1, 1],
       defaultValue: defaultParams.angle1,
       description: 'Skew angle applied to all panes',
     },
     {
       name: 'angle2',
       type: 'number',
-      min: -1,
-      max: 1,
+      recommendedRange: [-1, 1],
       defaultValue: defaultParams.angle2,
       description: 'Skew angle applied to all panes',
     },
@@ -50,7 +48,7 @@ export const colorPanelsDef: ShaderDef = {
       name: 'length',
       type: 'number',
       min: 0,
-      max: 3,
+      recommendedRange: [0, 3],
       defaultValue: defaultParams.length,
       description: 'Panel length (relative to total height)',
     },
@@ -65,7 +63,7 @@ export const colorPanelsDef: ShaderDef = {
       name: 'blur',
       type: 'number',
       min: 0,
-      max: 0.5,
+      recommendedRange: [0, 0.5],
       defaultValue: defaultParams.blur,
       description: 'Side blur (0 for sharp edges)',
     },
@@ -73,7 +71,7 @@ export const colorPanelsDef: ShaderDef = {
       name: 'fadeIn',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.fadeIn,
       description: 'Transparency near central axis',
     },
@@ -81,7 +79,7 @@ export const colorPanelsDef: ShaderDef = {
       name: 'fadeOut',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.fadeOut,
       description: 'Transparency near viewer',
     },
@@ -93,6 +91,12 @@ export const colorPanelsDef: ShaderDef = {
       defaultValue: defaultParams.gradient,
       description: 'Color mixing within a panel (0 = solid panel color, 1 = gradient of two colors), needs 2+ colors',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 20] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

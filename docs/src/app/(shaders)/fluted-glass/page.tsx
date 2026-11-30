@@ -12,6 +12,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { flutedGlassDef } from '@/shader-defs/fluted-glass-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -68,42 +69,66 @@ const FlutedGlassWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorShadow: { value: toHsla(defaults.colorShadow), order: 101 },
-      colorHighlight: { value: toHsla(defaults.colorHighlight), order: 102 },
-      size: { value: defaults.size, min: 0, max: 1, step: 0.001, order: 210 },
-      shadows: { value: defaults.shadows, min: 0, max: 1, order: 200 },
-      highlights: { value: defaults.highlights, min: 0, max: 1, order: 201 },
-      shape: {
-        value: defaults.shape,
-        options: Object.keys(GlassGridShapes) as GlassGridShape[],
-        order: 211,
-      },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 212 },
-      distortionShape: {
-        value: defaults.distortionShape,
-        options: Object.keys(GlassDistortionShapes) as GlassDistortionShape[],
-        order: 213,
-      },
-      distortion: { value: defaults.distortion, min: 0, max: 1, order: 214 },
-      shift: { value: defaults.shift, min: -1, max: 1, order: 215 },
-      stretch: { value: defaults.stretch, min: 0, max: 1, order: 216 },
-      blur: { value: defaults.blur, min: 0, max: 1, order: 220 },
-      edges: { value: defaults.edges, min: 0, max: 1, order: 221 },
-      marginLeft: { value: defaults.marginLeft, min: 0, max: 1, order: 500 },
-      marginRight: { value: defaults.marginRight, min: 0, max: 1, order: 501 },
-      marginTop: { value: defaults.marginTop, min: 0, max: 1, order: 502 },
-      marginBottom: { value: defaults.marginBottom, min: 0, max: 1, order: 503 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 550 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 551 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 600 },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 604 },
-
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorShadow: { value: toHsla(defaults.colorShadow), order: 101 },
+          colorHighlight: { value: toHsla(defaults.colorHighlight), order: 102 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, ...levaRange(flutedGlassDef, 'scale'), order: 200 },
+          shape: {
+            value: defaults.shape,
+            options: Object.keys(GlassGridShapes) as GlassGridShape[],
+            order: 201,
+          },
+          distortionShape: {
+            value: defaults.distortionShape,
+            options: Object.keys(GlassDistortionShapes) as GlassDistortionShape[],
+            order: 202,
+          },
+          size: { value: defaults.size, ...levaRange(flutedGlassDef, 'size'), order: 203 },
+          highlights: { value: defaults.highlights, ...levaRange(flutedGlassDef, 'highlights'), order: 204 },
+          shadows: { value: defaults.shadows, ...levaRange(flutedGlassDef, 'shadows'), order: 205 },
+          angle: { value: defaults.angle, ...levaRange(flutedGlassDef, 'angle', 1), order: 206 },
+          distortion: { value: defaults.distortion, ...levaRange(flutedGlassDef, 'distortion'), order: 207 },
+          shift: { value: defaults.shift, ...levaRange(flutedGlassDef, 'shift'), order: 208 },
+          stretch: { value: defaults.stretch, ...levaRange(flutedGlassDef, 'stretch'), order: 209 },
+          blur: { value: defaults.blur, ...levaRange(flutedGlassDef, 'blur'), order: 210 },
+          edges: { value: defaults.edges, ...levaRange(flutedGlassDef, 'edges'), order: 211 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, ...levaRange(flutedGlassDef, 'grainMixer'), order: 212 },
+          grainOverlay: { value: defaults.grainOverlay, ...levaRange(flutedGlassDef, 'grainOverlay'), order: 213 },
+        },
+        { order: 300 }
+      ),
+      Margin: folder(
+        {
+          marginLeft: { value: defaults.marginLeft, ...levaRange(flutedGlassDef, 'marginLeft'), order: 214 },
+          marginRight: { value: defaults.marginRight, ...levaRange(flutedGlassDef, 'marginRight'), order: 215 },
+          marginTop: { value: defaults.marginTop, ...levaRange(flutedGlassDef, 'marginTop'), order: 216 },
+          marginBottom: { value: defaults.marginBottom, ...levaRange(flutedGlassDef, 'marginBottom'), order: 217 },
+        },
+        { order: 400 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
         { order: 0 }
+      ),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+        },
+        { order: 1 }
       ),
       Presets: folder(presets, { order: -1 }),
     };

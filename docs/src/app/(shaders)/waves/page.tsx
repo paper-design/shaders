@@ -9,6 +9,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { wavesDef } from '@/shader-defs/waves-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -17,16 +18,31 @@ const { worldWidth, worldHeight, ...defaults } = wavesPresets[0].params;
 const WavesWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorFront: { value: toHsla(defaults.colorFront), order: 101 },
-      frequency: { value: defaults.frequency, min: 0, max: 2, order: 300 },
-      amplitude: { value: defaults.amplitude, min: 0, max: 1, order: 301 },
-      spacing: { value: defaults.spacing, min: 0, max: 2, order: 302 },
-      proportion: { value: defaults.proportion, min: 0, max: 1, order: 303 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 304 },
-      shape: { value: defaults.shape, min: 0, max: 3, order: 350 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 400 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 401 },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorFront: { value: toHsla(defaults.colorFront), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, ...levaRange(wavesDef, 'scale'), order: 200 },
+          frequency: { value: defaults.frequency, ...levaRange(wavesDef, 'frequency'), order: 201 },
+          amplitude: { value: defaults.amplitude, ...levaRange(wavesDef, 'amplitude'), order: 202 },
+          spacing: { value: defaults.spacing, ...levaRange(wavesDef, 'spacing'), order: 203 },
+          proportion: { value: defaults.proportion, ...levaRange(wavesDef, 'proportion'), order: 204 },
+          softness: { value: defaults.softness, ...levaRange(wavesDef, 'softness'), order: 205 },
+          shape: { value: defaults.shape, ...levaRange(wavesDef, 'shape'), order: 206 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(wavesDef, 'rotation', 1), order: 207 },
+        },
+        { order: 300 }
+      ),
     };
   });
 

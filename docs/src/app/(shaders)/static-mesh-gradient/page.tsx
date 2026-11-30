@@ -9,6 +9,7 @@ import { staticMeshGradientMeta } from '@paper-design/shaders';
 import { useColors } from '@/helpers/use-colors';
 import { ShaderDetails } from '@/components/shader-details';
 import { staticMeshGradientDef } from '@/shader-defs/static-mesh-gradient-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -22,18 +23,37 @@ const StaticMeshGradientWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      positions: { value: defaults.positions, min: 0, max: 100, order: 200 },
-      waveX: { value: defaults.waveX, min: 0, max: 1, order: 201 },
-      waveXShift: { value: defaults.waveXShift, min: 0, max: 1, order: 202 },
-      waveY: { value: defaults.waveY, min: 0, max: 1, order: 203 },
-      waveYShift: { value: defaults.waveYShift, min: 0, max: 1, order: 204 },
-      mixing: { value: defaults.mixing, min: 0, max: 1, order: 205 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 206 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 207 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 300 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 301 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 302 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 303 },
+      Parameters: folder(
+        {
+          scale: { value: defaults.scale, ...levaRange(staticMeshGradientDef, 'scale'), order: 200 },
+          positions: { value: defaults.positions, ...levaRange(staticMeshGradientDef, 'positions'), order: 201 },
+          waveX: { value: defaults.waveX, ...levaRange(staticMeshGradientDef, 'waveX'), order: 202 },
+          waveXShift: { value: defaults.waveXShift, ...levaRange(staticMeshGradientDef, 'waveXShift'), order: 203 },
+          waveY: { value: defaults.waveY, ...levaRange(staticMeshGradientDef, 'waveY'), order: 204 },
+          waveYShift: { value: defaults.waveYShift, ...levaRange(staticMeshGradientDef, 'waveYShift'), order: 205 },
+          mixing: { value: defaults.mixing, ...levaRange(staticMeshGradientDef, 'mixing'), order: 206 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { value: defaults.grainMixer, ...levaRange(staticMeshGradientDef, 'grainMixer'), order: 207 },
+          grainOverlay: {
+            value: defaults.grainOverlay,
+            ...levaRange(staticMeshGradientDef, 'grainOverlay'),
+            order: 208,
+          },
+        },
+        { order: 300 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(staticMeshGradientDef, 'rotation', 1), order: 209 },
+          offsetX: { value: defaults.offsetX, ...levaRange(staticMeshGradientDef, 'offsetX'), order: 210 },
+          offsetY: { value: defaults.offsetY, ...levaRange(staticMeshGradientDef, 'offsetY'), order: 211 },
+        },
+        { order: 400 }
+      ),
     };
   }, [colors.length]);
 

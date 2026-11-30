@@ -13,13 +13,13 @@ import { declarePI, rotation2, simplexNoise, colorBandingFix } from '../shader-u
  * - u_image (sampler2D): Pre-processed source image texture (R = edge gradient, G = opacity)
  * - u_colorBack (vec4): Background color in RGBA
  * - u_colorTint (vec4): Overlay color in RGBA (color burn blending used)
- * - u_repetition (float): Density of pattern stripes (1 to 10)
- * - u_softness (float): Color transition sharpness, 0 = hard edge, 1 = smooth gradient (0 to 1)
- * - u_shiftRed (float): R-channel dispersion (-1 to 1)
- * - u_shiftBlue (float): B-channel dispersion (-1 to 1)
- * - u_distortion (float): Noise distortion over the stripes pattern (0 to 1)
+ * - u_repetition (float): Density of pattern stripes (no limits, recommended 1 to 10)
+ * - u_softness (float): Color transition sharpness, 0 = hard edge, 1 = smooth gradient (min 0, recommended 0 to 1)
+ * - u_shiftRed (float): R-channel dispersion (no limits, recommended -1 to 1)
+ * - u_shiftBlue (float): B-channel dispersion (no limits, recommended -1 to 1)
+ * - u_distortion (float): Noise distortion over the stripes pattern (no limits, recommended 0 to 1)
  * - u_contour (float): Strength of the distortion on the shape edges (0 to 1)
- * - u_angle (float): Direction of pattern animation in degrees (0 to 360)
+ * - u_angle (float): Direction of pattern animation in degrees, angle relative to the shape
  * - u_shape (float): Predefined shape mask, needs no image (0 = none, 1 = circle, 2 = daisy, 3 = diamond, 4 = metaballs)
  * - u_isImage (bool): Whether an image is being used as the effect mask
  *
@@ -34,13 +34,13 @@ import { declarePI, rotation2, simplexNoise, colorBandingFix } from '../shader-u
  * - u_pixelRatio (float): Device pixel ratio
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
- * - u_worldWidth (float): Virtual width of the graphic before it's scaled to fit the canvas
- * - u_worldHeight (float): Virtual height of the graphic before it's scaled to fit the canvas
+ * - u_worldWidth (float): Virtual graphic width before scaling to fit the canvas
+ * - u_worldHeight (float): Virtual graphic height before scaling to fit the canvas
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */

@@ -13,6 +13,7 @@ import { ShaderDetails } from '@/components/shader-details';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { gemSmokeDef } from '@/shader-defs/gem-smoke-def';
+import { levaRange } from '@/helpers/leva-range';
 import { toHsla } from '@/helpers/color-utils';
 import { useColors } from '@/helpers/use-colors';
 
@@ -69,25 +70,46 @@ const GemSmokeWithControls = () => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       colorInner: { value: toHsla(defaults.colorInner), order: 101 },
-      shape: {
-        value: defaults.shape,
-        options: Object.keys(GemSmokeShapes) as GemSmokeShape[],
-        order: 102,
-        disabled: Boolean(image),
-      },
-      innerDistortion: { value: defaults.innerDistortion, min: 0, max: 1, order: 201 },
-      outerDistortion: { value: defaults.outerDistortion, min: 0, max: 1, order: 202 },
-      outerGlow: { value: defaults.outerGlow, min: 0, max: 1, order: 203 },
-      innerGlow: { value: defaults.innerGlow, min: 0, max: 1, order: 204 },
-      offset: { value: defaults.offset, min: -1, max: 1, order: 205 },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 250 },
-      size: { value: defaults.size, min: 0, max: 1, order: 251 },
-      speed: { value: defaults.speed, min: 0, max: 4, order: 300 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 301 },
-      Image: folder({
-        'Upload image': levaImageButton((img?: HTMLImageElement) => setImage(img ?? '')),
-        ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
-      }, { order: -1 }),
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(gemSmokeDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(gemSmokeDef, 'scale'), order: 201 },
+          size: { value: defaults.size, ...levaRange(gemSmokeDef, 'size'), order: 202 },
+          outerDistortion: {
+            value: defaults.outerDistortion,
+            ...levaRange(gemSmokeDef, 'outerDistortion'),
+            order: 203,
+          },
+          innerDistortion: {
+            value: defaults.innerDistortion,
+            ...levaRange(gemSmokeDef, 'innerDistortion'),
+            order: 204,
+          },
+          outerGlow: { value: defaults.outerGlow, ...levaRange(gemSmokeDef, 'outerGlow'), order: 205 },
+          innerGlow: { value: defaults.innerGlow, ...levaRange(gemSmokeDef, 'innerGlow'), order: 206 },
+          offset: { value: defaults.offset, ...levaRange(gemSmokeDef, 'offset'), order: 207 },
+          angle: { value: defaults.angle, ...levaRange(gemSmokeDef, 'angle', 1), order: 208 },
+        },
+        { order: 200 }
+      ),
+      Image: folder(
+        {
+          'Upload image': levaImageButton((img?: HTMLImageElement) => setImage(img ?? '')),
+          ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
+        },
+        { order: -1 }
+      ),
+      ImageOptions: folder(
+        {
+          shape: {
+            value: defaults.shape,
+            options: Object.keys(GemSmokeShapes) as GemSmokeShape[],
+            order: 200,
+            disabled: Boolean(image),
+          },
+        },
+        { order: 1 }
+      ),
     };
   }, [colors.length, image]);
 

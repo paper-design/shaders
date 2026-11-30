@@ -9,6 +9,7 @@ import { warpMeta, WarpPatterns } from '@paper-design/shaders';
 import { useColors } from '@/helpers/use-colors';
 import { ShaderDetails } from '@/components/shader-details';
 import { warpDef } from '@/shader-defs/warp-def';
+import { levaRange } from '@/helpers/leva-range';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -22,16 +23,26 @@ const WarpWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      proportion: { value: defaults.proportion, min: 0, max: 1, order: 100 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 101 },
-      distortion: { value: defaults.distortion, min: 0, max: 1, order: 102 },
-      swirl: { value: defaults.swirl, min: 0, max: 1, order: 103 },
-      swirlIterations: { value: defaults.swirlIterations, min: 2, max: 20, step: 1, order: 104 },
-      shape: { value: defaults.shape, options: Object.keys(WarpPatterns) as WarpPattern[], order: 105 },
-      shapeScale: { value: defaults.shapeScale, min: 0, max: 1, order: 106 },
-      speed: { value: defaults.speed, min: 0, max: 20, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
+      Parameters: folder(
+        {
+          speed: { value: defaults.speed, ...levaRange(warpDef, 'speed'), order: 200 },
+          scale: { value: defaults.scale, ...levaRange(warpDef, 'scale'), order: 201 },
+          shape: { value: defaults.shape, options: Object.keys(WarpPatterns) as WarpPattern[], order: 202 },
+          softness: { value: defaults.softness, ...levaRange(warpDef, 'softness'), order: 203 },
+          proportion: { value: defaults.proportion, ...levaRange(warpDef, 'proportion'), order: 204 },
+          swirl: { value: defaults.swirl, ...levaRange(warpDef, 'swirl'), order: 205 },
+          swirlIterations: { value: defaults.swirlIterations, ...levaRange(warpDef, 'swirlIterations'), order: 206 },
+          distortion: { value: defaults.distortion, ...levaRange(warpDef, 'distortion'), order: 207 },
+          shapeScale: { value: defaults.shapeScale, ...levaRange(warpDef, 'shapeScale'), order: 208 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { value: defaults.rotation, ...levaRange(warpDef, 'rotation', 1), order: 209 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

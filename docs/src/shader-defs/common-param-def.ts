@@ -16,29 +16,25 @@ export const commonParams: Record<string, CommonParamDef> = {
   scale: {
     name: 'scale',
     type: 'number',
-    min: 0.01,
-    max: 4,
+    min: 0,
     description: 'Overall zoom level of the graphics',
   },
   rotation: {
     name: 'rotation',
     type: 'number',
-    min: 0,
-    max: 360,
+    recommendedRange: [-360, 360],
     description: 'Overall rotation angle of the graphics',
   },
   offsetX: {
     name: 'offsetX',
     type: 'number',
-    min: -1,
-    max: 1,
+    recommendedRange: [-1, 1],
     description: 'Horizontal offset of the graphics center',
   },
   offsetY: {
     name: 'offsetY',
     type: 'number',
-    min: -1,
-    max: 1,
+    recommendedRange: [-1, 1],
     description: 'Vertical offset of the graphics center',
   },
   width: {
@@ -60,12 +56,12 @@ export const commonParams: Record<string, CommonParamDef> = {
   worldWidth: {
     name: 'worldWidth',
     type: 'number',
-    description: "Virtual width of the graphic before it's scaled to fit the canvas",
+    description: 'Virtual graphic width before scaling to fit the canvas',
   },
   worldHeight: {
     name: 'worldHeight',
     type: 'number',
-    description: "Virtual height of the graphic before it's scaled to fit the canvas",
+    description: 'Virtual graphic height before scaling to fit the canvas',
   },
   originX: {
     name: 'originX',
@@ -127,9 +123,8 @@ export const staticCommonParams: CommonParamDef[] = [
   commonParams.maxPixelCount,
 ];
 
-// Image-based shaders get a higher scale floor: below 0.1 the source image is a speck
 export const staticImageCommonParams: CommonParamDef[] = [
-  { ...commonParams.scale, min: 0.1 },
+  commonParams.scale,
   commonParams.rotation,
   commonParams.offsetX,
   commonParams.offsetY,
@@ -142,11 +137,10 @@ export const staticImageCommonParams: CommonParamDef[] = [
   commonParams.maxPixelCount,
 ];
 
-// Image-based shaders get a higher scale floor: below 0.1 the source image is a speck
 export const animatedImageCommonParams: CommonParamDef[] = [
   commonParams.speed,
   commonParams.frame,
-  { ...commonParams.scale, min: 0.1 },
+  commonParams.scale,
   commonParams.rotation,
   commonParams.offsetX,
   commonParams.offsetY,

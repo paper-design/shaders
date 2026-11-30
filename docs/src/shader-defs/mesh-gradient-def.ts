@@ -19,24 +19,22 @@ export const meshGradientDef: ShaderDef = {
     {
       name: 'distortion',
       type: 'number',
-      min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.distortion,
-      description: 'The power of organic noise distortion',
+      description: 'Power of organic noise distortion',
     },
     {
       name: 'swirl',
       type: 'number',
-      min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.swirl,
-      description: 'The power of vortex distortion',
+      description: 'Power of vortex distortion',
     },
     {
       name: 'grainMixer',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.grainMixer,
       description: 'Strength of grain distortion applied to the shapes’ edges',
     },
@@ -44,10 +42,16 @@ export const meshGradientDef: ShaderDef = {
       name: 'grainOverlay',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.grainOverlay,
       description: 'Post-processing b/w grain overlay',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };
