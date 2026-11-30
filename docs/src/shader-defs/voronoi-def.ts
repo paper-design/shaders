@@ -43,6 +43,7 @@ export const voronoiDef: ShaderDef = {
       name: 'glow',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.glow,
       description: 'Strength of the radial inner shadow inside cells (needs colorGlow alpha > 0)',
     },
@@ -50,6 +51,7 @@ export const voronoiDef: ShaderDef = {
       name: 'gap',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 0.1],
       defaultValue: defaultParams.gap,
       description: 'Width of the border/gap between cells',
     },
@@ -61,6 +63,12 @@ export const voronoiDef: ShaderDef = {
       defaultValue: defaultParams.distortion,
       description: 'Strength of noise-driven displacement of cell centers',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

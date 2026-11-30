@@ -34,6 +34,7 @@ export const perlinNoiseDef: ShaderDef = {
       name: 'softness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
@@ -57,9 +58,16 @@ export const perlinNoiseDef: ShaderDef = {
     {
       name: 'persistence',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.persistence,
       description: 'Roughness, falloff between octaves (needs octaveCount > 1)',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 3] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

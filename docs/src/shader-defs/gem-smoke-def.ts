@@ -44,12 +44,14 @@ export const gemSmokeDef: ShaderDef = {
     {
       name: 'size',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.size,
       description: 'The size of smoke shape relative to the image box',
     },
     {
       name: 'outerDistortion',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.outerDistortion,
       description:
         'The power of smoke distortion outside the input shape (shape defined by alpha channel), needs outerGlow > 0',
@@ -57,6 +59,7 @@ export const gemSmokeDef: ShaderDef = {
     {
       name: 'innerDistortion',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.innerDistortion,
       description:
         'The power of smoke distortion inside the input shape (shape defined by alpha channel), needs innerGlow > 0',
@@ -65,6 +68,7 @@ export const gemSmokeDef: ShaderDef = {
       name: 'outerGlow',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.outerGlow,
       description: 'The visibility of smoke shape out of the input shape (shape defined by alpha channel)',
     },
@@ -72,21 +76,30 @@ export const gemSmokeDef: ShaderDef = {
       name: 'innerGlow',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.innerGlow,
       description: 'The visibility of smoke shape inside the input shape (shape defined by alpha channel)',
     },
     {
       name: 'offset',
       type: 'number',
+      recommendedRange: [-1, 1],
       defaultValue: defaultParams.offset,
       description: 'Vertical offset of smoke inside the shape (needs innerGlow > 0)',
     },
     {
       name: 'angle',
       type: 'number',
+      recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
       description: 'Smoke direction',
     },
-    ...animatedImageCommonParams,
+    ...animatedImageCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 3] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

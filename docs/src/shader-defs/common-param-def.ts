@@ -22,16 +22,19 @@ export const commonParams: Record<string, CommonParamDef> = {
   rotation: {
     name: 'rotation',
     type: 'number',
+    recommendedRange: [-360, 360],
     description: 'Overall rotation angle of the graphics',
   },
   offsetX: {
     name: 'offsetX',
     type: 'number',
+    recommendedRange: [-1, 1],
     description: 'Horizontal offset of the graphics center',
   },
   offsetY: {
     name: 'offsetY',
     type: 'number',
+    recommendedRange: [-1, 1],
     description: 'Vertical offset of the graphics center',
   },
   width: {

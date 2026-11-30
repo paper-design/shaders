@@ -27,12 +27,14 @@ export const warpDef: ShaderDef = {
       name: 'softness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
     {
       name: 'proportion',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.proportion,
       description: 'Blend point between two colors (0.5 = equal distribution)',
     },
@@ -40,6 +42,7 @@ export const warpDef: ShaderDef = {
       name: 'swirl',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 2],
       defaultValue: defaultParams.swirl,
       description: 'Strength of the swirl distortion (needs swirlIterations > 1)',
     },
@@ -56,6 +59,7 @@ export const warpDef: ShaderDef = {
       name: 'distortion',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 2],
       defaultValue: defaultParams.distortion,
       description: 'Strength of noise-based distortion',
     },
@@ -63,9 +67,16 @@ export const warpDef: ShaderDef = {
       name: 'shapeScale',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 2],
       defaultValue: defaultParams.shapeScale,
       description: 'Zoom level of the base pattern',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 20] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

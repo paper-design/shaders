@@ -9,6 +9,8 @@ export interface ParamDef {
   min?: number;
   max?: number;
   step?: number;
+  /** Values that give useful results, while min/max are the hard limits */
+  recommendedRange?: [number, number];
   defaultValue?: unknown;
   description: string;
   options?: ParamOption[] | string[];

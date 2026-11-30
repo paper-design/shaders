@@ -26,6 +26,7 @@ export const smokeRingDef: ShaderDef = {
       name: 'thickness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.thickness,
       description: 'The thickness of the ring shape',
     },
@@ -33,6 +34,7 @@ export const smokeRingDef: ShaderDef = {
       name: 'radius',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.radius,
       description: 'The radius of the ring shape',
     },
@@ -48,6 +50,7 @@ export const smokeRingDef: ShaderDef = {
       name: 'noiseScale',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 5],
       defaultValue: defaultParams.noiseScale,
       description: 'The noise frequency',
     },
@@ -60,6 +63,12 @@ export const smokeRingDef: ShaderDef = {
       defaultValue: defaultParams.noiseIterations,
       description: 'A number of noise layers, more layers gives more details',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [-10, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 2] }
+          : p
+    ),
   ],
 };

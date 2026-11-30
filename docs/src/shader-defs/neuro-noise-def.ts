@@ -34,15 +34,23 @@ export const neuroNoiseDef: ShaderDef = {
       name: 'brightness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.brightness,
       description: 'Luminosity of the crossing points',
     },
     {
       name: 'contrast',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.contrast,
       description: 'Sharpness of the transition between colorMid and colorBack',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

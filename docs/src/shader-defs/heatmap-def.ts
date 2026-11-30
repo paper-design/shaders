@@ -31,6 +31,7 @@ export const heatmapDef: ShaderDef = {
     {
       name: 'angle',
       type: 'number',
+      recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
       description: 'The direction of the heatwaves (angle relative to the shape), needs innerGlow or outerGlow > 0',
     },
@@ -39,6 +40,7 @@ export const heatmapDef: ShaderDef = {
       type: 'number',
       defaultValue: defaultParams.noise,
       min: 0,
+      recommendedRange: [0, 1],
       description: 'Grain applied across the entire graphic',
     },
     {
@@ -46,6 +48,7 @@ export const heatmapDef: ShaderDef = {
       type: 'number',
       defaultValue: defaultParams.innerGlow,
       min: 0,
+      recommendedRange: [0, 1],
       description: 'The size of the heated area inside the input shape',
     },
     {
@@ -53,11 +56,13 @@ export const heatmapDef: ShaderDef = {
       type: 'number',
       defaultValue: defaultParams.outerGlow,
       min: 0,
+      recommendedRange: [0, 1],
       description: 'The size of the heated area outside the input shape',
     },
     {
       name: 'contour',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.contour,
       description: 'The heat intensity near the edges of the input shape',
     },
@@ -67,6 +72,12 @@ export const heatmapDef: ShaderDef = {
     //   description: 'Render the React Suspense boundary fallback while the image is being processed',
     //   options: ['true', 'false'],
     // },
-    ...animatedImageCommonParams,
+    ...animatedImageCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

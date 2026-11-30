@@ -26,12 +26,14 @@ export const wavesDef: ShaderDef = {
       name: 'frequency',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 2],
       defaultValue: defaultParams.frequency,
       description: 'Wave frequency (needs amplitude > 0)',
     },
     {
       name: 'amplitude',
       type: 'number',
+      recommendedRange: [0, 10],
       defaultValue: defaultParams.amplitude,
       description: 'Wave amplitude (at frequency = 0 it only shifts the lines)',
     },
@@ -39,6 +41,7 @@ export const wavesDef: ShaderDef = {
       name: 'spacing',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 10],
       defaultValue: defaultParams.spacing,
       description: 'The space between every two wavy lines',
     },
@@ -54,6 +57,7 @@ export const wavesDef: ShaderDef = {
       name: 'softness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
@@ -66,6 +70,6 @@ export const wavesDef: ShaderDef = {
       description:
         'Line shape control: zigzag at 0, sine at 1, irregular waves at 2 and 3. Intermediate values morph gradually between these shapes (needs amplitude > 0, frequency > 0)',
     },
-    ...staticCommonParams,
+    ...staticCommonParams.map((p): typeof p => (p.name === 'scale' ? { ...p, recommendedRange: [0.01, 10] } : p)),
   ],
 };

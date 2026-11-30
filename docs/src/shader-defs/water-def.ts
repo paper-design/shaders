@@ -31,6 +31,7 @@ export const waterDef: ShaderDef = {
     {
       name: 'caustic',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.caustic,
       description: 'Power of caustic distortion (needs image)',
     },
@@ -46,6 +47,7 @@ export const waterDef: ShaderDef = {
       name: 'size',
       type: 'number',
       min: 0,
+      recommendedRange: [0.01, 7],
       defaultValue: defaultParams.size,
       description: 'Pattern scale relative to the image',
     },
@@ -53,6 +55,7 @@ export const waterDef: ShaderDef = {
       name: 'highlights',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.highlights,
       description:
         'A coloring added over the image/background, following the caustic shape (needs colorHighlight alpha > 0)',
@@ -61,15 +64,23 @@ export const waterDef: ShaderDef = {
       name: 'layering',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.layering,
       description: 'The power of 2nd layer of caustic distortion (needs caustic or highlights > 0)',
     },
     {
       name: 'waves',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.waves,
       description: 'Additional distortion based in simplex noise, independent from caustic',
     },
-    ...animatedImageCommonParams,
+    ...animatedImageCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 2] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.1, 4] }
+          : p
+    ),
   ],
 };

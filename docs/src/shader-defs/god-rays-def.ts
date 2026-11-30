@@ -34,6 +34,7 @@ export const godRaysDef: ShaderDef = {
       name: 'intensity',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.intensity,
       description: 'Visibility/strength of the rays',
     },
@@ -41,6 +42,7 @@ export const godRaysDef: ShaderDef = {
       name: 'density',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.density,
       description: 'The number of rays',
     },
@@ -48,6 +50,7 @@ export const godRaysDef: ShaderDef = {
       name: 'spotty',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.spotty,
       description: 'The length of the rays',
     },
@@ -55,6 +58,7 @@ export const godRaysDef: ShaderDef = {
       name: 'midSize',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 10],
       defaultValue: defaultParams.midSize,
       description: 'Size of the circular glow shape in the center (needs midIntensity > 0)',
     },
@@ -62,15 +66,23 @@ export const godRaysDef: ShaderDef = {
       name: 'midIntensity',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.midIntensity,
       description: 'Brightness/intensity of the central glow (needs midSize > 0)',
     },
     {
       name: 'bloom',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.bloom,
       description: 'Strength of the bloom/overlay effect',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [-10, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

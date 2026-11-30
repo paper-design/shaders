@@ -35,6 +35,7 @@ export const dotOrbitDef: ShaderDef = {
       name: 'sizeRange',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.sizeRange,
       description: 'Random variation in shape size (0 = uniform size, higher = random value up to base size)',
     },
@@ -43,6 +44,7 @@ export const dotOrbitDef: ShaderDef = {
       type: 'number',
       min: -2,
       max: 2,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.spreading,
       description: 'Maximum orbit distance (dots are static at spreading = 0)',
     },
@@ -56,6 +58,12 @@ export const dotOrbitDef: ShaderDef = {
       description:
         'Number of extra colors between base colors (1 = N color palette, 2 = 2×N color palette, 3 = 3×N color palette, etc), needs 2+ colors',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

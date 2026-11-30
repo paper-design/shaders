@@ -19,6 +19,7 @@ export const simplexNoiseDef: ShaderDef = {
       name: 'stepsPerColor',
       type: 'number',
       min: 1,
+      recommendedRange: [1, 10],
       step: 1,
       defaultValue: defaultParams.stepsPerColor,
       description:
@@ -32,6 +33,12 @@ export const simplexNoiseDef: ShaderDef = {
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient), needs 2+ colors',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 10] }
+          : p
+    ),
   ],
 };

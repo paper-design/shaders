@@ -26,6 +26,7 @@ export const metaballsDef: ShaderDef = {
       name: 'size',
       type: 'number',
       min: 0,
+      recommendedRange: [0.01, 1.25],
       defaultValue: defaultParams.size,
       description: 'The size of the balls',
     },
@@ -37,6 +38,12 @@ export const metaballsDef: ShaderDef = {
       defaultValue: defaultParams.count,
       description: 'Number of balls (fractional values shrink the last ball)',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

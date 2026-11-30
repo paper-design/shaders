@@ -26,6 +26,7 @@ export const swirlDef: ShaderDef = {
       name: 'softness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
@@ -33,6 +34,7 @@ export const swirlDef: ShaderDef = {
       name: 'bandCount',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 15],
       step: 1,
       defaultValue: defaultParams.bandCount,
       description: 'Number of color bands (0 for concentric ripples)',
@@ -41,12 +43,14 @@ export const swirlDef: ShaderDef = {
       name: 'twist',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.twist,
       description: 'Vortex power (0 = straight sectoral shapes)',
     },
     {
       name: 'proportion',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.proportion,
       description: 'Blend point between colors (0.5 = equal distribution)',
     },
@@ -54,6 +58,7 @@ export const swirlDef: ShaderDef = {
       name: 'center',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.center,
       description: 'How far from the center the swirl colors begin to appear (needs twist > 0)',
     },
@@ -69,9 +74,16 @@ export const swirlDef: ShaderDef = {
       name: 'noiseFrequency',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 2],
       defaultValue: defaultParams.noiseFrequency,
       description: 'Noise frequency (needs noise > 0)',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [-10, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

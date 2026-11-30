@@ -37,6 +37,7 @@ export const liquidMetalDef: ShaderDef = {
     {
       name: 'repetition',
       type: 'number',
+      recommendedRange: [1, 10],
       defaultValue: defaultParams.repetition,
       description: 'Density of pattern stripes',
     },
@@ -51,6 +52,7 @@ export const liquidMetalDef: ShaderDef = {
     {
       name: 'distortion',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.distortion,
       description: 'Noise distortion over the stripes pattern',
     },
@@ -58,24 +60,28 @@ export const liquidMetalDef: ShaderDef = {
       name: 'softness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
     {
       name: 'angle',
       type: 'number',
+      recommendedRange: [-360, 360],
       defaultValue: defaultParams.angle,
       description: 'The direction of pattern animation (angle relative to the shape)',
     },
     {
       name: 'shiftRed',
       type: 'number',
+      recommendedRange: [-1, 1],
       defaultValue: defaultParams.shiftRed,
       description: 'R-channel dispersion',
     },
     {
       name: 'shiftBlue',
       type: 'number',
+      recommendedRange: [-1, 1],
       defaultValue: defaultParams.shiftBlue,
       description: 'B-channel dispersion',
     },
@@ -91,6 +97,12 @@ export const liquidMetalDef: ShaderDef = {
     //   description: 'TODO',
     //   options: ['true', 'false'],
     // },
-    ...animatedImageCommonParams,
+    ...animatedImageCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

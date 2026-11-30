@@ -49,6 +49,7 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'thickness',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.thickness,
       description: 'The border base width',
     },
@@ -56,6 +57,7 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'intensity',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.intensity,
       description: 'Thickness of individual color spots (amplified by softness)',
     },
@@ -63,6 +65,7 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'bloom',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.bloom,
       description: 'The power of glow (0 = normal color blending, 1 = fully additive blending)',
     },
@@ -78,6 +81,7 @@ export const pulsingBorderDef: ShaderDef = {
     {
       name: 'spotSize',
       type: 'number',
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.spotSize,
       description: 'Angular size of spots',
     },
@@ -93,6 +97,7 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'smoke',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.smoke,
       description: 'Optional noisy shape extending the border shape',
     },
@@ -100,6 +105,7 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'smokeSize',
       type: 'number',
       min: 0,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.smokeSize,
       description: 'The size of the smoke effect (needs smoke > 0)',
     },
@@ -144,6 +150,12 @@ export const pulsingBorderDef: ShaderDef = {
       description:
         'Shorthand for marginLeft, marginRight, marginTop and marginBottom: sets all four at once, a side set on its own wins',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 2] }
+          : p
+    ),
   ],
 };

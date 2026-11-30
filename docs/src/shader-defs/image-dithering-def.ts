@@ -61,6 +61,7 @@ export const imageDitheringDef: ShaderDef = {
       name: 'size',
       type: 'number',
       min: 0,
+      recommendedRange: [0.1, 120],
       defaultValue: defaultParams.size,
       description: 'Pixel size of dithering grid; linked to the screen space, not to the image box',
     },
@@ -73,6 +74,6 @@ export const imageDitheringDef: ShaderDef = {
       defaultValue: defaultParams.colorSteps,
       description: 'Number of colors to use (applies to both color modes)',
     },
-    ...staticImageCommonParams,
+    ...staticImageCommonParams.map((p): typeof p => (p.name === 'scale' ? { ...p, recommendedRange: [0.1, 4] } : p)),
   ],
 };
