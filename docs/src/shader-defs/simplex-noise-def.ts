@@ -19,7 +19,6 @@ export const simplexNoiseDef: ShaderDef = {
       name: 'stepsPerColor',
       type: 'number',
       min: 1,
-      max: 10,
       step: 1,
       defaultValue: defaultParams.stepsPerColor,
       description:
