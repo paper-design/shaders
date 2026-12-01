@@ -11,7 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { waterDef } from '@/shader-defs/water-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -77,12 +77,12 @@ const WaterWithControls = () => {
       ),
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(waterDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(waterDef, 'scale'), order: 201 },
-          size: { value: defaults.size, ...levaRange(waterDef, 'size'), order: 202 },
-          highlights: { value: defaults.highlights, ...levaRange(waterDef, 'highlights'), order: 203 },
-          layering: { value: defaults.layering, ...levaRange(waterDef, 'layering'), order: 204 },
-          waves: { value: defaults.waves, ...levaRange(waterDef, 'waves'), order: 205 },
+          speed: { ...levaSlider(waterDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(waterDef, 'scale', defaults.scale), order: 201 },
+          size: { ...levaSlider(waterDef, 'size', defaults.size, { snaps: [1] }), order: 202 },
+          highlights: { ...levaSlider(waterDef, 'highlights', defaults.highlights), order: 203 },
+          layering: { ...levaSlider(waterDef, 'layering', defaults.layering), order: 204 },
+          waves: { ...levaSlider(waterDef, 'waves', defaults.waves), order: 205 },
         },
         { order: 200 }
       ),
@@ -96,8 +96,8 @@ const WaterWithControls = () => {
       ImageOptions: folder(
         {
           fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
-          caustic: { value: defaults.caustic, ...levaRange(waterDef, 'caustic'), order: 201 },
-          edges: { value: defaults.edges, ...levaRange(waterDef, 'edges'), order: 202 },
+          caustic: { ...levaSlider(waterDef, 'caustic', defaults.caustic), order: 201 },
+          edges: { ...levaSlider(waterDef, 'edges', defaults.edges), order: 202 },
         },
         { order: 1 }
       ),

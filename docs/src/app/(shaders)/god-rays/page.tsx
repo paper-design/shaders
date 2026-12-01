@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { godRaysDef } from '@/shader-defs/god-rays-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -28,22 +28,22 @@ const GodRaysWithControls = () => {
       colorBloom: { value: toHsla(defaults.colorBloom), order: 101 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(godRaysDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(godRaysDef, 'scale'), order: 201 },
-          intensity: { value: defaults.intensity, ...levaRange(godRaysDef, 'intensity'), order: 202 },
-          density: { value: defaults.density, ...levaRange(godRaysDef, 'density'), order: 203 },
-          spotty: { value: defaults.spotty, ...levaRange(godRaysDef, 'spotty'), order: 204 },
-          midSize: { value: defaults.midSize, ...levaRange(godRaysDef, 'midSize'), order: 205 },
-          midIntensity: { value: defaults.midIntensity, ...levaRange(godRaysDef, 'midIntensity'), order: 206 },
-          bloom: { value: defaults.bloom, ...levaRange(godRaysDef, 'bloom'), order: 207 },
+          speed: { ...levaSlider(godRaysDef, 'speed', defaults.speed, { snaps: [0] }), order: 200 },
+          scale: { ...levaSlider(godRaysDef, 'scale', defaults.scale), order: 201 },
+          intensity: { ...levaSlider(godRaysDef, 'intensity', defaults.intensity), order: 202 },
+          density: { ...levaSlider(godRaysDef, 'density', defaults.density), order: 203 },
+          spotty: { ...levaSlider(godRaysDef, 'spotty', defaults.spotty), order: 204 },
+          midSize: { ...levaSlider(godRaysDef, 'midSize', defaults.midSize, { snaps: [1] }), order: 205 },
+          midIntensity: { ...levaSlider(godRaysDef, 'midIntensity', defaults.midIntensity), order: 206 },
+          bloom: { ...levaSlider(godRaysDef, 'bloom', defaults.bloom), order: 207 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, ...levaRange(godRaysDef, 'offsetX'), order: 208 },
-          offsetY: { value: defaults.offsetY, ...levaRange(godRaysDef, 'offsetY'), order: 209 },
-          rotation: { value: defaults.rotation, ...levaRange(godRaysDef, 'rotation', 1), order: 210 },
+          offsetX: { ...levaSlider(godRaysDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 208 },
+          offsetY: { ...levaSlider(godRaysDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 209 },
+          rotation: { ...levaSlider(godRaysDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 210 },
         },
         { order: 300 }
       ),

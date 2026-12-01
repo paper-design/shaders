@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { smokeRingDef } from '@/shader-defs/smoke-ring-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -27,15 +27,14 @@ const SmokeRingWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(smokeRingDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(smokeRingDef, 'scale'), order: 201 },
-          thickness: { value: defaults.thickness, ...levaRange(smokeRingDef, 'thickness'), order: 202 },
-          radius: { value: defaults.radius, ...levaRange(smokeRingDef, 'radius'), order: 203 },
-          innerShape: { value: defaults.innerShape, ...levaRange(smokeRingDef, 'innerShape'), order: 204 },
-          noiseScale: { value: defaults.noiseScale, ...levaRange(smokeRingDef, 'noiseScale'), order: 205 },
+          speed: { ...levaSlider(smokeRingDef, 'speed', defaults.speed, { snaps: [0] }), order: 200 },
+          scale: { ...levaSlider(smokeRingDef, 'scale', defaults.scale), order: 201 },
+          thickness: { ...levaSlider(smokeRingDef, 'thickness', defaults.thickness), order: 202 },
+          radius: { ...levaSlider(smokeRingDef, 'radius', defaults.radius), order: 203 },
+          innerShape: { ...levaSlider(smokeRingDef, 'innerShape', defaults.innerShape, { snaps: [1] }), order: 204 },
+          noiseScale: { ...levaSlider(smokeRingDef, 'noiseScale', defaults.noiseScale, { snaps: [1] }), order: 205 },
           noiseIterations: {
-            value: defaults.noiseIterations,
-            ...levaRange(smokeRingDef, 'noiseIterations'),
+            ...levaSlider(smokeRingDef, 'noiseIterations', defaults.noiseIterations),
             order: 206,
           },
         },
@@ -43,9 +42,9 @@ const SmokeRingWithControls = () => {
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, ...levaRange(smokeRingDef, 'offsetX'), order: 207 },
-          offsetY: { value: defaults.offsetY, ...levaRange(smokeRingDef, 'offsetY'), order: 208 },
-          rotation: { value: defaults.rotation, ...levaRange(smokeRingDef, 'rotation', 1), order: 209 },
+          offsetX: { ...levaSlider(smokeRingDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 207 },
+          offsetY: { ...levaSlider(smokeRingDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 208 },
+          rotation: { ...levaSlider(smokeRingDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 209 },
         },
         { order: 300 }
       ),

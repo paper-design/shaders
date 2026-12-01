@@ -9,7 +9,7 @@ import { staticMeshGradientMeta } from '@paper-design/shaders';
 import { useColors } from '@/helpers/use-colors';
 import { ShaderDetails } from '@/components/shader-details';
 import { staticMeshGradientDef } from '@/shader-defs/static-mesh-gradient-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,22 +25,21 @@ const StaticMeshGradientWithControls = () => {
     return {
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(staticMeshGradientDef, 'scale'), order: 200 },
-          positions: { value: defaults.positions, ...levaRange(staticMeshGradientDef, 'positions'), order: 201 },
-          waveX: { value: defaults.waveX, ...levaRange(staticMeshGradientDef, 'waveX'), order: 202 },
-          waveXShift: { value: defaults.waveXShift, ...levaRange(staticMeshGradientDef, 'waveXShift'), order: 203 },
-          waveY: { value: defaults.waveY, ...levaRange(staticMeshGradientDef, 'waveY'), order: 204 },
-          waveYShift: { value: defaults.waveYShift, ...levaRange(staticMeshGradientDef, 'waveYShift'), order: 205 },
-          mixing: { value: defaults.mixing, ...levaRange(staticMeshGradientDef, 'mixing'), order: 206 },
+          scale: { ...levaSlider(staticMeshGradientDef, 'scale', defaults.scale), order: 200 },
+          positions: { ...levaSlider(staticMeshGradientDef, 'positions', defaults.positions), order: 201 },
+          waveX: { ...levaSlider(staticMeshGradientDef, 'waveX', defaults.waveX), order: 202 },
+          waveXShift: { ...levaSlider(staticMeshGradientDef, 'waveXShift', defaults.waveXShift), order: 203 },
+          waveY: { ...levaSlider(staticMeshGradientDef, 'waveY', defaults.waveY), order: 204 },
+          waveYShift: { ...levaSlider(staticMeshGradientDef, 'waveYShift', defaults.waveYShift), order: 205 },
+          mixing: { ...levaSlider(staticMeshGradientDef, 'mixing', defaults.mixing), order: 206 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, ...levaRange(staticMeshGradientDef, 'grainMixer'), order: 207 },
+          grainMixer: { ...levaSlider(staticMeshGradientDef, 'grainMixer', defaults.grainMixer), order: 207 },
           grainOverlay: {
-            value: defaults.grainOverlay,
-            ...levaRange(staticMeshGradientDef, 'grainOverlay'),
+            ...levaSlider(staticMeshGradientDef, 'grainOverlay', defaults.grainOverlay),
             order: 208,
           },
         },
@@ -48,9 +47,12 @@ const StaticMeshGradientWithControls = () => {
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(staticMeshGradientDef, 'rotation', 1), order: 209 },
-          offsetX: { value: defaults.offsetX, ...levaRange(staticMeshGradientDef, 'offsetX'), order: 210 },
-          offsetY: { value: defaults.offsetY, ...levaRange(staticMeshGradientDef, 'offsetY'), order: 211 },
+          rotation: {
+            ...levaSlider(staticMeshGradientDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 209,
+          },
+          offsetX: { ...levaSlider(staticMeshGradientDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 210 },
+          offsetY: { ...levaSlider(staticMeshGradientDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 211 },
         },
         { order: 400 }
       ),

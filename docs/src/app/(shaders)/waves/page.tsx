@@ -9,7 +9,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { wavesDef } from '@/shader-defs/waves-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -27,19 +27,19 @@ const WavesWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(wavesDef, 'scale'), order: 200 },
-          frequency: { value: defaults.frequency, ...levaRange(wavesDef, 'frequency'), order: 201 },
-          amplitude: { value: defaults.amplitude, ...levaRange(wavesDef, 'amplitude'), order: 202 },
-          spacing: { value: defaults.spacing, ...levaRange(wavesDef, 'spacing'), order: 203 },
-          proportion: { value: defaults.proportion, ...levaRange(wavesDef, 'proportion'), order: 204 },
-          softness: { value: defaults.softness, ...levaRange(wavesDef, 'softness'), order: 205 },
-          shape: { value: defaults.shape, ...levaRange(wavesDef, 'shape'), order: 206 },
+          scale: { ...levaSlider(wavesDef, 'scale', defaults.scale), order: 200 },
+          frequency: { ...levaSlider(wavesDef, 'frequency', defaults.frequency, { snaps: [1] }), order: 201 },
+          amplitude: { ...levaSlider(wavesDef, 'amplitude', defaults.amplitude, { snaps: [1] }), order: 202 },
+          spacing: { ...levaSlider(wavesDef, 'spacing', defaults.spacing, { snaps: [1] }), order: 203 },
+          proportion: { ...levaSlider(wavesDef, 'proportion', defaults.proportion, { snaps: [0.5] }), order: 204 },
+          softness: { ...levaSlider(wavesDef, 'softness', defaults.softness), order: 205 },
+          shape: { ...levaSlider(wavesDef, 'shape', defaults.shape, { snaps: [1] }), order: 206 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(wavesDef, 'rotation', 1), order: 207 },
+          rotation: { ...levaSlider(wavesDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 207 },
         },
         { order: 300 }
       ),

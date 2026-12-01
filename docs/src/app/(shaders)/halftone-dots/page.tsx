@@ -17,7 +17,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { halftoneDotsDef } from '@/shader-defs/halftone-dots-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -83,7 +83,7 @@ const HalftoneDotsWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(halftoneDotsDef, 'scale'), order: 200 },
+          scale: { ...levaSlider(halftoneDotsDef, 'scale', defaults.scale), order: 200 },
           type: {
             value: defaults.type,
             options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
@@ -96,17 +96,17 @@ const HalftoneDotsWithControls = () => {
             options: Object.keys(HalftoneDotsGrids) as HalftoneDotsGrid[],
             order: 204,
           },
-          size: { value: defaults.size, ...levaRange(halftoneDotsDef, 'size'), order: 205 },
-          radius: { value: defaults.radius, ...levaRange(halftoneDotsDef, 'radius'), order: 206 },
-          contrast: { value: defaults.contrast, ...levaRange(halftoneDotsDef, 'contrast'), order: 207 },
+          size: { ...levaSlider(halftoneDotsDef, 'size', defaults.size), order: 205 },
+          radius: { ...levaSlider(halftoneDotsDef, 'radius', defaults.radius, { snaps: [1] }), order: 206 },
+          contrast: { ...levaSlider(halftoneDotsDef, 'contrast', defaults.contrast), order: 207 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, ...levaRange(halftoneDotsDef, 'grainMixer'), order: 208 },
-          grainOverlay: { value: defaults.grainOverlay, ...levaRange(halftoneDotsDef, 'grainOverlay'), order: 209 },
-          grainSize: { value: defaults.grainSize, ...levaRange(halftoneDotsDef, 'grainSize'), order: 210 },
+          grainMixer: { ...levaSlider(halftoneDotsDef, 'grainMixer', defaults.grainMixer), order: 208 },
+          grainOverlay: { ...levaSlider(halftoneDotsDef, 'grainOverlay', defaults.grainOverlay), order: 209 },
+          grainSize: { ...levaSlider(halftoneDotsDef, 'grainSize', defaults.grainSize), order: 210 },
         },
         { order: 300 }
       ),

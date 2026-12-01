@@ -11,7 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { halftoneCmykDef } from '@/shader-defs/halftone-cmyk-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -80,42 +80,42 @@ const HalftoneCmykWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(halftoneCmykDef, 'scale'), order: 200 },
+          scale: { ...levaSlider(halftoneCmykDef, 'scale', defaults.scale), order: 200 },
           type: {
             value: defaults.type,
             options: Object.keys(HalftoneCmykTypes) as HalftoneCmykType[],
             order: 201,
           },
-          size: { value: defaults.size, ...levaRange(halftoneCmykDef, 'size'), order: 202 },
-          gridNoise: { value: defaults.gridNoise, ...levaRange(halftoneCmykDef, 'gridNoise'), order: 203 },
-          softness: { value: defaults.softness, ...levaRange(halftoneCmykDef, 'softness'), order: 204 },
-          contrast: { value: defaults.contrast, ...levaRange(halftoneCmykDef, 'contrast'), order: 205 },
+          size: { ...levaSlider(halftoneCmykDef, 'size', defaults.size), order: 202 },
+          gridNoise: { ...levaSlider(halftoneCmykDef, 'gridNoise', defaults.gridNoise), order: 203 },
+          softness: { ...levaSlider(halftoneCmykDef, 'softness', defaults.softness), order: 204 },
+          contrast: { ...levaSlider(halftoneCmykDef, 'contrast', defaults.contrast, { snaps: [1] }), order: 205 },
         },
         { order: 200 }
       ),
       Gain: folder(
         {
-          gainC: { value: defaults.gainC, ...levaRange(halftoneCmykDef, 'gainC'), order: 206 },
-          gainM: { value: defaults.gainM, ...levaRange(halftoneCmykDef, 'gainM'), order: 207 },
-          gainY: { value: defaults.gainY, ...levaRange(halftoneCmykDef, 'gainY'), order: 208 },
-          gainK: { value: defaults.gainK, ...levaRange(halftoneCmykDef, 'gainK'), order: 209 },
+          gainC: { ...levaSlider(halftoneCmykDef, 'gainC', defaults.gainC, { snaps: [0] }), order: 206 },
+          gainM: { ...levaSlider(halftoneCmykDef, 'gainM', defaults.gainM, { snaps: [0] }), order: 207 },
+          gainY: { ...levaSlider(halftoneCmykDef, 'gainY', defaults.gainY, { snaps: [0] }), order: 208 },
+          gainK: { ...levaSlider(halftoneCmykDef, 'gainK', defaults.gainK, { snaps: [0] }), order: 209 },
         },
         { order: 300 }
       ),
       Flood: folder(
         {
-          floodC: { value: defaults.floodC, ...levaRange(halftoneCmykDef, 'floodC'), order: 210 },
-          floodM: { value: defaults.floodM, ...levaRange(halftoneCmykDef, 'floodM'), order: 211 },
-          floodY: { value: defaults.floodY, ...levaRange(halftoneCmykDef, 'floodY'), order: 212 },
-          floodK: { value: defaults.floodK, ...levaRange(halftoneCmykDef, 'floodK'), order: 213 },
+          floodC: { ...levaSlider(halftoneCmykDef, 'floodC', defaults.floodC), order: 210 },
+          floodM: { ...levaSlider(halftoneCmykDef, 'floodM', defaults.floodM), order: 211 },
+          floodY: { ...levaSlider(halftoneCmykDef, 'floodY', defaults.floodY), order: 212 },
+          floodK: { ...levaSlider(halftoneCmykDef, 'floodK', defaults.floodK), order: 213 },
         },
         { order: 400 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, ...levaRange(halftoneCmykDef, 'grainMixer'), order: 214 },
-          grainOverlay: { value: defaults.grainOverlay, ...levaRange(halftoneCmykDef, 'grainOverlay'), order: 215 },
-          grainSize: { value: defaults.grainSize, ...levaRange(halftoneCmykDef, 'grainSize'), order: 216 },
+          grainMixer: { ...levaSlider(halftoneCmykDef, 'grainMixer', defaults.grainMixer), order: 214 },
+          grainOverlay: { ...levaSlider(halftoneCmykDef, 'grainOverlay', defaults.grainOverlay), order: 215 },
+          grainSize: { ...levaSlider(halftoneCmykDef, 'grainSize', defaults.grainSize), order: 216 },
         },
         { order: 500 }
       ),

@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { grainGradientDef } from '@/shader-defs/grain-gradient-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -27,24 +27,27 @@ const GrainGradientWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(grainGradientDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(grainGradientDef, 'scale'), order: 201 },
+          speed: { ...levaSlider(grainGradientDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(grainGradientDef, 'scale', defaults.scale), order: 201 },
           shape: {
             value: defaults.shape,
             options: Object.keys(GrainGradientShapes) as GrainGradientShape[],
             order: 202,
           },
-          softness: { value: defaults.softness, ...levaRange(grainGradientDef, 'softness'), order: 203 },
-          intensity: { value: defaults.intensity, ...levaRange(grainGradientDef, 'intensity'), order: 204 },
-          noise: { value: defaults.noise, ...levaRange(grainGradientDef, 'noise'), order: 205 },
+          softness: { ...levaSlider(grainGradientDef, 'softness', defaults.softness), order: 203 },
+          intensity: { ...levaSlider(grainGradientDef, 'intensity', defaults.intensity), order: 204 },
+          noise: { ...levaSlider(grainGradientDef, 'noise', defaults.noise), order: 205 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(grainGradientDef, 'rotation', 1), order: 206 },
-          offsetX: { value: defaults.offsetX, ...levaRange(grainGradientDef, 'offsetX'), order: 207 },
-          offsetY: { value: defaults.offsetY, ...levaRange(grainGradientDef, 'offsetY'), order: 208 },
+          rotation: {
+            ...levaSlider(grainGradientDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 206,
+          },
+          offsetX: { ...levaSlider(grainGradientDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 207 },
+          offsetY: { ...levaSlider(grainGradientDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 208 },
         },
         { order: 300 }
       ),

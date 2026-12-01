@@ -8,7 +8,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { neuroNoiseDef } from '@/shader-defs/neuro-noise-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -34,16 +34,19 @@ const NeuroNoiseWithControls = () => {
       ),
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(neuroNoiseDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(neuroNoiseDef, 'scale'), order: 201 },
-          brightness: { value: defaults.brightness, ...levaRange(neuroNoiseDef, 'brightness'), order: 202 },
-          contrast: { value: defaults.contrast, ...levaRange(neuroNoiseDef, 'contrast'), order: 203 },
+          speed: { ...levaSlider(neuroNoiseDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(neuroNoiseDef, 'scale', defaults.scale), order: 201 },
+          brightness: { ...levaSlider(neuroNoiseDef, 'brightness', defaults.brightness), order: 202 },
+          contrast: { ...levaSlider(neuroNoiseDef, 'contrast', defaults.contrast), order: 203 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(neuroNoiseDef, 'rotation', 1), order: 204 },
+          rotation: {
+            ...levaSlider(neuroNoiseDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 204,
+          },
         },
         { order: 300 }
       ),

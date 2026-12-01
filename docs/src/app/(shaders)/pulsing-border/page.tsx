@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { pulsingBorderDef } from '@/shader-defs/pulsing-border-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -26,44 +26,60 @@ const PulsingBorderWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(pulsingBorderDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(pulsingBorderDef, 'scale'), order: 201 },
+          speed: { ...levaSlider(pulsingBorderDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(pulsingBorderDef, 'scale', defaults.scale), order: 201 },
           aspectRatio: {
             value: defaults.aspectRatio,
             options: Object.keys(PulsingBorderAspectRatios) as PulsingBorderAspectRatio[],
             order: 202,
           },
-          roundness: { value: defaults.roundness, ...levaRange(pulsingBorderDef, 'roundness'), order: 203 },
-          softness: { value: defaults.softness, ...levaRange(pulsingBorderDef, 'softness'), order: 204 },
-          thickness: { value: defaults.thickness, ...levaRange(pulsingBorderDef, 'thickness'), order: 205 },
-          intensity: { value: defaults.intensity, ...levaRange(pulsingBorderDef, 'intensity'), order: 206 },
-          bloom: { value: defaults.bloom, ...levaRange(pulsingBorderDef, 'bloom'), order: 207 },
+          roundness: { ...levaSlider(pulsingBorderDef, 'roundness', defaults.roundness), order: 203 },
+          softness: { ...levaSlider(pulsingBorderDef, 'softness', defaults.softness), order: 204 },
+          thickness: { ...levaSlider(pulsingBorderDef, 'thickness', defaults.thickness), order: 205 },
+          intensity: { ...levaSlider(pulsingBorderDef, 'intensity', defaults.intensity), order: 206 },
+          bloom: { ...levaSlider(pulsingBorderDef, 'bloom', defaults.bloom), order: 207 },
           spots: {
-            value: defaults.spots,
-            ...levaRange(pulsingBorderDef, 'spots'),
+            ...levaSlider(pulsingBorderDef, 'spots', defaults.spots),
             order: 208,
           },
-          spotSize: { value: defaults.spotSize, ...levaRange(pulsingBorderDef, 'spotSize'), order: 209 },
-          pulse: { value: defaults.pulse, ...levaRange(pulsingBorderDef, 'pulse'), order: 210 },
-          smoke: { value: defaults.smoke, ...levaRange(pulsingBorderDef, 'smoke'), order: 211 },
-          smokeSize: { value: defaults.smokeSize, ...levaRange(pulsingBorderDef, 'smokeSize'), order: 212 },
+          spotSize: { ...levaSlider(pulsingBorderDef, 'spotSize', defaults.spotSize), order: 209 },
+          pulse: { ...levaSlider(pulsingBorderDef, 'pulse', defaults.pulse), order: 210 },
+          smoke: { ...levaSlider(pulsingBorderDef, 'smoke', defaults.smoke), order: 211 },
+          smokeSize: { ...levaSlider(pulsingBorderDef, 'smokeSize', defaults.smokeSize), order: 212 },
         },
         { order: 200 }
       ),
       Margins: folder(
         {
-          marginLeft: { value: defaults.marginLeft, ...levaRange(pulsingBorderDef, 'marginLeft'), order: 213 },
-          marginRight: { value: defaults.marginRight, ...levaRange(pulsingBorderDef, 'marginRight'), order: 214 },
-          marginTop: { value: defaults.marginTop, ...levaRange(pulsingBorderDef, 'marginTop'), order: 215 },
-          marginBottom: { value: defaults.marginBottom, ...levaRange(pulsingBorderDef, 'marginBottom'), order: 216 },
+          marginLeft: {
+            ...levaSlider(pulsingBorderDef, 'marginLeft', defaults.marginLeft, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            order: 213,
+          },
+          marginRight: {
+            ...levaSlider(pulsingBorderDef, 'marginRight', defaults.marginRight, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            order: 214,
+          },
+          marginTop: {
+            ...levaSlider(pulsingBorderDef, 'marginTop', defaults.marginTop, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            order: 215,
+          },
+          marginBottom: {
+            ...levaSlider(pulsingBorderDef, 'marginBottom', defaults.marginBottom, {
+              snaps: [0.1, 0.3, 0.5, 0.7, 0.9],
+            }),
+            order: 216,
+          },
         },
         { order: 300 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(pulsingBorderDef, 'rotation', 1), order: 217 },
-          offsetX: { value: defaults.offsetX, ...levaRange(pulsingBorderDef, 'offsetX'), order: 218 },
-          offsetY: { value: defaults.offsetY, ...levaRange(pulsingBorderDef, 'offsetY'), order: 219 },
+          rotation: {
+            ...levaSlider(pulsingBorderDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 217,
+          },
+          offsetX: { ...levaSlider(pulsingBorderDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 218 },
+          offsetY: { ...levaSlider(pulsingBorderDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 219 },
         },
         { order: 400 }
       ),

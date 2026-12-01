@@ -13,7 +13,7 @@ import { ShaderDetails } from '@/components/shader-details';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { liquidMetalDef } from '@/shader-defs/liquid-metal-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { toHsla } from '@/helpers/color-utils';
 
 // Override just for the docs, we keep it transparent in the preset
@@ -41,23 +41,26 @@ const LiquidMetalWithControls = () => {
       ),
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(liquidMetalDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(liquidMetalDef, 'scale'), order: 201 },
-          repetition: { value: defaults.repetition, ...levaRange(liquidMetalDef, 'repetition'), order: 202 },
-          contour: { value: defaults.contour, ...levaRange(liquidMetalDef, 'contour'), order: 203 },
-          distortion: { value: defaults.distortion, ...levaRange(liquidMetalDef, 'distortion'), order: 204 },
-          softness: { value: defaults.softness, ...levaRange(liquidMetalDef, 'softness'), order: 205 },
-          angle: { value: defaults.angle, ...levaRange(liquidMetalDef, 'angle', 1), order: 206 },
-          shiftRed: { value: defaults.shiftRed, ...levaRange(liquidMetalDef, 'shiftRed'), order: 207 },
-          shiftBlue: { value: defaults.shiftBlue, ...levaRange(liquidMetalDef, 'shiftBlue'), order: 208 },
+          speed: { ...levaSlider(liquidMetalDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(liquidMetalDef, 'scale', defaults.scale), order: 201 },
+          repetition: { ...levaSlider(liquidMetalDef, 'repetition', defaults.repetition), order: 202 },
+          contour: { ...levaSlider(liquidMetalDef, 'contour', defaults.contour), order: 203 },
+          distortion: { ...levaSlider(liquidMetalDef, 'distortion', defaults.distortion), order: 204 },
+          softness: { ...levaSlider(liquidMetalDef, 'softness', defaults.softness), order: 205 },
+          angle: { ...levaSlider(liquidMetalDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 206 },
+          shiftRed: { ...levaSlider(liquidMetalDef, 'shiftRed', defaults.shiftRed, { snaps: [0] }), order: 207 },
+          shiftBlue: { ...levaSlider(liquidMetalDef, 'shiftBlue', defaults.shiftBlue, { snaps: [0] }), order: 208 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(liquidMetalDef, 'rotation', 1), order: 209 },
-          offsetX: { value: defaults.offsetX, ...levaRange(liquidMetalDef, 'offsetX'), order: 210 },
-          offsetY: { value: defaults.offsetY, ...levaRange(liquidMetalDef, 'offsetY'), order: 211 },
+          rotation: {
+            ...levaSlider(liquidMetalDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 209,
+          },
+          offsetX: { ...levaSlider(liquidMetalDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 210 },
+          offsetY: { ...levaSlider(liquidMetalDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 211 },
         },
         { order: 300 }
       ),
