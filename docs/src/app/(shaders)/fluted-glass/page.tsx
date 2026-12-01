@@ -112,19 +112,19 @@ const FlutedGlassWithControls = () => {
       Margin: folder(
         {
           marginLeft: {
-            ...levaSlider(flutedGlassDef, 'marginLeft', defaults.marginLeft, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(flutedGlassDef, 'marginLeft', defaults.marginLeft, { snaps: [0.5] }),
             order: 214,
           },
           marginRight: {
-            ...levaSlider(flutedGlassDef, 'marginRight', defaults.marginRight, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(flutedGlassDef, 'marginRight', defaults.marginRight, { snaps: [0.5] }),
             order: 215,
           },
           marginTop: {
-            ...levaSlider(flutedGlassDef, 'marginTop', defaults.marginTop, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(flutedGlassDef, 'marginTop', defaults.marginTop, { snaps: [0.5] }),
             order: 216,
           },
           marginBottom: {
-            ...levaSlider(flutedGlassDef, 'marginBottom', defaults.marginBottom, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(flutedGlassDef, 'marginBottom', defaults.marginBottom, { snaps: [0.5] }),
             order: 217,
           },
         },

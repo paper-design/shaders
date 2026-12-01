@@ -52,20 +52,20 @@ const PulsingBorderWithControls = () => {
       Margins: folder(
         {
           marginLeft: {
-            ...levaSlider(pulsingBorderDef, 'marginLeft', defaults.marginLeft, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(pulsingBorderDef, 'marginLeft', defaults.marginLeft, { snaps: [0.5] }),
             order: 213,
           },
           marginRight: {
-            ...levaSlider(pulsingBorderDef, 'marginRight', defaults.marginRight, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(pulsingBorderDef, 'marginRight', defaults.marginRight, { snaps: [0.5] }),
             order: 214,
           },
           marginTop: {
-            ...levaSlider(pulsingBorderDef, 'marginTop', defaults.marginTop, { snaps: [0.1, 0.3, 0.5, 0.7, 0.9] }),
+            ...levaSlider(pulsingBorderDef, 'marginTop', defaults.marginTop, { snaps: [0.5] }),
             order: 215,
           },
           marginBottom: {
             ...levaSlider(pulsingBorderDef, 'marginBottom', defaults.marginBottom, {
-              snaps: [0.1, 0.3, 0.5, 0.7, 0.9],
+              snaps: [0.5],
             }),
             order: 216,
           },
