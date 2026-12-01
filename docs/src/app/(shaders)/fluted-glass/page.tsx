@@ -15,13 +15,7 @@ import { flutedGlassDef } from '@/shader-defs/fluted-glass-def';
 import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
-import {
-  htmlInputOnly,
-  originControls,
-  htmlResetFolder,
-  imageInputOnly,
-  useIsHtmlInCanvasPage,
-} from '@/helpers/html-in-canvas-page';
+import { originControls, htmlResetFolder, imageInputOnly, useIsHtmlInCanvasPage } from '@/helpers/html-in-canvas-page';
 import { HtmlInCanvasDemo } from '@/components/html-in-canvas-demo';
 import Example, { params as exampleParams } from './html-in-canvas/example';
 
@@ -96,7 +90,8 @@ const FlutedGlassWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { ...levaSlider(flutedGlassDef, 'scale', defaults.scale), order: 200 },
+          scale: { ...levaSlider(flutedGlassDef, 'scale', defaults.scale), order: 200, ...imageInputOnly },
+          ...originControls(defaults, 200.1),
           shape: {
             value: defaults.shape,
             options: Object.keys(GlassGridShapes) as GlassGridShape[],
@@ -153,7 +148,13 @@ const FlutedGlassWithControls = () => {
         },
         { order: 0, ...imageInputOnly }
       ),
-      Presets: folder(presets, { order: -1 }),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+        },
+        { order: 1, ...imageInputOnly }
+      ),
+      Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   });
@@ -165,18 +166,12 @@ const FlutedGlassWithControls = () => {
   usePresetHighlight(isHtmlInCanvas ? [{ name: 'Reset', params: defaults }] : flutedGlassPresets, params);
   cleanUpLevaParams(params);
 
-  // Per-side margins override the shared one, so each page passes only the margins it shows
-  const { margin, marginLeft, marginRight, marginTop, marginBottom, ...restParams } = params;
-  const shaderParams = isHtmlInCanvas
-    ? { ...restParams, marginLeft, marginRight, marginTop, marginBottom }
-    : { ...restParams, margin };
-
   if (isHtmlInCanvas) {
     return (
       <HtmlInCanvasDemo
         Example={Example}
         shaderDef={flutedGlassDef}
-        currentParams={shaderParams}
+        currentParams={params}
         defaultParams={presetDefaults}
       />
     );
@@ -184,15 +179,15 @@ const FlutedGlassWithControls = () => {
 
   return (
     <>
-      <ShaderContainer shaderDef={flutedGlassDef} currentParams={shaderParams}>
-        <FlutedGlass onClick={handleClick} {...shaderParams} image={image} />
+      <ShaderContainer shaderDef={flutedGlassDef} currentParams={params}>
+        <FlutedGlass onClick={handleClick} {...params} image={image} />
       </ShaderContainer>
 
       <div onClick={handleClick} className="mx-auto mt-16 mb-48 w-fit text-base text-current/70 select-none">
         Click to change the sample image
       </div>
 
-      <ShaderDetails shaderDef={flutedGlassDef} currentParams={shaderParams} />
+      <ShaderDetails shaderDef={flutedGlassDef} currentParams={params} />
     </>
   );
 };

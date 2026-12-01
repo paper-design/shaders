@@ -62,7 +62,7 @@ export const halftoneDotsDef: ShaderDef = {
       min: 0,
       recommendedRange: [0.01, 1],
       defaultValue: defaultParams.size,
-      description: 'Grid size',
+      description: 'Grid size: relative to the image box for images, in px for HTML',
     },
     {
       name: 'radius',

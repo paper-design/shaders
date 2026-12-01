@@ -74,7 +74,6 @@ vec4 sampleImage(vec2 uv) {
   return image;
 }
 
-
 ${ proceduralHash21 }
 ${ declarePI }
 

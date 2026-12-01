@@ -90,7 +90,8 @@ const HalftoneDotsWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { ...levaSlider(halftoneDotsDef, 'scale', defaults.scale), order: 200 },
+          scale: { ...levaSlider(halftoneDotsDef, 'scale', defaults.scale), order: 200, ...imageInputOnly },
+          ...originControls(defaults, 200.1),
           type: {
             value: defaults.type,
             options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
@@ -121,7 +122,13 @@ const HalftoneDotsWithControls = () => {
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
-        { order: 0 }
+        { order: 0, ...imageInputOnly }
+      ),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+        },
+        { order: 1, ...imageInputOnly }
       ),
       Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
@@ -132,7 +139,7 @@ const HalftoneDotsWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, halftoneDotsDef);
-  usePresetHighlight(halftoneDotsPresets, params);
+  usePresetHighlight(isHtmlInCanvas ? [{ name: 'Reset', params: defaults }] : halftoneDotsPresets, params);
   cleanUpLevaParams(params);
 
   if (isHtmlInCanvas) {

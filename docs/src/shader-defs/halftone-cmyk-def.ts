@@ -62,7 +62,7 @@ export const halftoneCmykDef: ShaderDef = {
       min: 0,
       recommendedRange: [0.01, 1],
       defaultValue: defaultParams.size,
-      description: 'Grid size (relative to image box)',
+      description: 'Grid size: relative to the image box for images, in px for HTML',
     },
     {
       name: 'gridNoise',
@@ -171,7 +171,7 @@ export const halftoneCmykDef: ShaderDef = {
       recommendedRange: [0, 1],
       defaultValue: defaultParams.grainSize,
       description:
-        'Grain texture size for both grain and overlay, relative to image box (needs grainMixer or grainOverlay > 0)',
+        'Grain texture size for both grain and overlay: relative to the image box for images, in px for HTML (needs grainMixer or grainOverlay > 0)',
     },
     ...staticImageCommonParams.map((p): typeof p => (p.name === 'scale' ? { ...p, recommendedRange: [0.1, 4] } : p)),
   ],

@@ -99,7 +99,8 @@ const WaterWithControls = () => {
       Parameters: folder(
         {
           speed: { ...levaSlider(waterDef, 'speed', defaults.speed), order: 200 },
-          scale: { ...levaSlider(waterDef, 'scale', defaults.scale), order: 201 },
+          scale: { ...levaSlider(waterDef, 'scale', defaults.scale), order: 201, ...imageInputOnly },
+          ...originControls(defaults, 201.1),
           size: { ...levaSlider(waterDef, 'size', defaults.size, { snaps: [1] }), order: 202 },
           highlights: { ...levaSlider(waterDef, 'highlights', defaults.highlights), order: 203 },
           layering: { ...levaSlider(waterDef, 'layering', defaults.layering), order: 204 },
@@ -112,17 +113,17 @@ const WaterWithControls = () => {
           'Upload image': levaImageButton(setImageWithoutStatus),
           ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
         },
-        { order: 0 }
+        { order: 0, ...imageInputOnly }
       ),
       ImageOptions: folder(
         {
-          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200, ...imageInputOnly },
           caustic: { ...levaSlider(waterDef, 'caustic', defaults.caustic), order: 201 },
           edges: { ...levaSlider(waterDef, 'edges', defaults.edges), order: 202 },
         },
         { order: 1 }
       ),
-      Presets: folder(presets, { order: -1 }),
+      Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   }, [image]);

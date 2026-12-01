@@ -85,7 +85,8 @@ const ImageDitheringWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { ...levaSlider(imageDitheringDef, 'scale', defaults.scale), order: 200 },
+          scale: { ...levaSlider(imageDitheringDef, 'scale', defaults.scale), order: 200, ...imageInputOnly },
+          ...originControls(defaults, 200.1),
           type: { value: defaults.type, options: Object.keys(DitheringTypes) as DitheringType[], order: 201 },
           originalColors: { value: defaults.originalColors, order: 202 },
           inverted: { value: defaults.inverted, order: 203 },
@@ -100,15 +101,14 @@ const ImageDitheringWithControls = () => {
         },
         { order: 0, ...imageInputOnly }
       ),
-      Presets: folder(presets, { order: -1, ...imageInputOnly }),
-      Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
       ImageOptions: folder(
         {
           fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
         },
-        { order: 0, ...imageInputOnly }
+        { order: 1, ...imageInputOnly }
       ),
-      Presets: folder(presets, { order: -1 }),
+      Presets: folder(presets, { order: -1, ...imageInputOnly }),
+      Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   });
 

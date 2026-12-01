@@ -87,7 +87,8 @@ const HalftoneCmykWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { ...levaSlider(halftoneCmykDef, 'scale', defaults.scale), order: 200 },
+          scale: { ...levaSlider(halftoneCmykDef, 'scale', defaults.scale), order: 200, ...imageInputOnly },
+          ...originControls(defaults, 200.1),
           type: {
             value: defaults.type,
             options: Object.keys(HalftoneCmykTypes) as HalftoneCmykType[],
@@ -130,15 +131,15 @@ const HalftoneCmykWithControls = () => {
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
-        { order: 0 }
+        { order: 0, ...imageInputOnly }
       ),
       ImageOptions: folder(
         {
           fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
         },
-        { order: 1 }
+        { order: 1, ...imageInputOnly }
       ),
-      Presets: folder(presets, { order: -1 }),
+      Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   });

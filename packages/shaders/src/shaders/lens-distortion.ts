@@ -14,9 +14,9 @@ export const lensDistortionMeta = {
  *
  * Fragment shader uniforms:
  * - u_image (sampler2D): Source image texture, premultiplied alpha
- - u_imageIsHtml (bool): true when u_image is HTML. HTML is drawn 1:1, so the spread and its noise don't scale with the
- canvas. The lens itself (bulge, circle, focus zones) belongs to the frame, so it stays relative to the frame and centered in it
  * - u_imageAspectRatio (float): Aspect ratio of the source image
+ * - u_imageIsHtml (bool): true when u_image is HTML. HTML is drawn 1:1, so the spread and its noise don't scale with the
+ *   canvas. The lens itself (bulge, circle, focus zones) belongs to the frame, so it stays relative to the frame and centered in it
  * - u_spread (float): Color split strength, how far the layers are pushed apart; the master control for chromatic aberration: at 0 there is no split and other color controls do nothing (no limits, recommended 0 to 1)
  * - u_bias (float): Color distribution along the spread: 0 = even, toward ±1 = bunched at one end of the fan and spread out at the other, needs spread > 0, count > 2 (no limits, recommended -1 to 1)
  * - u_angle (float): Angle of the color spread in degrees, needs spread > 0, perspective < 1
@@ -36,7 +36,8 @@ export const lensDistortionMeta = {
  * - u_grainMixer (float): Scatters the spread with grain noise, breaking up the edges of the colored layers, needs spread > 0 (min 0, recommended 0 to 1)
  * - u_grainOverlay (float): Post-processing b/w grain overlay (min 0, recommended 0 to 1)
  * - u_imageX (float): Pans the image horizontally behind the effect without moving the effect, 0 = centered (no limits, recommended -1 to 1)
- * - u_imageY (float): Pans the image vertically behind the effect without moving the effect, 0 = centered (no limits, recommended -1 to 1)*
+ * - u_imageY (float): Pans the image vertically behind the effect without moving the effect, 0 = centered (no limits, recommended -1 to 1)
+ *
  * Vertex shader outputs (used in fragment shader):
  * - v_imageUV (vec2): Image UV coordinates with global sizing (rotation, scale, offset, etc) applied
  *
@@ -243,7 +244,7 @@ void main() {
   float edgeAA = clamp(2. * max(baseDerivative.x, baseDerivative.y), .001, .02);
 
   float spreadStrength;
-  vec2 spreadAxis = getSpread(fromCenter, radius, baseUV, edgeAA, inradius, outradius, reach, spreadStrength);
+  vec2 spreadAxis = getSpread(fromCenter, radius, baseUV, edgeAA, inradius, outradius, reach, htmlScale, spreadStrength);
   if (u_spread < 0.) spreadAxis = -spreadAxis;
 
   vec2 grainUV = vec2(0.);

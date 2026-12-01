@@ -5,7 +5,7 @@ import { useControls, button, folder } from 'leva';
 import { setParamsSafe, useResetLevaParams } from '@/helpers/use-reset-leva-params';
 import { usePresetHighlight } from '@/helpers/use-preset-highlight';
 import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
-import { ShaderFit, lensDistortionMeta } from '@paper-design/shaders';
+import { ShaderFit } from '@paper-design/shaders';
 import { levaImageButton } from '@/helpers/leva-image-button';
 import { useState, useEffect, useCallback } from 'react';
 import { ShaderDetails } from '@/components/shader-details';
@@ -76,7 +76,7 @@ const LensDistortionWithControls = () => {
     return {
       Parameters: folder(
         {
-          scale: { ...levaSlider(lensDistortionDef, 'scale', defaults.scale), order: 200 },
+          scale: { ...levaSlider(lensDistortionDef, 'scale', defaults.scale), order: 200, ...imageInputOnly },
           spread: { ...levaSlider(lensDistortionDef, 'spread', defaults.spread), order: 201 },
           bias: { ...levaSlider(lensDistortionDef, 'bias', defaults.bias, { snaps: [0] }), order: 202 },
           angle: { ...levaSlider(lensDistortionDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 203 },
@@ -116,19 +116,18 @@ const LensDistortionWithControls = () => {
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
-        { order: 0 }
+        { order: 0, ...imageInputOnly }
       ),
       ImageOptions: folder(
         {
-          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200, ...imageInputOnly },
           imageX: { ...levaSlider(lensDistortionDef, 'imageX', defaults.imageX, { snaps: [0] }), order: 201 },
           imageY: { ...levaSlider(lensDistortionDef, 'imageY', defaults.imageY, { snaps: [0] }), order: 202 },
         },
         { order: 1 }
       ),
-      Presets: folder(presets, { order: -1 }),
+      Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
-
     };
   });
 

@@ -42,7 +42,7 @@ function NumberRange({ param }: { param: ParamDef }) {
   );
 }
 
-const formatJsxAttribute = (key: string, value: unknown): string => {
+const formatJsxAttribute = (key: string, value: unknown, maxDecimals = 2): string => {
   if (value === true) {
     return key;
   }

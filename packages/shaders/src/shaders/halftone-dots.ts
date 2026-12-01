@@ -186,7 +186,7 @@ vec2 getGridOrigin() {
 }
 
 float sizeToPx(float size) {
-  return 1000. / mix(300., 7., pow(size, .7));
+  return 1000. / (size <= 1. ? mix(300., 7., pow(size, .7)) : 7. / size);
 }
 
 float getLumBall(vec2 p, vec2 pad, vec2 inCellOffset, float contrast, float baseR, float stepSize, out vec4 ballColor) {
@@ -233,7 +233,7 @@ void main() {
   vec2 cssSize = u_resolution / u_pixelRatio;
   float cellsPerSide = mix(300., 7., pow(u_size, .7));
   if (u_size > 1.) {
-      cellsPerSide = 7. / u_size;
+    cellsPerSide = 7. / u_size;
   }
   if (u_imageIsHtml) {
     cellsPerSide = cssSize.y / sizeToPx(u_size);
@@ -316,7 +316,7 @@ void main() {
   float grainDensity = u_grainSize <= 1. ? mix(2000., 200., u_grainSize) : 200. / (u_grainSize * u_grainSize);
   vec2 grainSize = grainDensity * vec2(1., 1. / u_imageAspectRatio);
   if (u_imageIsHtml) {
-      grainSize = mix(2000., 200., u_grainSize) * (cssSize / 1000.);
+    grainSize = grainDensity * (cssSize / 1000.);
   }
   vec2 grainUV = v_imageUV - getGridOrigin();
   grainUV *= grainSize;

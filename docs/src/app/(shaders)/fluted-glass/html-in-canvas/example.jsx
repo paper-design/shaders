@@ -19,8 +19,8 @@ export const params = {
   edges: 0,
   marginLeft: 0,
   marginRight: 0.1,
-  marginTop: 0.1,
-  marginBottom: 0.5,
+  marginTop: 0.5,
+  marginBottom: 0.1,
 };
 
 const shapes = ['prism', 'lens', 'contour', 'cascade', 'flat'];

@@ -93,7 +93,7 @@ out vec4 fragColor;
 
 ${ declarePI }
 float sizeToPx(float size) {
-  return 1000. / mix(200., 5., size);
+  return 1000. / (size <= 1. ? mix(200., 5., size) : 5. / size);
 }
 ${ rotation2 }
 ${ proceduralHash21 }

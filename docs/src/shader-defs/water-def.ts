@@ -50,7 +50,7 @@ export const waterDef: ShaderDef = {
       min: 0,
       recommendedRange: [0.01, 7],
       defaultValue: defaultParams.size,
-      description: 'Pattern scale',
+      description: 'Pattern scale: relative to the image box for images, in px for HTML',
     },
     {
       name: 'highlights',

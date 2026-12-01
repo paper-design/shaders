@@ -5,7 +5,7 @@ import { useControls, button, folder } from 'leva';
 import { setParamsSafe, useResetLevaParams } from '@/helpers/use-reset-leva-params';
 import { usePresetHighlight } from '@/helpers/use-preset-highlight';
 import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
-import { ShaderFit, paperTextureMeta } from '@paper-design/shaders';
+import { ShaderFit } from '@paper-design/shaders';
 import { levaImageButton, levaDeleteImageButton } from '@/helpers/leva-image-button';
 import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
@@ -85,7 +85,8 @@ const PaperTextureWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { ...levaSlider(paperTextureDef, 'scale', defaults.scale), order: 200 },
+          scale: { ...levaSlider(paperTextureDef, 'scale', defaults.scale), order: 200, ...imageInputOnly },
+          ...originControls(defaults, 200.1),
           seed: { ...levaSlider(paperTextureDef, 'seed', defaults.seed, { step: 1 }), order: 201 },
           angle: { ...levaSlider(paperTextureDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 202 },
           roughness: { ...levaSlider(paperTextureDef, 'roughness', defaults.roughness), order: 203 },
@@ -135,18 +136,18 @@ const PaperTextureWithControls = () => {
           'Upload image': levaImageButton(setImageWithoutStatus),
           ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
         },
-        { order: 0 }
+        { order: 0, ...imageInputOnly }
       ),
       ImageOptions: folder(
         {
-          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200, ...imageInputOnly },
           clip: { value: defaults.clip, order: 201 },
           distortion: { ...levaSlider(paperTextureDef, 'distortion', defaults.distortion, { snaps: [0] }), order: 202 },
           blending: { ...levaSlider(paperTextureDef, 'blending', defaults.blending), order: 203 },
         },
         { order: 1 }
       ),
-      Presets: folder(presets, { order: -1 }),
+      Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   }, [image]);
