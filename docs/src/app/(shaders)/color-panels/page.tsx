@@ -11,6 +11,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { colorPanelsDef } from '@/shader-defs/color-panels-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,20 +26,33 @@ const ColorPanelsWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      density: { value: defaults.density, min: 0.25, max: 7, order: 200 },
-      angle1: { value: defaults.angle1, min: -1, max: 1, order: 201 },
-      angle2: { value: defaults.angle2, min: -1, max: 1, order: 202 },
-      length: { value: defaults.length, min: 0, max: 3, order: 203 },
-      edges: { value: defaults.edges, order: 204 },
-      blur: { value: defaults.blur, min: 0, max: 0.5, order: 205 },
-      fadeIn: { value: defaults.fadeIn, min: 0, max: 1, order: 205 },
-      fadeOut: { value: defaults.fadeOut, min: 0, max: 1, order: 207 },
-      gradient: { value: defaults.gradient, min: 0, max: 1, order: 208 },
-      speed: { value: defaults.speed, min: 0, max: 4, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(colorPanelsDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(colorPanelsDef, 'scale', defaults.scale), order: 201 },
+          density: { ...levaSlider(colorPanelsDef, 'density', defaults.density, { snaps: [1] }), order: 202 },
+          angle1: { ...levaSlider(colorPanelsDef, 'angle1', defaults.angle1, { snaps: [0] }), order: 203 },
+          angle2: { ...levaSlider(colorPanelsDef, 'angle2', defaults.angle2, { snaps: [0] }), order: 204 },
+          length: { ...levaSlider(colorPanelsDef, 'length', defaults.length, { snaps: [1] }), order: 205 },
+          edges: { value: defaults.edges, order: 206 },
+          blur: { ...levaSlider(colorPanelsDef, 'blur', defaults.blur), order: 207 },
+          fadeIn: { ...levaSlider(colorPanelsDef, 'fadeIn', defaults.fadeIn), order: 208 },
+          fadeOut: { ...levaSlider(colorPanelsDef, 'fadeOut', defaults.fadeOut), order: 209 },
+          gradient: { ...levaSlider(colorPanelsDef, 'gradient', defaults.gradient), order: 210 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: {
+            ...levaSlider(colorPanelsDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 211,
+          },
+          offsetX: { ...levaSlider(colorPanelsDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 212 },
+          offsetY: { ...levaSlider(colorPanelsDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 213 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

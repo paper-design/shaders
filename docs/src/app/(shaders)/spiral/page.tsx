@@ -8,6 +8,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { spiralDef } from '@/shader-defs/spiral-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -16,21 +17,39 @@ const { worldWidth, worldHeight, ...defaults } = spiralPresets[0].params;
 const SpiralWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorFront: { value: toHsla(defaults.colorFront), order: 101 },
-      density: { value: defaults.density, min: 0, max: 1, order: 200 },
-      distortion: { value: defaults.distortion, min: 0, max: 1, order: 201 },
-      strokeWidth: { value: defaults.strokeWidth, min: 0, max: 1, order: 202 },
-      strokeTaper: { value: defaults.strokeTaper, min: 0, max: 1, order: 203 },
-      strokeCap: { value: defaults.strokeCap, min: 0, max: 1, order: 204 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 205 },
-      noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 1, order: 206 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 207 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorFront: { value: toHsla(defaults.colorFront), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(spiralDef, 'speed', defaults.speed, { snaps: [0] }), order: 200 },
+          scale: { ...levaSlider(spiralDef, 'scale', defaults.scale), order: 201 },
+          softness: { ...levaSlider(spiralDef, 'softness', defaults.softness), order: 202 },
+          density: { ...levaSlider(spiralDef, 'density', defaults.density), order: 203 },
+          distortion: { ...levaSlider(spiralDef, 'distortion', defaults.distortion), order: 204 },
+          strokeWidth: { ...levaSlider(spiralDef, 'strokeWidth', defaults.strokeWidth, { snaps: [0.5] }), order: 205 },
+          strokeTaper: { ...levaSlider(spiralDef, 'strokeTaper', defaults.strokeTaper), order: 206 },
+          strokeCap: { ...levaSlider(spiralDef, 'strokeCap', defaults.strokeCap), order: 207 },
+          noise: { ...levaSlider(spiralDef, 'noise', defaults.noise), order: 208 },
+          noiseFrequency: {
+            ...levaSlider(spiralDef, 'noiseFrequency', defaults.noiseFrequency, { snaps: [1] }),
+            order: 209,
+          },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { ...levaSlider(spiralDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 210 },
+          offsetX: { ...levaSlider(spiralDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 211 },
+          offsetY: { ...levaSlider(spiralDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 212 },
+        },
+        { order: 300 }
+      ),
     };
   });
 

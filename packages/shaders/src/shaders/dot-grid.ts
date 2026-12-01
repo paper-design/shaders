@@ -8,12 +8,12 @@ import { declarePI, simplexNoise } from '../shader-utils.js';
  * - u_colorBack (vec4): Background color in RGBA
  * - u_colorFill (vec4): Shape fill color in RGBA
  * - u_colorStroke (vec4): Shape stroke color in RGBA, needs strokeWidth > 0
- * - u_dotSize (float): Base size of each shape in pixels (1 to 100)
- * - u_gapX (float): Pattern horizontal spacing in pixels (2 to 500)
- * - u_gapY (float): Pattern vertical spacing in pixels (2 to 500)
- * - u_strokeWidth (float): Outline stroke width in pixels, needs colorStroke alpha > 0 (0 to 50)
- * - u_sizeRange (float): Random variation in shape size, 0 = uniform, higher = random up to base size (0 to 1)
- * - u_opacityRange (float): Random variation in shape opacity, 0 = opaque, higher = semi-transparent (0 to 1)
+ * - u_dotSize (float): Base size of each shape, pixels (min 0, recommended 0 to 100)
+ * - u_gapX (float): Pattern horizontal spacing, pixels (min 0, recommended 0 to 1000)
+ * - u_gapY (float): Pattern vertical spacing, pixels (min 0, recommended 0 to 1000)
+ * - u_strokeWidth (float): Outline stroke width, pixels, needs colorStroke alpha > 0 (min 0, recommended 0 to 100)
+ * - u_sizeRange (float): Random variation in shape size, 0 = uniform size, higher = random value up to base size (no limits, recommended 0 to 1)
+ * - u_opacityRange (float): Random variation in shape opacity, 0 = all shapes opaque, higher = semi-transparent dots (min 0, recommended 0 to 1)
  * - u_shape (float): Shape type (0 = circle, 1 = diamond, 2 = square, 3 = triangle)
  *
  * Vertex shader outputs (used in fragment shader):
@@ -24,13 +24,13 @@ import { declarePI, simplexNoise } from '../shader-utils.js';
  * - u_pixelRatio (float): Device pixel ratio
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
- * - u_worldWidth (float): Virtual width of the graphic before it's scaled to fit the canvas
- * - u_worldHeight (float): Virtual height of the graphic before it's scaled to fit the canvas
+ * - u_worldWidth (float): Virtual graphic width before scaling to fit the canvas
+ * - u_worldHeight (float): Virtual graphic height before scaling to fit the canvas
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.01 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  *
  */
 
@@ -107,7 +107,7 @@ void main() {
   float shapeInner = 1. - smoothstep(baseSize - edgeWidth, baseSize + edgeWidth, dist);
   float stroke = shapeOuter - shapeInner;
 
-  float dotOpacity = max(0., 1. - opacity_randomizer * u_opacityRange);
+  float dotOpacity = clamp(1. - opacity_randomizer * u_opacityRange, 0., 1.);
   stroke *= dotOpacity;
   shapeInner *= dotOpacity;
 

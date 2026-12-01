@@ -11,6 +11,7 @@ import { ShaderDetails } from '@/components/shader-details';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { heatmapDef } from '@/shader-defs/heatmap-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { useColors } from '@/helpers/use-colors';
 import { levaImageButton } from '@/helpers/leva-image-button';
 
@@ -65,17 +66,27 @@ const HeatmapWithControls = () => {
 
   const [params, setParams] = useControls(() => {
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 102 },
-      contour: { value: defaults.contour, min: 0, max: 1, order: 103 },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 104 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 105 },
-      innerGlow: { value: defaults.innerGlow, min: 0, max: 1, order: 106 },
-      outerGlow: { value: defaults.outerGlow, min: 0, max: 1, order: 107 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(heatmapDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(heatmapDef, 'scale', defaults.scale), order: 201 },
+          angle: { ...levaSlider(heatmapDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 202 },
+          noise: { ...levaSlider(heatmapDef, 'noise', defaults.noise), order: 203 },
+          innerGlow: { ...levaSlider(heatmapDef, 'innerGlow', defaults.innerGlow), order: 204 },
+          outerGlow: { ...levaSlider(heatmapDef, 'outerGlow', defaults.outerGlow), order: 205 },
+          contour: { ...levaSlider(heatmapDef, 'contour', defaults.contour), order: 206 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { ...levaSlider(heatmapDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 207 },
+          offsetX: { ...levaSlider(heatmapDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 208 },
+          offsetY: { ...levaSlider(heatmapDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 209 },
+        },
+        { order: 300 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton((img?: HTMLImageElement) => setImage(img ?? '')),

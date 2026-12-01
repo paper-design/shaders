@@ -10,6 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { voronoiDef } from '@/shader-defs/voronoi-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,13 +26,23 @@ const VoronoiWithControls = () => {
     return {
       colorGlow: { value: toHsla(defaults.colorGlow), order: 100 },
       colorGap: { value: toHsla(defaults.colorGap), order: 101 },
-      stepsPerColor: { value: defaults.stepsPerColor, min: 1, max: 3, step: 1, order: 200 },
-      distortion: { value: defaults.distortion, min: 0, max: 0.5, order: 201 },
-      gap: { value: defaults.gap, min: 0, max: 0.1, order: 202 },
-      glow: { value: defaults.glow, min: 0, max: 1, order: 203 },
-      speed: { value: defaults.speed, min: 0, max: 1, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(voronoiDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(voronoiDef, 'scale', defaults.scale), order: 201 },
+          stepsPerColor: { ...levaSlider(voronoiDef, 'stepsPerColor', defaults.stepsPerColor), order: 202 },
+          glow: { ...levaSlider(voronoiDef, 'glow', defaults.glow), order: 203 },
+          gap: { ...levaSlider(voronoiDef, 'gap', defaults.gap), order: 204 },
+          distortion: { ...levaSlider(voronoiDef, 'distortion', defaults.distortion), order: 205 },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          rotation: { ...levaSlider(voronoiDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 206 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

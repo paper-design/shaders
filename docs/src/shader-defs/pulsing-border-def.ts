@@ -23,20 +23,19 @@ export const pulsingBorderDef: ShaderDef = {
       description: 'Background color',
     },
     {
+      name: 'aspectRatio',
+      type: 'enum',
+      defaultValue: defaultParams.aspectRatio,
+      description: 'Aspect ratio of the effect',
+      options: ['auto', 'square'],
+    },
+    {
       name: 'roundness',
       type: 'number',
       min: 0,
       max: 1,
       defaultValue: defaultParams.roundness,
-      description: 'The border radius',
-    },
-    {
-      name: 'thickness',
-      type: 'number',
-      min: 0,
-      max: 1,
-      defaultValue: defaultParams.thickness,
-      description: 'The border base width',
+      description: 'Border radius',
     },
     {
       name: 'softness',
@@ -47,17 +46,18 @@ export const pulsingBorderDef: ShaderDef = {
       description: 'Border edge sharpness (0 = hard edge, 1 = smooth gradient)',
     },
     {
-      name: 'aspectRatio',
-      type: 'enum',
-      defaultValue: defaultParams.aspectRatio,
-      description: 'Aspect ratio of the effect',
-      options: ['auto', 'square'],
+      name: 'thickness',
+      type: 'number',
+      min: 0,
+      recommendedRange: [0, 1],
+      defaultValue: defaultParams.thickness,
+      description: 'Border base width',
     },
     {
       name: 'intensity',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.intensity,
       description: 'Thickness of individual color spots (amplified by softness)',
     },
@@ -65,9 +65,9 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'bloom',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.bloom,
-      description: 'The power of glow (0 = normal color blending, 1 = fully additive blending)',
+      description: 'Power of glow (0 = normal color blending, 1 = fully additive blending)',
     },
     {
       name: 'spots',
@@ -81,8 +81,7 @@ export const pulsingBorderDef: ShaderDef = {
     {
       name: 'spotSize',
       type: 'number',
-      min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.spotSize,
       description: 'Angular size of spots',
     },
@@ -98,7 +97,7 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'smoke',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.smoke,
       description: 'Optional noisy shape extending the border shape',
     },
@@ -106,18 +105,9 @@ export const pulsingBorderDef: ShaderDef = {
       name: 'smokeSize',
       type: 'number',
       min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.smokeSize,
-      description: 'The size of the smoke effect (needs smoke > 0)',
-    },
-    {
-      name: 'margin',
-      type: 'number',
-      min: 0,
-      max: 1,
-      defaultValue: undefined,
-      description:
-        'Distance from canvas edges to the effect (overridden by marginLeft/marginRight/marginTop/marginBottom)',
+      description: 'Size of the smoke effect (needs smoke > 0)',
     },
     {
       name: 'marginLeft',
@@ -151,6 +141,21 @@ export const pulsingBorderDef: ShaderDef = {
       defaultValue: defaultParams.marginBottom,
       description: 'Distance from the bottom edge to the effect',
     },
-    ...animatedCommonParams,
+    {
+      name: 'margin',
+      type: 'number',
+      min: 0,
+      max: 1,
+      defaultValue: undefined,
+      description:
+        'Shorthand for marginLeft, marginRight, marginTop and marginBottom: sets all four at once, a side set on its own wins',
+    },
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 2] }
+          : p
+    ),
   ],
 };

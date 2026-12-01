@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { waterDef } from '@/shader-defs/water-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { originControls, htmlResetFolder, imageInputOnly, useIsHtmlInCanvasPage } from '@/helpers/html-in-canvas-page';
@@ -88,26 +89,40 @@ const WaterWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorHighlight: { value: toHsla(defaults.colorHighlight), order: 101 },
-      highlights: { value: defaults.highlights, min: 0, max: 1, order: 200 },
-      layering: { value: defaults.layering, min: 0, max: 1, order: 201 },
-      edges: { value: defaults.edges, min: 0, max: 1, order: 202 },
-      waves: { value: defaults.waves, min: 0, max: 1, order: 203 },
-      caustic: { value: defaults.caustic, min: 0, max: 1, order: 204 },
-      size: { value: defaults.size, min: 0.01, max: 7, order: 205 },
-      speed: { value: defaults.speed, min: 0, max: 3, order: 300 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 301, ...imageInputOnly },
-      ...originControls(defaults, 301.1),
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 302, ...imageInputOnly },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorHighlight: { value: toHsla(defaults.colorHighlight), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(waterDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(waterDef, 'scale', defaults.scale), order: 201 },
+          size: { ...levaSlider(waterDef, 'size', defaults.size, { snaps: [1] }), order: 202 },
+          highlights: { ...levaSlider(waterDef, 'highlights', defaults.highlights), order: 203 },
+          layering: { ...levaSlider(waterDef, 'layering', defaults.layering), order: 204 },
+          waves: { ...levaSlider(waterDef, 'waves', defaults.waves), order: 205 },
+        },
+        { order: 200 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
           ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
         },
-        { order: 0, ...imageInputOnly }
+        { order: 0 }
       ),
-      Presets: folder(presets, { order: -1, ...imageInputOnly }),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          caustic: { ...levaSlider(waterDef, 'caustic', defaults.caustic), order: 201 },
+          edges: { ...levaSlider(waterDef, 'edges', defaults.edges), order: 202 },
+        },
+        { order: 1 }
+      ),
+      Presets: folder(presets, { order: -1 }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   }, [image]);

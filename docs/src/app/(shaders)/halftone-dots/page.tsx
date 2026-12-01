@@ -17,6 +17,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { halftoneDotsDef } from '@/shader-defs/halftone-dots-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { originControls, htmlResetFolder, imageInputOnly, useIsHtmlInCanvasPage } from '@/helpers/html-in-canvas-page';
@@ -80,34 +81,47 @@ const HalftoneDotsWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorFront: { value: toHsla(defaults.colorFront), order: 101 },
-      originalColors: { value: defaults.originalColors, order: 102 },
-      type: {
-        value: defaults.type,
-        options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
-        order: 201,
-      },
-      grid: {
-        value: defaults.grid,
-        options: Object.keys(HalftoneDotsGrids) as HalftoneDotsGrid[],
-        order: 202,
-      },
-      inverted: { value: defaults.inverted, order: 203 },
-      size: { value: defaults.size, min: 0, max: 1, step: 0.001, order: 300 },
-      radius: { value: defaults.radius, min: 0, max: 2, order: 301 },
-      contrast: { value: defaults.contrast, min: 0, max: 1, order: 302 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 350 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 351 },
-      grainSize: { value: defaults.grainSize, min: 0, max: 1, order: 352 },
-      ...originControls(defaults, 353),
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 400, ...imageInputOnly },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 450, ...imageInputOnly },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorFront: { value: toHsla(defaults.colorFront), order: 101 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { ...levaSlider(halftoneDotsDef, 'scale', defaults.scale), order: 200 },
+          type: {
+            value: defaults.type,
+            options: Object.keys(HalftoneDotsTypes) as HalftoneDotsType[],
+            order: 201,
+          },
+          originalColors: { value: defaults.originalColors, order: 202 },
+          inverted: { value: defaults.inverted, order: 203 },
+          grid: {
+            value: defaults.grid,
+            options: Object.keys(HalftoneDotsGrids) as HalftoneDotsGrid[],
+            order: 204,
+          },
+          size: { ...levaSlider(halftoneDotsDef, 'size', defaults.size), order: 205 },
+          radius: { ...levaSlider(halftoneDotsDef, 'radius', defaults.radius, { snaps: [1] }), order: 206 },
+          contrast: { ...levaSlider(halftoneDotsDef, 'contrast', defaults.contrast), order: 207 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { ...levaSlider(halftoneDotsDef, 'grainMixer', defaults.grainMixer), order: 208 },
+          grainOverlay: { ...levaSlider(halftoneDotsDef, 'grainOverlay', defaults.grainOverlay), order: 209 },
+          grainSize: { ...levaSlider(halftoneDotsDef, 'grainSize', defaults.grainSize), order: 210 },
+        },
+        { order: 300 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
-        { order: 0, ...imageInputOnly }
+        { order: 0 }
       ),
       Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
@@ -118,7 +132,7 @@ const HalftoneDotsWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, halftoneDotsDef);
-  usePresetHighlight(isHtmlInCanvas ? [{ name: 'Reset', params: defaults }] : halftoneDotsPresets, params);
+  usePresetHighlight(halftoneDotsPresets, params);
   cleanUpLevaParams(params);
 
   if (isHtmlInCanvas) {

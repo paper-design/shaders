@@ -45,7 +45,7 @@ export const presetCauldron: WarpPreset = {
     frame: 0,
     colors: ['#a7e58b', '#324472', '#0a180d'],
     proportion: 0.64,
-    softness: 1.5,
+    softness: 1,
     distortion: 0.2,
     swirl: 0.86,
     swirlIterations: 7,

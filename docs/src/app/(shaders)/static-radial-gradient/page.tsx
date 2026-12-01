@@ -10,6 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { staticRadialGradientDef } from '@/shader-defs/static-radial-gradient-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -24,18 +25,54 @@ const StaticRadialGradientWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      radius: { value: defaults.radius, min: 0, max: 3, order: 200 },
-      focalDistance: { value: defaults.focalDistance, min: 0, max: 3, order: 201 },
-      focalAngle: { value: defaults.focalAngle, min: 0, max: 360, order: 202 },
-      falloff: { value: defaults.falloff, min: -1, max: 1, order: 201 },
-      mixing: { value: defaults.mixing, min: 0, max: 1, order: 204 },
-      distortion: { value: defaults.distortion, min: 0, max: 1, order: 205 },
-      distortionShift: { value: defaults.distortionShift, min: -1, max: 1, order: 206 },
-      distortionFreq: { value: defaults.distortionFreq, min: 0, max: 20, step: 1, order: 207 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 208 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 209 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 300 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 301 },
+      Parameters: folder(
+        {
+          scale: { ...levaSlider(staticRadialGradientDef, 'scale', defaults.scale), order: 200 },
+          radius: { ...levaSlider(staticRadialGradientDef, 'radius', defaults.radius, { snaps: [1] }), order: 201 },
+          focalDistance: {
+            ...levaSlider(staticRadialGradientDef, 'focalDistance', defaults.focalDistance, { snaps: [1] }),
+            order: 202,
+          },
+          focalAngle: {
+            ...levaSlider(staticRadialGradientDef, 'focalAngle', defaults.focalAngle, { step: 1, snaps: [0] }),
+            order: 203,
+          },
+          falloff: { ...levaSlider(staticRadialGradientDef, 'falloff', defaults.falloff, { snaps: [0] }), order: 204 },
+          mixing: { ...levaSlider(staticRadialGradientDef, 'mixing', defaults.mixing), order: 205 },
+        },
+        { order: 200 }
+      ),
+      Distortion: folder(
+        {
+          distortion: { ...levaSlider(staticRadialGradientDef, 'distortion', defaults.distortion), order: 206 },
+          distortionShift: {
+            ...levaSlider(staticRadialGradientDef, 'distortionShift', defaults.distortionShift, { snaps: [0] }),
+            order: 207,
+          },
+          distortionFreq: {
+            ...levaSlider(staticRadialGradientDef, 'distortionFreq', defaults.distortionFreq),
+            order: 208,
+          },
+        },
+        { order: 300 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { ...levaSlider(staticRadialGradientDef, 'grainMixer', defaults.grainMixer), order: 209 },
+          grainOverlay: {
+            ...levaSlider(staticRadialGradientDef, 'grainOverlay', defaults.grainOverlay),
+            order: 210,
+          },
+        },
+        { order: 400 }
+      ),
+      Transform: folder(
+        {
+          offsetX: { ...levaSlider(staticRadialGradientDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 211 },
+          offsetY: { ...levaSlider(staticRadialGradientDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 212 },
+        },
+        { order: 500 }
+      ),
     };
   }, [colors.length]);
 

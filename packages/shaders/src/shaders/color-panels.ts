@@ -12,19 +12,19 @@ export const colorPanelsMeta = {
  *
  * Fragment shader uniforms:
  * - u_time (float): Animation time
- * - u_scale (float): Overall zoom level, used for anti-aliasing calculations
+ * - u_scale (float): Overall zoom level of the graphics
  * - u_colors (vec4[]): Up to 7 RGBA colors used to color the panels
  * - u_colorsCount (float): Number of active colors
  * - u_colorBack (vec4): Background color in RGBA
- * - u_density (float): Angle between every 2 panels (0.25 to 7)
- * - u_angle1 (float): Skew angle applied to all panes (-1 to 1)
- * - u_angle2 (float): Skew angle applied to all panes (-1 to 1)
- * - u_length (float): Panel length relative to total height (0 to 3)
+ * - u_density (float): Angle between every 2 panels (min 0, recommended 0 to 7)
+ * - u_angle1 (float): Skew angle applied to all panes (no limits, recommended -1 to 1)
+ * - u_angle2 (float): Skew angle applied to all panes (no limits, recommended -1 to 1)
+ * - u_length (float): Panel length, relative to total height (min 0, recommended 0 to 3)
  * - u_edges (bool): Color highlight on the panels edges
- * - u_blur (float): Side blur, 0 for sharp edges (0 to 0.5)
- * - u_fadeIn (float): Transparency near central axis (0 to 1)
- * - u_fadeOut (float): Transparency near viewer (0 to 1)
- * - u_gradient (float): Color mixing within a panel, 0 = solid, 1 = gradient, needs 2+ colors (0 to 1)
+ * - u_blur (float): Side blur, 0 for sharp edges (min 0, recommended 0 to 0.5)
+ * - u_fadeIn (float): Transparency near central axis (min 0, recommended 0 to 1)
+ * - u_fadeOut (float): Transparency near viewer (min 0, recommended 0 to 1)
+ * - u_gradient (float): Color mixing within a panel (0 = solid panel color, 1 = gradient of two colors), needs 2+ colors (0 to 1)
  *
  * Vertex shader outputs (used in fragment shader):
  * - v_objectUV (vec2): Object box UV coordinates with global sizing (scale, rotation, offsets, etc) applied
@@ -34,13 +34,13 @@ export const colorPanelsMeta = {
  * - u_pixelRatio (float): Device pixel ratio
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
- * - u_worldWidth (float): Virtual width of the graphic before it's scaled to fit the canvas
- * - u_worldHeight (float): Virtual height of the graphic before it's scaled to fit the canvas
+ * - u_worldWidth (float): Virtual graphic width before scaling to fit the canvas
+ * - u_worldHeight (float): Virtual graphic height before scaling to fit the canvas
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.01 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  *
  */
 
@@ -72,16 +72,16 @@ ${ declarePI }
 
 const float zLimit = .5;
 
-vec2 getPanel(float angle, vec2 uv, float invLength, float aa) {
+vec3 getPanel(float angle, vec2 uv, vec2 uvPx, float invLength, float aa) {
   float sinA = sin(angle);
   float cosA = cos(angle);
 
   float denom = sinA - uv.y * cosA;
-  if (abs(denom) < .01) return vec2(0.);
+  if (abs(denom) < 1e-4) return vec3(0.);
 
   float z = uv.y / denom;
 
-  if (z <= 0. || z > zLimit) return vec2(0.);
+  if (z <= 0. || z > zLimit) return vec3(0.);
 
   float zRatio = z / zLimit;
   float panelMap = 1. - zRatio;
@@ -90,28 +90,37 @@ vec2 getPanel(float angle, vec2 uv, float invLength, float aa) {
   float zOffset = zRatio - .5;
   float left = -.5 + zOffset * u_angle1;
   float right = .5 - zOffset * u_angle2;
-  float blurX = aa + 2. * panelMap * u_blur;
+  float invDenom = 1. / denom;
+  float dzRatio = sinA * invDenom * invDenom / zLimit;
+  float dxdx = (cosA * z + 1.) * invLength;
+  float dxdy = uv.x * cosA * dzRatio * zLimit * invLength;
+  float aaLeft = max(aa, dot(abs(vec2(dxdx, dxdy - u_angle1 * dzRatio)), uvPx));
+  float aaRight = max(aa, dot(abs(vec2(dxdx, dxdy + u_angle2 * dzRatio)), uvPx));
+  float blur = 2. * panelMap * u_blur;
+  float blurLeft = aaLeft + blur;
+  float blurRight = aaRight + blur;
 
-  float leftEdge1 = left - blurX;
-  float leftEdge2 = left + .25 * blurX;
-  float rightEdge1 = right - .25 * blurX;
-  float rightEdge2 = right + blurX;
+  float leftEdge1 = left - blurLeft;
+  float leftEdge2 = left + .25 * blurLeft;
+  float rightEdge1 = right - .25 * blurRight;
+  float rightEdge2 = right + blurRight;
 
   float panel = smoothstep(leftEdge1, leftEdge2, x) * (1.0 - smoothstep(rightEdge1, rightEdge2, x));
-  panel *= mix(0., panel, smoothstep(0., .01 / u_scale, panelMap));
+  float mapPx = abs(dzRatio) * uvPx.y;
+  panel *= mix(0., panel, smoothstep(0., max(.01 / u_scale, mapPx), panelMap));
 
   float midScreen = abs(sinA);
   if (u_edges == true) {
-    panelMap = mix(.99, panelMap, panel * clamp(panelMap / (.15 * (1. - pow(midScreen, .1))), 0.0, 1.0));
+    panelMap = mix(.99, panelMap, panel * clamp(panelMap / max(.15 * (1. - pow(midScreen, .1)), 1e-4), 0.0, 1.0));
   } else if (midScreen < .07) {
-    panel *= (midScreen * 15.);
+    panel *= midScreen / .07;
   }
 
-  return vec2(panel, panelMap);
+  return vec3(panel, panelMap, mapPx);
 }
 
-vec4 blendColor(vec4 colorA, float panelMask, float panelMap) {
-  float fade = 1. - smoothstep(.97 - .97 * u_fadeIn, 1., panelMap);
+vec4 blendColor(vec4 colorA, float panelMask, float panelMap, float mapPx) {
+  float fade = 1. - smoothstep(min(.97 - .97 * u_fadeIn, 1. - mapPx), 1., panelMap);
 
   fade *= smoothstep(-.2 * (1. - u_fadeOut), u_fadeOut, panelMap);
 
@@ -133,6 +142,7 @@ void main() {
   float opacity = 0.;
 
   float aa = .005 / u_scale;
+  vec2 uvPx = fwidth(uv);
   int colorsCount = int(u_colorsCount);
 
   vec4 premultipliedColors[${ colorPanelsMeta.maxColorCount }];
@@ -187,7 +197,7 @@ void main() {
       float smoothAngle = clamp((.3 - angleNorm) / .05, 0., 1.);
       if (smoothDensity * smoothAngle < .001) continue;
 
-      vec2 panel = getPanel(angleNorm * TWO_PI + PI, uv, invLength, aa);
+      vec3 panel = getPanel(angleNorm * TWO_PI + PI, uv, uvPx, invLength, aa);
       if (panel[0] <= .001) continue;
       float panelMask = panel[0] * smoothDensity * smoothAngle;
       float panelMap = panel[1];
@@ -199,7 +209,7 @@ void main() {
       vec4 colorB = premultipliedColors[nextColorIdx];
 
       colorA = mix(colorA, colorB, max(0., smoothstep(.0, .45, panelMap) - panelGrad));
-      vec4 blended = blendColor(colorA, panelMask, panelMap);
+      vec4 blended = blendColor(colorA, panelMask, panelMap, panel[2]);
       color = blended.rgb + color * (1. - blended.a);
       opacity = blended.a + opacity * (1. - blended.a);
     }
@@ -223,7 +233,7 @@ void main() {
       float smoothAngle = clamp((angleNorm + .3) / .05, 0., 1.);
       if (smoothDensity * smoothAngle < .001) continue;
 
-      vec2 panel = getPanel(angleNorm * TWO_PI + PI, uv, invLength, aa);
+      vec3 panel = getPanel(angleNorm * TWO_PI + PI, uv, uvPx, invLength, aa);
       float panelMask = panel[0] * smoothDensity * smoothAngle;
       if (panelMask <= .001) continue;
       float panelMap = panel[1];
@@ -236,7 +246,7 @@ void main() {
       vec4 colorB = premultipliedColors[nextColorIdx];
 
       colorA = mix(colorA, colorB, max(0., smoothstep(.0, .45, panelMap) - panelGrad));
-      vec4 blended = blendColor(colorA, panelMask, panelMap);
+      vec4 blended = blendColor(colorA, panelMask, panelMap, panel[2]);
       color = blended.rgb + color * (1. - blended.a);
       opacity = blended.a + opacity * (1. - blended.a);
     }

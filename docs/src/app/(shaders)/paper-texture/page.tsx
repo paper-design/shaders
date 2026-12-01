@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { paperTextureDef } from '@/shader-defs/paper-texture-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { originControls, htmlResetFolder, imageInputOnly, useIsHtmlInCanvasPage } from '@/helpers/html-in-canvas-page';
@@ -74,46 +75,78 @@ const PaperTextureWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorPaper: { value: toHsla(defaults.colorPaper), order: 101 },
-      colorShadow: { value: toHsla(defaults.colorShadow), order: 102 },
-      blending: { value: defaults.blending, min: 0, max: 1, order: 110 },
-      distortion: { value: defaults.distortion, min: -1, max: 1, order: 111 },
-      clip: { value: defaults.clip, order: 112 },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 120 },
-      seed: { value: defaults.seed, min: 0, step: 1, max: 1000, order: 121 },
-      roughness: { value: defaults.roughness, min: 0, max: 1, order: 200 },
-      roughnessSize: { value: defaults.roughnessSize, min: 0, max: 1, order: 201 },
-      roughnessRows: { value: defaults.roughnessRows, min: 0, max: 1, order: 202 },
-      fiber: { value: defaults.fiber, min: 0, max: 1, order: 210 },
-      fiberSize: { value: defaults.fiberSize, min: 0, max: 1, order: 211 },
-      folds: { value: defaults.folds, min: 0, max: 1, order: 220 },
-      foldSizeX: { value: defaults.foldSizeX, min: 0, max: 1, order: 221 },
-      foldSizeY: { value: defaults.foldSizeY, min: 0, max: 1, order: 222 },
-      foldOffsetX: { value: defaults.foldOffsetX, min: 0, max: 1, order: 223 },
-      foldOffsetY: { value: defaults.foldOffsetY, min: 0, max: 1, order: 224 },
-      wrinkles: { value: defaults.wrinkles, min: 0, max: 1, order: 230 },
-      wrinkleSize: { value: defaults.wrinkleSize, min: 0, max: 1, order: 231 },
-      crumples: { value: defaults.crumples, min: 0, max: 1, order: 240 },
-      crumpleCount: {
-        value: defaults.crumpleCount,
-        min: 2,
-        max: paperTextureMeta.maxCrumpleCount,
-        step: 1,
-        order: 241,
-      },
-      drops: { value: defaults.drops, min: 0, max: 1, order: 250 },
-      scale: { value: defaults.scale, min: 0.5, max: 10, order: 400, ...imageInputOnly },
-      ...originControls(defaults, 400.1),
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 401, ...imageInputOnly },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorPaper: { value: toHsla(defaults.colorPaper), order: 101 },
+          colorShadow: { value: toHsla(defaults.colorShadow), order: 102 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { ...levaSlider(paperTextureDef, 'scale', defaults.scale), order: 200 },
+          seed: { ...levaSlider(paperTextureDef, 'seed', defaults.seed, { step: 1 }), order: 201 },
+          angle: { ...levaSlider(paperTextureDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 202 },
+          roughness: { ...levaSlider(paperTextureDef, 'roughness', defaults.roughness), order: 203 },
+          roughnessSize: { ...levaSlider(paperTextureDef, 'roughnessSize', defaults.roughnessSize), order: 204 },
+          roughnessRows: { ...levaSlider(paperTextureDef, 'roughnessRows', defaults.roughnessRows), order: 205 },
+          fiber: { ...levaSlider(paperTextureDef, 'fiber', defaults.fiber), order: 206 },
+          fiberSize: { ...levaSlider(paperTextureDef, 'fiberSize', defaults.fiberSize), order: 207 },
+          drops: { ...levaSlider(paperTextureDef, 'drops', defaults.drops), order: 208 },
+        },
+        { order: 200 }
+      ),
+      Folds: folder(
+        {
+          folds: { ...levaSlider(paperTextureDef, 'folds', defaults.folds), order: 209 },
+          foldSizeX: { ...levaSlider(paperTextureDef, 'foldSizeX', defaults.foldSizeX), order: 210 },
+          foldSizeY: { ...levaSlider(paperTextureDef, 'foldSizeY', defaults.foldSizeY), order: 211 },
+          foldOffsetX: {
+            ...levaSlider(paperTextureDef, 'foldOffsetX', defaults.foldOffsetX, { snaps: [0.5] }),
+            order: 212,
+          },
+          foldOffsetY: {
+            ...levaSlider(paperTextureDef, 'foldOffsetY', defaults.foldOffsetY, { snaps: [0.5] }),
+            order: 213,
+          },
+        },
+        { order: 300 }
+      ),
+      Wrinkles: folder(
+        {
+          wrinkles: { ...levaSlider(paperTextureDef, 'wrinkles', defaults.wrinkles), order: 214 },
+          wrinkleSize: { ...levaSlider(paperTextureDef, 'wrinkleSize', defaults.wrinkleSize), order: 215 },
+        },
+        { order: 400 }
+      ),
+      Crumples: folder(
+        {
+          crumples: { ...levaSlider(paperTextureDef, 'crumples', defaults.crumples), order: 216 },
+          crumpleCount: {
+            ...levaSlider(paperTextureDef, 'crumpleCount', defaults.crumpleCount),
+            order: 217,
+          },
+        },
+        { order: 500 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
           ...(image && { 'Delete image': levaDeleteImageButton(() => setImage('')) }),
         },
-        { order: 0, ...imageInputOnly }
+        { order: 0 }
       ),
-      Presets: folder(presets, { order: -1, ...imageInputOnly }),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          clip: { value: defaults.clip, order: 201 },
+          distortion: { ...levaSlider(paperTextureDef, 'distortion', defaults.distortion, { snaps: [0] }), order: 202 },
+          blending: { ...levaSlider(paperTextureDef, 'blending', defaults.blending), order: 203 },
+        },
+        { order: 1 }
+      ),
+      Presets: folder(presets, { order: -1 }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
     };
   }, [image]);

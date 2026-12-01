@@ -17,23 +17,23 @@ import { declarePI, rotation2, proceduralHash21 } from '../shader-utils.js';
  * - u_colorBack (vec4): Background color in RGBA
  * - u_colorShadow (vec4): Shadows color in RGBA, needs shadows > 0
  * - u_colorHighlight (vec4): Highlights color in RGBA, needs highlights > 0
- * - u_shadows (float): Color gradient added over image and background, following distortion shape, needs colorShadow alpha > 0 (0 to 1)
- * - u_highlights (float): Thin strokes along distortion shape, useful for antialiasing on small grid (0 to 1)
- * - u_size (float): Size of the distortion shape grid (0 to 1)
+ * - u_shadows (float): Color gradient added over both image and background, following the distortion shape, needs colorShadow alpha > 0 (min 0, recommended 0 to 1)
+ * - u_highlights (float): Thin strokes along distortion shape; useful for antialiasing on the small grid (0 to 1)
+ * - u_size (float): Size of the distortion shape grid (min 0, recommended 0.01 to 1)
  * - u_shape (float): Grid shape (1 = lines, 2 = linesIrregular, 3 = wave, 4 = zigzag, 5 = pattern)
- * - u_angle (float): Direction of the grid relative to the image in degrees (0 to 180)
+ * - u_angle (float): Direction of the grid relative to the image in degrees
  * - u_distortionShape (float): Shape of distortion (1 = prism, 2 = lens, 3 = contour, 4 = cascade, 5 = flat)
- * - u_distortion (float): Power of distortion applied within each stripe (0 to 1)
- * - u_shift (float): Texture shift in direction opposite to the grid, needs distortion > 0 (-1 to 1)
- * - u_stretch (float): Extra distortion along the grid lines (0 to 1)
- * - u_blur (float): One-directional blur over the image and extra blur around edges (0 to 1)
- * - u_edges (float): Glass distortion and softness on the image edges (0 to 1)
+ * - u_distortion (float): Power of distortion applied within each stripe (min 0, recommended 0 to 1)
+ * - u_shift (float): Texture shift in direction opposite to the grid, needs distortion > 0 (no limits, recommended -1 to 1)
+ * - u_stretch (float): Extra distortion along the grid lines (no limits, recommended 0 to 1)
+ * - u_blur (float): One-directional blur over the image and extra blur around the edges (0 to 1)
+ * - u_edges (float): Glass distortion and softness on the image edges (min 0, recommended 0 to 1)
  * - u_marginLeft (float): Distance from the left edge to the effect (0 to 1)
  * - u_marginRight (float): Distance from the right edge to the effect (0 to 1)
  * - u_marginTop (float): Distance from the top edge to the effect (0 to 1)
  * - u_marginBottom (float): Distance from the bottom edge to the effect (0 to 1)
- * - u_grainMixer (float): Strength of grain distortion applied to shape edges, needs distortion > 0 (0 to 1)
- * - u_grainOverlay (float): Post-processing black/white grain overlay (0 to 1)
+ * - u_grainMixer (float): Strength of grain distortion applied to the shapes’ edges, needs distortion > 0 (min 0, recommended 0 to 1)
+ * - u_grainOverlay (float): Post-processing b/w grain overlay (min 0, recommended 0 to 1)
  *
  * Vertex shader outputs (used in fragment shader):
  * - v_imageUV (vec2): Image UV coordinates with global sizing (rotation, scale, offset, etc) applied
@@ -44,10 +44,10 @@ import { declarePI, rotation2, proceduralHash21 } from '../shader-utils.js';
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */
@@ -166,10 +166,17 @@ float smoothFract(float x) {
   return mix(f, 1.0 - f, band);
 }
 
+float marginMask(float t, float marginStart, float marginEnd, float edgeFrom, float edgeTo, float shift) {
+  float fromStart = smoothstep(marginStart + edgeFrom, marginStart + edgeTo, t + shift);
+  float fromEnd = smoothstep(marginEnd + edgeFrom, marginEnd + edgeTo, 1. - t + shift);
+  return marginStart + marginEnd > 1. ? fromStart + fromEnd - fromStart * fromEnd : fromStart * fromEnd;
+}
+
 void main() {
 
   float patternRotation = -u_angle * PI / 180.;
-  float patternSize = mix(200., 5., u_size);
+  float patternSize = u_size <= 1. ? mix(200., 5., u_size) : 5. / u_size;
+  float aaSize = min(u_size, 1.);
   vec2 patternOrigin = vec2(.5);
   if (u_imageIsHtml) {
     patternSize = u_resolution.x / u_pixelRatio / sizeToPx(u_size);
@@ -179,24 +186,17 @@ void main() {
   vec2 uv = v_imageUV;
 
   vec2 uvMask = gl_FragCoord.xy / u_resolution.xy;
-  vec2 sw = vec2(.005);
-  vec4 margins = vec4(u_marginLeft, u_marginTop, u_marginRight, u_marginBottom);
+  float sw = .005;
   float mask =
-  smoothstep(margins[0], margins[0] + sw.x, uvMask.x + sw.x) *
-  smoothstep(margins[2], margins[2] + sw.x, 1.0 - uvMask.x + sw.x) *
-  smoothstep(margins[1], margins[1] + sw.y, uvMask.y + sw.y) *
-  smoothstep(margins[3], margins[3] + sw.y, 1.0 - uvMask.y + sw.y);
+  marginMask(uvMask.x, u_marginLeft, u_marginRight, 0., sw, sw) *
+  marginMask(uvMask.y, u_marginBottom, u_marginTop, 0., sw, sw);
   float maskOuter =
-  smoothstep(margins[0] - sw.x, margins[0], uvMask.x + sw.x) *
-  smoothstep(margins[2] - sw.x, margins[2], 1.0 - uvMask.x + sw.x) *
-  smoothstep(margins[1] - sw.y, margins[1], uvMask.y + sw.y) *
-  smoothstep(margins[3] - sw.y, margins[3], 1.0 - uvMask.y + sw.y);
+  marginMask(uvMask.x, u_marginLeft, u_marginRight, -sw, 0., sw) *
+  marginMask(uvMask.y, u_marginBottom, u_marginTop, -sw, 0., sw);
   float maskStroke = maskOuter - mask;
   float maskInner =
-  smoothstep(margins[0] - 2. * sw.x, margins[0], uvMask.x) *
-  smoothstep(margins[2] - 2. * sw.x, margins[2], 1.0 - uvMask.x) *
-  smoothstep(margins[1] - 2. * sw.y, margins[1], uvMask.y) *
-  smoothstep(margins[3] - 2. * sw.y, margins[3], 1.0 - uvMask.y);
+  marginMask(uvMask.x, u_marginLeft, u_marginRight, -2. * sw, 0., 0.) *
+  marginMask(uvMask.y, u_marginBottom, u_marginTop, -2. * sw, 0., 0.);
   float maskStrokeInner = maskInner - mask;
 
   uv -= patternOrigin;
@@ -253,7 +253,7 @@ void main() {
 
     frameFade = pow(1.5 * x, 3.);
     aa = max(.2, aa);
-    aa += mix(.2, 0., u_size);
+    aa += mix(.2, 0., aaSize);
     fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
     distortion = mix(.5, distortion, fadeX);
   } else if (u_distortionShape == 2.) {
@@ -262,7 +262,7 @@ void main() {
 
     frameFade = pow(abs(x - .5), 4.);
     aa = max(.2, aa);
-    aa += mix(.2, 0., u_size);
+    aa += mix(.2, 0., aaSize);
     fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
     distortion = mix(.5, distortion, fadeX);
     frameFade = mix(1., frameFade, .5 * fadeX);
@@ -273,7 +273,7 @@ void main() {
 
     frameFade = 1. - 2. * pow(abs(x - .4), 2.);
     aa = .15;
-    aa += mix(.1, 0., u_size);
+    aa += mix(.1, 0., aaSize);
     fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
     frameFade = mix(1., frameFade, fadeX);
 
@@ -294,7 +294,7 @@ void main() {
     shadows = pow(x, 2.5);
 
     aa = max(.1, aa);
-    aa += mix(.1, 0., u_size);
+    aa += mix(.1, 0., aaSize);
     fadeX = smoothstep(0., aa, xNonSmooth) * smoothstep(1., 1. - aa, xNonSmooth);
     distortion *= fadeX;
   }
@@ -375,10 +375,10 @@ void main() {
 
     float grainOverlayV = grainOverlay * 2. - 1.;
     vec3 grainOverlayColor = vec3(step(0., grainOverlayV));
-    float grainOverlayStrength = u_grainOverlay * abs(grainOverlayV);
+    float grainOverlayStrength = (u_grainOverlay <= 1. ? u_grainOverlay : sqrt(u_grainOverlay)) * abs(grainOverlayV);
     grainOverlayStrength = pow(grainOverlayStrength, .8);
     grainOverlayStrength *= mask;
-    color = mix(color, grainOverlayColor, .35 * grainOverlayStrength);
+    color = mix(color, grainOverlayColor, min(1., .35 * grainOverlayStrength));
 
     opacity += .5 * grainOverlayStrength;
   }

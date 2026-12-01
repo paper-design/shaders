@@ -17,14 +17,14 @@ export const staticMeshGradientMeta = {
  * Fragment shader uniforms:
  * - u_colors (vec4[]): Up to 10 gradient colors in RGBA
  * - u_colorsCount (float): Number of active colors
- * - u_positions (float): Color spots placement seed (0 to 100)
- * - u_waveX (float): Strength of sine wave distortion along X axis (0 to 1)
- * - u_waveXShift (float): Phase offset applied to the X-axis wave, needs waveX > 0 (0 to 1)
- * - u_waveY (float): Strength of sine wave distortion along Y axis (0 to 1)
- * - u_waveYShift (float): Phase offset applied to the Y-axis wave, needs waveY > 0 (0 to 1)
- * - u_mixing (float): Blending behavior, 0 = hard stripes, 0.5 = smooth, 1 = gradual blend (0 to 1)
- * - u_grainMixer (float): Strength of grain distortion applied to shape edges (0 to 1)
- * - u_grainOverlay (float): Post-processing black/white grain overlay (0 to 1)
+ * - u_positions (float): Color spots placement seed (no limits, recommended 0 to 100)
+ * - u_waveX (float): Strength of sine wave distortion along X axis (no limits, recommended 0 to 1)
+ * - u_waveXShift (float): Phase offset applied to the X-axis wave, needs waveX > 0 (no limits, recommended 0 to 1)
+ * - u_waveY (float): Strength of sine wave distortion along Y axis (no limits, recommended 0 to 1)
+ * - u_waveYShift (float): Phase offset applied to the Y-axis wave, needs waveY > 0 (no limits, recommended 0 to 1)
+ * - u_mixing (float): Blending behavior, sharper vs. smoother color transitions (0 to 1)
+ * - u_grainMixer (float): Strength of grain distortion applied to the shapes’ edges (min 0, recommended 0 to 1)
+ * - u_grainOverlay (float): Post-processing b/w grain overlay (min 0, recommended 0 to 1)
  *
  * Vertex shader outputs (used in fragment shader):
  * - v_objectUV (vec2): Object box UV coordinates with global sizing (scale, rotation, offsets, etc) applied
@@ -34,13 +34,13 @@ export const staticMeshGradientMeta = {
  * - u_pixelRatio (float): Device pixel ratio
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
- * - u_worldWidth (float): Virtual width of the graphic before it's scaled to fit the canvas
- * - u_worldHeight (float): Virtual height of the graphic before it's scaled to fit the canvas
+ * - u_worldWidth (float): Virtual graphic width before scaling to fit the canvas
+ * - u_worldHeight (float): Virtual graphic height before scaling to fit the canvas
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.01 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  *
  */
 
@@ -117,25 +117,40 @@ void main() {
   float totalWeight = 0.;
   float positionSeed = 25. + .33 * u_positions;
 
+  float m = clamp(u_mixing, 0., 1.);
+  float mixingValue = m < .2 ? -2. * pow(1. - m / .2, 2.)
+    : m < .75 ? pow((m - .2) / .55, .6)
+    : 1. + 2. * pow((m - .75) / .25, 1.5);
+  float mixing = pow(clamp(mixingValue, 0., 1.), .7);
+  float power = mix(2., 1., mixing);
+  float flatten = 1. / pow(max(mixingValue, 1.), 2.);
+  float sharpen = exp2(3. * max(-mixingValue, 0.));
+
+  float weights[${ staticMeshGradientMeta.maxColorCount }];
+  float maxWeight = 1e-20;
   for (int i = 0; i < ${ staticMeshGradientMeta.maxColorCount }; i++) {
     if (i >= int(u_colorsCount)) break;
 
     vec2 pos = getPosition(i, positionSeed) + mixerGrain;
-    float dist = length(uv - pos);
-
-    vec3 colorFraction = u_colors[i].rgb * u_colors[i].a;
-    float opacityFraction = u_colors[i].a;
-
-    float mixing = pow(u_mixing, .7);
-    float power = mix(2., 1., mixing);
-    dist = pow(dist, power);
+    float dist = pow(length(uv - pos), power);
 
     float w = 1. / (dist + 1e-3);
     float baseSharpness = mix(.0, 8., clamp(w, 0., 1.));
     float sharpness = mix(baseSharpness, 1., mixing);
-    w = pow(w, sharpness);
-    color += colorFraction * w;
-    opacity += opacityFraction * w;
+    w = pow(w, sharpness * flatten);
+    weights[i] = w;
+    maxWeight = max(maxWeight, w);
+  }
+
+  for (int i = 0; i < ${ staticMeshGradientMeta.maxColorCount }; i++) {
+    if (i >= int(u_colorsCount)) break;
+
+    float w = weights[i];
+    if (sharpen > 1.) {
+      w = pow(w / maxWeight, sharpen);
+    }
+    color += u_colors[i].rgb * u_colors[i].a * w;
+    opacity += u_colors[i].a * w;
     totalWeight += w;
   }
 
@@ -149,9 +164,9 @@ void main() {
 
     float grainOverlayV = grainOverlay * 2. - 1.;
     vec3 grainOverlayColor = vec3(step(0., grainOverlayV));
-    float grainOverlayStrength = u_grainOverlay * abs(grainOverlayV);
+    float grainOverlayStrength = (u_grainOverlay <= 1. ? u_grainOverlay : sqrt(u_grainOverlay)) * abs(grainOverlayV);
     grainOverlayStrength = pow(grainOverlayStrength, .8);
-    color = mix(color, grainOverlayColor, .35 * grainOverlayStrength);
+    color = mix(color, grainOverlayColor, min(1., .35 * grainOverlayStrength));
 
     opacity += .5 * grainOverlayStrength;
   }

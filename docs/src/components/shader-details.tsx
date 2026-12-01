@@ -9,7 +9,40 @@ import { highlightJsx, highlightCss } from '@/helpers/highlight-code';
 import { demoButtonClassName } from '@/helpers/html-in-canvas-page';
 import { getRunnableExample, getRunnableExampleParts, removeJsxHandlers } from '@/helpers/runnable-example';
 
-const formatJsxAttribute = (key: string, value: unknown, maxDecimals = 2): string => {
+function NumberRange({ param }: { param: ParamDef }) {
+  const { min, max, recommendedRange } = param;
+  const limit =
+    min !== undefined && max !== undefined ? (
+      <>
+        <span className="font-mono">{min}</span> to <span className="font-mono">{max}</span>
+      </>
+    ) : min !== undefined ? (
+      <>
+        ≥ <span className="font-mono">{min}</span>
+      </>
+    ) : max !== undefined ? (
+      <>
+        ≤ <span className="font-mono">{max}</span>
+      </>
+    ) : (
+      'any number'
+    );
+
+  return (
+    <>
+      <span className="whitespace-nowrap">{limit}</span>
+      {param.step === 1 && ' (integer)'}
+      {recommendedRange && (
+        <span className="block whitespace-nowrap text-current/60">
+          recommended <span className="font-mono">{recommendedRange[0]}</span> to{' '}
+          <span className="font-mono">{recommendedRange[1]}</span>
+        </span>
+      )}
+    </>
+  );
+}
+
+const formatJsxAttribute = (key: string, value: unknown): string => {
   if (value === true) {
     return key;
   }
@@ -88,15 +121,8 @@ function PropsTable({ params }: { params: ParamDef[] }) {
                     ))}
                   </ul>
                 )
-              ) : param.min !== undefined && param.max !== undefined ? (
-                <>
-                  <span className="whitespace-nowrap">
-                    <span className="font-mono">{param.min}</span>
-                    {' to '}
-                    <span className="font-mono">{param.max}</span>
-                  </span>
-                  {param.step === 1 && ' (integer)'}
-                </>
+              ) : param.min !== undefined || param.max !== undefined || param.recommendedRange ? (
+                <NumberRange param={param} />
               ) : param.isColor ? (
                 <span className="whitespace-nowrap">Hex, RGB, or HSL color</span>
               ) : param.name === 'image' ? (

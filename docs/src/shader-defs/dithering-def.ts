@@ -21,14 +21,7 @@ export const ditheringDef: ShaderDef = {
       type: 'string',
       defaultValue: defaultParams.colorFront,
       isColor: true,
-      description: 'The foreground (ink) color',
-    },
-    {
-      name: 'shape',
-      type: 'enum',
-      defaultValue: defaultParams.shape,
-      description: 'Shape pattern type',
-      options: ['simplex', 'warp', 'dots', 'wave', 'ripple', 'swirl', 'sphere'],
+      description: 'Foreground (ink) color',
     },
     {
       name: 'type',
@@ -38,13 +31,26 @@ export const ditheringDef: ShaderDef = {
       options: ['random', '2x2', '4x4', '8x8'],
     },
     {
+      name: 'shape',
+      type: 'enum',
+      defaultValue: defaultParams.shape,
+      description: 'Shape pattern type',
+      options: ['simplex', 'warp', 'dots', 'wave', 'ripple', 'swirl', 'sphere'],
+    },
+    {
       name: 'size',
       type: 'number',
-      min: 1,
-      max: 20,
+      min: 0,
+      recommendedRange: [0.1, 120],
       defaultValue: defaultParams.size,
       description: 'Pixel size of dithering grid',
     },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 5] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

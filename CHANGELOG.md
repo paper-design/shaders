@@ -1,5 +1,28 @@
 # Paper Shaders
 
+## Version 0.0.83
+
+- **General**
+  - Image textures are uploaded with premultiplied alpha for better quality on the edges of semi-transparent images
+  - JSDocs and docs prop definitions updated
+  - Minor ShaderMount updates
+- **Spiral**
+  - Better antialiasing
+  - `strokeCap` draws a round cap and only adds to the stroke
+  - `strokeTaper` no longer conflicts with `strokeWidth` and `softness`; its range is extended to −1..1, with positive values thinning the stroke instead of thickening it
+- **Fluted Glass**
+  - The mask inverts when opposite margins cross (instead of disappearing)
+  - `marginTop` and `marginBottom` are swapped back
+- **Color Panels**, **Swirl**
+  - Better antialiasing
+- **Static Mesh Gradient**, **Simplex Noise**
+  - `mixing` (Static Mesh Gradient) and `softness` (Simplex Noise) cover a much wider range
+- **Props uncapped or extended**
+  - No upper limit (any positive value): Dot Orbit: `size`, `sizeRange`, Perlin Noise: `softness`, Swirl: `twist`, Paper Texture: `roughnessSize`, `fiberSize`, `foldSizeX`, `foldSizeY`, `wrinkleSize`, Fluted Glass: `size`, Gem Smoke: `size`, Halftone Dots: `size`, `grainSize`, `grainMixer`, Halftone CMYK: `size`, `grainSize`, Static Radial Gradient: `mixing`, God Rays: `intensity`, and `grainOverlay` in Fluted Glass, Halftone Dots, Halftone CMYK, Lens Distortion, Mesh Gradient, Static Mesh Gradient, Static Radial Gradient
+  - No limit either way (any positive or negative value): Warp: `proportion`, Lens Distortion: `spread`, `dispersionShift`, Halftone CMYK: `floodC`, `floodM`, `floodY`, `floodK`
+  - New limits: Swirl: `proportion` to −1..2, Pulsing Border: `spotSize` down to −1, Dot Orbit: `spreading` to −2..2
+  - Numeric props in shader definitions now have optional `min` / `max` (hard limits) and a `recommendedRange` (values that give most useful results)
+
 ## Version 0.0.82
 
 - **General**

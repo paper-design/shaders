@@ -10,6 +10,7 @@ import { levaImageButton } from '@/helpers/leva-image-button';
 import { useState, useEffect, useCallback } from 'react';
 import { ShaderDetails } from '@/components/shader-details';
 import { lensDistortionDef } from '@/shader-defs/lens-distortion-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { htmlResetFolder, imageInputOnly, useIsHtmlInCanvasPage } from '@/helpers/html-in-canvas-page';
@@ -73,36 +74,61 @@ const LensDistortionWithControls = () => {
       ])
     );
     return {
-      spread: { value: defaults.spread, min: 0, max: 1, order: 100 },
-      bias: { value: defaults.bias, min: -1, max: 1, order: 101 },
-      angle: { value: defaults.angle, min: 0, max: 360, order: 102 },
-      perspective: { value: defaults.perspective, min: 0, max: 1, order: 103 },
-      count: { value: defaults.count, min: 2, max: lensDistortionMeta.maxSamples, step: 1, order: 104 },
-      dispersion: { value: defaults.dispersion, min: 0, max: 1, order: 105 },
-      dispersionShift: { value: defaults.dispersionShift, min: -1, max: 1, order: 106 },
-      dispersionColor: { value: defaults.dispersionColor, min: 0, max: 1, order: 107 },
-      focusCenter: { value: defaults.focusCenter, min: 0, max: 1, order: 204 },
-      focusEdges: { value: defaults.focusEdges, min: 0, max: 1, order: 205 },
-      swirl: { value: defaults.swirl, min: -1, max: 1, order: 280 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 300 },
-      noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 1, order: 301 },
-      noiseOffset: { value: defaults.noiseOffset, min: 0, max: 1, order: 302 },
-      lensBulge: { value: defaults.lensBulge, min: -1, max: 1, order: 400 },
-      lensCircle: { value: defaults.lensCircle, min: 0, max: 1, order: 402 },
-      grainMixer: { value: defaults.grainMixer, min: 0, max: 1, order: 409 },
-      grainOverlay: { value: defaults.grainOverlay, min: 0, max: 1, order: 410 },
-      imageX: { value: defaults.imageX, min: -1, max: 1, order: 411 },
-      imageY: { value: defaults.imageY, min: -1, max: 1, order: 412 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 450, ...imageInputOnly },
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 451, ...imageInputOnly },
+      Parameters: folder(
+        {
+          scale: { ...levaSlider(lensDistortionDef, 'scale', defaults.scale), order: 200 },
+          spread: { ...levaSlider(lensDistortionDef, 'spread', defaults.spread), order: 201 },
+          bias: { ...levaSlider(lensDistortionDef, 'bias', defaults.bias, { snaps: [0] }), order: 202 },
+          angle: { ...levaSlider(lensDistortionDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 203 },
+          perspective: { ...levaSlider(lensDistortionDef, 'perspective', defaults.perspective), order: 204 },
+          count: { ...levaSlider(lensDistortionDef, 'count', defaults.count), order: 205 },
+          dispersion: { ...levaSlider(lensDistortionDef, 'dispersion', defaults.dispersion), order: 206 },
+          dispersionShift: {
+            ...levaSlider(lensDistortionDef, 'dispersionShift', defaults.dispersionShift, { snaps: [0] }),
+            order: 207,
+          },
+          dispersionColor: {
+            ...levaSlider(lensDistortionDef, 'dispersionColor', defaults.dispersionColor),
+            order: 208,
+          },
+          focusCenter: { ...levaSlider(lensDistortionDef, 'focusCenter', defaults.focusCenter), order: 209 },
+          focusEdges: { ...levaSlider(lensDistortionDef, 'focusEdges', defaults.focusEdges), order: 210 },
+          swirl: { ...levaSlider(lensDistortionDef, 'swirl', defaults.swirl, { snaps: [0] }), order: 211 },
+          noise: { ...levaSlider(lensDistortionDef, 'noise', defaults.noise), order: 212 },
+          noiseFrequency: {
+            ...levaSlider(lensDistortionDef, 'noiseFrequency', defaults.noiseFrequency),
+            order: 213,
+          },
+          noiseOffset: { ...levaSlider(lensDistortionDef, 'noiseOffset', defaults.noiseOffset), order: 214 },
+          lensBulge: { ...levaSlider(lensDistortionDef, 'lensBulge', defaults.lensBulge, { snaps: [0] }), order: 215 },
+          lensCircle: { ...levaSlider(lensDistortionDef, 'lensCircle', defaults.lensCircle), order: 216 },
+        },
+        { order: 200 }
+      ),
+      Grain: folder(
+        {
+          grainMixer: { ...levaSlider(lensDistortionDef, 'grainMixer', defaults.grainMixer), order: 217 },
+          grainOverlay: { ...levaSlider(lensDistortionDef, 'grainOverlay', defaults.grainOverlay), order: 218 },
+        },
+        { order: 300 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
         },
-        { order: 0, ...imageInputOnly }
+        { order: 0 }
       ),
-      Presets: folder(presets, { order: -1, ...imageInputOnly }),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+          imageX: { ...levaSlider(lensDistortionDef, 'imageX', defaults.imageX, { snaps: [0] }), order: 201 },
+          imageY: { ...levaSlider(lensDistortionDef, 'imageY', defaults.imageY, { snaps: [0] }), order: 202 },
+        },
+        { order: 1 }
+      ),
+      Presets: folder(presets, { order: -1 }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
+
     };
   });
 

@@ -16,12 +16,12 @@ export const godRaysMeta = {
  * - u_colorBloom (vec4): Color overlay blended with the rays in RGBA, needs bloom > 0
  * - u_colors (vec4[]): Up to 5 ray colors in RGBA
  * - u_colorsCount (float): Number of active colors
- * - u_bloom (float): Strength of the bloom/overlay effect, 0 = alpha blend, 1 = additive blend (0 to 1)
- * - u_intensity (float): Visibility/strength of the rays (0 to 1)
- * - u_density (float): The number of rays (0 to 1)
- * - u_spotty (float): The length of the rays, higher = more spots/shorter rays (0 to 1)
- * - u_midSize (float): Size of the circular glow shape in the center, needs midIntensity > 0 (0 to 1)
- * - u_midIntensity (float): Brightness/intensity of the central glow, needs midSize > 0 (0 to 1)
+ * - u_bloom (float): Strength of the bloom/overlay effect (no limits, recommended 0 to 1)
+ * - u_intensity (float): Visibility/strength of the rays (min 0, recommended 0 to 1)
+ * - u_density (float): Number of rays (min 0, recommended 0 to 1)
+ * - u_spotty (float): Length of the rays (min 0, recommended 0 to 1)
+ * - u_midSize (float): Size of the circular glow shape in the center, needs midIntensity > 0 (min 0, recommended 0 to 10)
+ * - u_midIntensity (float): Brightness/intensity of the central glow, needs midSize > 0 (min 0, recommended 0 to 1)
  * - u_noiseTexture (sampler2D): Pre-computed randomizer source texture
  *
  * Vertex shader outputs (used in fragment shader):
@@ -34,13 +34,13 @@ export const godRaysMeta = {
  * - u_pixelRatio (float): Device pixel ratio
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
- * - u_worldWidth (float): Virtual width of the graphic before it's scaled to fit the canvas
- * - u_worldHeight (float): Virtual height of the graphic before it's scaled to fit the canvas
+ * - u_worldWidth (float): Virtual graphic width before scaling to fit the canvas
+ * - u_worldHeight (float): Virtual graphic height before scaling to fit the canvas
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.01 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  *
  */
 
@@ -104,7 +104,7 @@ void main() {
   float radius = length(shape_uv);
   float spots = 6.5 * abs(u_spotty);
 
-  float intensity = 4. - 3. * clamp(u_intensity, 0., 1.);
+  float intensity = u_intensity <= 1. ? 4. - 3. * u_intensity : 1. / u_intensity;
 
   float midSize = 10. * abs(u_midSize);
   float ms_lo = 0.02 * midSize;

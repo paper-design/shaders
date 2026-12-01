@@ -10,6 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { pulsingBorderDef } from '@/shader-defs/pulsing-border-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -23,37 +24,65 @@ const PulsingBorderWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      roundness: { value: defaults.roundness, min: 0, max: 1, order: 200 },
-      thickness: { value: defaults.thickness, min: 0, max: 1, order: 201 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 202 },
-      aspectRatio: {
-        value: defaults.aspectRatio,
-        options: Object.keys(PulsingBorderAspectRatios) as PulsingBorderAspectRatio[],
-        order: 204,
-      },
-      intensity: { value: defaults.intensity, min: 0, max: 1, order: 205 },
-      bloom: { value: defaults.bloom, min: 0, max: 1, order: 206 },
-      spots: {
-        value: defaults.spots,
-        min: 1,
-        max: pulsingBorderMeta.maxSpots,
-        step: 1,
-        order: 207,
-      },
-      spotSize: { value: defaults.spotSize, min: 0, max: 1, order: 206 },
-      pulse: { value: defaults.pulse, min: 0, max: 1, order: 207 },
-      smoke: { value: defaults.smoke, min: 0, max: 1, order: 208 },
-      smokeSize: { value: defaults.smokeSize, min: 0, max: 1, order: 209 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
-      // margin: { value: defaults.margin, min: 0, max: 1, order: 403 },
-      marginLeft: { value: defaults.marginLeft, min: 0, max: 1, order: 403 },
-      marginRight: { value: defaults.marginRight, min: 0, max: 1, order: 403 },
-      marginTop: { value: defaults.marginTop, min: 0, max: 1, order: 403 },
-      marginBottom: { value: defaults.marginBottom, min: 0, max: 1, order: 403 },
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(pulsingBorderDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(pulsingBorderDef, 'scale', defaults.scale), order: 201 },
+          aspectRatio: {
+            value: defaults.aspectRatio,
+            options: Object.keys(PulsingBorderAspectRatios) as PulsingBorderAspectRatio[],
+            order: 202,
+          },
+          roundness: { ...levaSlider(pulsingBorderDef, 'roundness', defaults.roundness), order: 203 },
+          softness: { ...levaSlider(pulsingBorderDef, 'softness', defaults.softness), order: 204 },
+          thickness: { ...levaSlider(pulsingBorderDef, 'thickness', defaults.thickness), order: 205 },
+          intensity: { ...levaSlider(pulsingBorderDef, 'intensity', defaults.intensity), order: 206 },
+          bloom: { ...levaSlider(pulsingBorderDef, 'bloom', defaults.bloom), order: 207 },
+          spots: {
+            ...levaSlider(pulsingBorderDef, 'spots', defaults.spots),
+            order: 208,
+          },
+          spotSize: { ...levaSlider(pulsingBorderDef, 'spotSize', defaults.spotSize), order: 209 },
+          pulse: { ...levaSlider(pulsingBorderDef, 'pulse', defaults.pulse), order: 210 },
+          smoke: { ...levaSlider(pulsingBorderDef, 'smoke', defaults.smoke), order: 211 },
+          smokeSize: { ...levaSlider(pulsingBorderDef, 'smokeSize', defaults.smokeSize), order: 212 },
+        },
+        { order: 200 }
+      ),
+      Margins: folder(
+        {
+          marginLeft: {
+            ...levaSlider(pulsingBorderDef, 'marginLeft', defaults.marginLeft, { snaps: [0.5] }),
+            order: 213,
+          },
+          marginRight: {
+            ...levaSlider(pulsingBorderDef, 'marginRight', defaults.marginRight, { snaps: [0.5] }),
+            order: 214,
+          },
+          marginTop: {
+            ...levaSlider(pulsingBorderDef, 'marginTop', defaults.marginTop, { snaps: [0.5] }),
+            order: 215,
+          },
+          marginBottom: {
+            ...levaSlider(pulsingBorderDef, 'marginBottom', defaults.marginBottom, {
+              snaps: [0.5],
+            }),
+            order: 216,
+          },
+        },
+        { order: 300 }
+      ),
+      Transform: folder(
+        {
+          rotation: {
+            ...levaSlider(pulsingBorderDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 217,
+          },
+          offsetX: { ...levaSlider(pulsingBorderDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 218 },
+          offsetY: { ...levaSlider(pulsingBorderDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 219 },
+        },
+        { order: 400 }
+      ),
     };
   }, [colors.length]);
 

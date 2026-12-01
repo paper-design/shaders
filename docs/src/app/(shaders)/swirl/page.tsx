@@ -9,6 +9,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { swirlDef } from '@/shader-defs/swirl-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -23,18 +24,31 @@ const SwirlWithControls = () => {
   const [params, setParams] = useControls(() => {
     return {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      bandCount: { value: defaults.bandCount, min: 0, max: 15, step: 1, order: 200 },
-      twist: { value: defaults.twist, min: 0, max: 1, order: 201 },
-      center: { value: defaults.center, min: 0, max: 1, order: 202 },
-      proportion: { value: defaults.proportion, min: 0, max: 1, order: 203 },
-      softness: { value: defaults.softness, min: 0, max: 1, order: 204 },
-      noise: { value: defaults.noise, min: 0, max: 1, order: 205 },
-      noiseFrequency: { value: defaults.noiseFrequency, min: 0, max: 1, order: 206 },
-      speed: { value: defaults.speed, min: 0, max: 2, order: 300 },
-      scale: { value: defaults.scale, min: 0.01, max: 4, order: 301 },
-      rotation: { value: defaults.rotation, min: 0, max: 360, order: 302 },
-      offsetX: { value: defaults.offsetX, min: -1, max: 1, order: 303 },
-      offsetY: { value: defaults.offsetY, min: -1, max: 1, order: 304 },
+      Parameters: folder(
+        {
+          speed: { ...levaSlider(swirlDef, 'speed', defaults.speed, { snaps: [0] }), order: 200 },
+          scale: { ...levaSlider(swirlDef, 'scale', defaults.scale), order: 201 },
+          softness: { ...levaSlider(swirlDef, 'softness', defaults.softness), order: 202 },
+          bandCount: { ...levaSlider(swirlDef, 'bandCount', defaults.bandCount), order: 203 },
+          twist: { ...levaSlider(swirlDef, 'twist', defaults.twist), order: 204 },
+          proportion: { ...levaSlider(swirlDef, 'proportion', defaults.proportion, { snaps: [0.5] }), order: 205 },
+          center: { ...levaSlider(swirlDef, 'center', defaults.center), order: 206 },
+          noise: { ...levaSlider(swirlDef, 'noise', defaults.noise), order: 207 },
+          noiseFrequency: {
+            ...levaSlider(swirlDef, 'noiseFrequency', defaults.noiseFrequency, { snaps: [1] }),
+            order: 208,
+          },
+        },
+        { order: 200 }
+      ),
+      Transform: folder(
+        {
+          offsetX: { ...levaSlider(swirlDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 209 },
+          offsetY: { ...levaSlider(swirlDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 210 },
+          rotation: { ...levaSlider(swirlDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 211 },
+        },
+        { order: 300 }
+      ),
     };
   }, [colors.length]);
 

@@ -17,14 +17,14 @@ export const gemSmokeMeta = {
  * - u_colors (vec4[]): Up to 6 smoke colors in RGBA
  * - u_colorsCount (float): Number of active colors
  * - u_colorBack (vec4): Background color in RGBA
- * - u_innerDistortion (float): Power of smoke distortion inside the input shape, needs innerGlow > 0 (0 to 1)
- * - u_outerDistortion (float): Power of smoke distortion outside the input shape, needs outerGlow > 0 (0 to 1)
- * - u_outerGlow (float): Visibility of smoke shape outside the input shape (0 to 1)
- * - u_innerGlow (float): Visibility of smoke shape inside the input shape (0 to 1)
+ * - u_innerDistortion (float): Power of smoke distortion inside the input shape, defined by the alpha channel, needs innerGlow > 0 (no limits, recommended 0 to 1)
+ * - u_outerDistortion (float): Power of smoke distortion outside the input shape, defined by the alpha channel, needs outerGlow > 0 (no limits, recommended 0 to 1)
+ * - u_outerGlow (float): Visibility of smoke shape out of the input shape, shape defined by alpha channel (min 0, recommended 0 to 1)
+ * - u_innerGlow (float): Visibility of smoke shape inside the input shape, shape defined by alpha channel (min 0, recommended 0 to 1)
  * - u_colorInner (vec4): Additional color inside the input shape, mixing with smoke (RGBA)
- * - u_offset (float): Vertical offset of smoke inside the shape, needs innerGlow > 0 (-1 to 1)
- * - u_angle (float): Smoke direction in degrees (0 to 360)
- * - u_size (float): Size of smoke shape relative to the image box (0 to 1)
+ * - u_offset (float): Vertical offset of smoke inside the shape, needs innerGlow > 0 (no limits, recommended -1 to 1)
+ * - u_angle (float): Smoke direction in degrees
+ * - u_size (float): Size of smoke shape relative to the image box (no limits, recommended 0 to 1)
  * - u_shape (float): Predefined shape mask, needs no image (0 = none, 1 = circle, 2 = daisy, 3 = diamond, 4 = metaballs)
  * - u_isImage (bool): Whether an image mask is provided; when true, u_shape is ignored
  *
@@ -39,13 +39,13 @@ export const gemSmokeMeta = {
  * - u_pixelRatio (float): Device pixel ratio
  * - u_originX (float): Reference point for positioning world width in the canvas (0 to 1)
  * - u_originY (float): Reference point for positioning world height in the canvas (0 to 1)
- * - u_worldWidth (float): Virtual width of the graphic before it's scaled to fit the canvas
- * - u_worldHeight (float): Virtual height of the graphic before it's scaled to fit the canvas
+ * - u_worldWidth (float): Virtual graphic width before scaling to fit the canvas
+ * - u_worldHeight (float): Virtual graphic height before scaling to fit the canvas
  * - u_fit (float): How to fit the rendered shader into the canvas dimensions (0 = none, 1 = contain, 2 = cover)
- * - u_scale (float): Overall zoom level of the graphics (0.1 to 4)
- * - u_rotation (float): Overall rotation angle of the graphics in degrees (0 to 360)
- * - u_offsetX (float): Horizontal offset of the graphics center (-1 to 1)
- * - u_offsetY (float): Vertical offset of the graphics center (-1 to 1)
+ * - u_scale (float): Overall zoom level of the graphics
+ * - u_rotation (float): Overall rotation angle of the graphics in degrees
+ * - u_offsetX (float): Horizontal offset of the graphics center (no limits, recommended -1 to 1)
+ * - u_offsetY (float): Vertical offset of the graphics center (no limits, recommended -1 to 1)
  * - u_imageAspectRatio (float): Aspect ratio of the source image
  *
  */
@@ -199,7 +199,7 @@ void main() {
 // Smoke UV setup
   vec2 smokeUV = v_objectUV;
   smokeUV = rotate(smokeUV, u_angle * PI / 180.);
-  smokeUV *= mix(4., 1., u_size);
+  smokeUV *= u_size <= 1. ? mix(4., 1., u_size) : 1. / u_size;
 
   // Two swirl paths: inner (shape-masked) and outer (free), each with independent distortion
   vec2 innerUV = smokeUV;

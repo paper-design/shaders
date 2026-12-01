@@ -23,18 +23,23 @@ export const grainGradientDef: ShaderDef = {
       description: 'Background color',
     },
     {
+      name: 'shape',
+      type: 'enum',
+      defaultValue: defaultParams.shape,
+      description: 'Shape type',
+      options: ['wave', 'dots', 'truchet', 'corners', 'ripple', 'blob', 'sphere'],
+    },
+    {
       name: 'softness',
       type: 'number',
-      min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.softness,
       description: 'Color transition sharpness (0 = hard edge, 1 = smooth gradient)',
     },
     {
       name: 'intensity',
       type: 'number',
-      min: 0,
-      max: 1,
+      recommendedRange: [0, 1],
       defaultValue: defaultParams.intensity,
       description: 'Distortion between color bands',
     },
@@ -46,13 +51,12 @@ export const grainGradientDef: ShaderDef = {
       defaultValue: defaultParams.noise,
       description: 'Grainy noise overlay',
     },
-    {
-      name: 'shape',
-      type: 'enum',
-      defaultValue: defaultParams.shape,
-      description: 'Shape type',
-      options: ['wave', 'dots', 'truchet', 'corners', 'ripple', 'blob', 'sphere'],
-    },
-    ...animatedCommonParams,
+    ...animatedCommonParams.map((p): typeof p =>
+      p.name === 'speed'
+        ? { ...p, recommendedRange: [0, 10] }
+        : p.name === 'scale'
+          ? { ...p, recommendedRange: [0.01, 4] }
+          : p
+    ),
   ],
 };

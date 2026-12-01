@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { imageDitheringDef } from '@/shader-defs/image-dithering-def';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { originControls, htmlResetFolder, imageInputOnly, useIsHtmlInCanvasPage } from '@/helpers/html-in-canvas-page';
@@ -74,17 +75,25 @@ const ImageDitheringWithControls = () => {
       ])
     );
     return {
-      colorBack: { value: toHsla(defaults.colorBack), order: 100 },
-      colorFront: { value: toHsla(defaults.colorFront), order: 102 },
-      colorHighlight: { value: toHsla(defaults.colorHighlight), order: 103 },
-      originalColors: { value: defaults.originalColors, order: 104 },
-      inverted: { value: defaults.inverted, order: 105 },
-      type: { value: defaults.type, options: Object.keys(DitheringTypes) as DitheringType[], order: 200 },
-      size: { value: defaults.size, min: 0.5, max: 20, order: 201 },
-      colorSteps: { value: defaults.colorSteps, min: 1, max: 7, step: 1, order: 202 },
-      scale: { value: defaults.scale, min: 0.1, max: 4, order: 300, ...imageInputOnly },
-      ...originControls(defaults, 300.1),
-      fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 301, ...imageInputOnly },
+      Colors: folder(
+        {
+          colorBack: { value: toHsla(defaults.colorBack), order: 100 },
+          colorFront: { value: toHsla(defaults.colorFront), order: 101 },
+          colorHighlight: { value: toHsla(defaults.colorHighlight), order: 102 },
+        },
+        { order: 100 }
+      ),
+      Parameters: folder(
+        {
+          scale: { ...levaSlider(imageDitheringDef, 'scale', defaults.scale), order: 200 },
+          type: { value: defaults.type, options: Object.keys(DitheringTypes) as DitheringType[], order: 201 },
+          originalColors: { value: defaults.originalColors, order: 202 },
+          inverted: { value: defaults.inverted, order: 203 },
+          size: { ...levaSlider(imageDitheringDef, 'size', defaults.size, { step: 0.1 }), order: 204 },
+          colorSteps: { ...levaSlider(imageDitheringDef, 'colorSteps', defaults.colorSteps), order: 205 },
+        },
+        { order: 200 }
+      ),
       Image: folder(
         {
           'Upload image': levaImageButton(setImageWithoutStatus),
@@ -93,6 +102,13 @@ const ImageDitheringWithControls = () => {
       ),
       Presets: folder(presets, { order: -1, ...imageInputOnly }),
       Preset: htmlResetFolder(() => setParamsSafe(params, setParams, defaults)),
+      ImageOptions: folder(
+        {
+          fit: { value: defaults.fit, options: ['contain', 'cover'] as ShaderFit[], order: 200 },
+        },
+        { order: 0, ...imageInputOnly }
+      ),
+      Presets: folder(presets, { order: -1 }),
     };
   });
 
