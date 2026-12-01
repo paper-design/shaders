@@ -9,7 +9,7 @@ import { cleanUpLevaParams } from '@/helpers/clean-up-leva-params';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { dotGridDef } from '@/shader-defs/dot-grid-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -33,18 +33,18 @@ const DotGridWithControls = () => {
             options: Object.keys(DotGridShapes) as DotGridShape[],
             order: 200,
           },
-          size: { value: defaults.size, ...levaRange(dotGridDef, 'size', 0.1), order: 201 },
-          gapX: { value: defaults.gapX, ...levaRange(dotGridDef, 'gapX', 1), order: 202 },
-          gapY: { value: defaults.gapY, ...levaRange(dotGridDef, 'gapY', 1), order: 203 },
-          strokeWidth: { value: defaults.strokeWidth, ...levaRange(dotGridDef, 'strokeWidth', 0.1), order: 204 },
-          sizeRange: { value: defaults.sizeRange, ...levaRange(dotGridDef, 'sizeRange'), order: 205 },
-          opacityRange: { value: defaults.opacityRange, ...levaRange(dotGridDef, 'opacityRange'), order: 206 },
+          size: { ...levaSlider(dotGridDef, 'size', defaults.size, { step: 0.1 }), order: 201 },
+          gapX: { ...levaSlider(dotGridDef, 'gapX', defaults.gapX, { step: 1 }), order: 202 },
+          gapY: { ...levaSlider(dotGridDef, 'gapY', defaults.gapY, { step: 1 }), order: 203 },
+          strokeWidth: { ...levaSlider(dotGridDef, 'strokeWidth', defaults.strokeWidth, { step: 0.1 }), order: 204 },
+          sizeRange: { ...levaSlider(dotGridDef, 'sizeRange', defaults.sizeRange), order: 205 },
+          opacityRange: { ...levaSlider(dotGridDef, 'opacityRange', defaults.opacityRange), order: 206 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(dotGridDef, 'rotation', 1), order: 207 },
+          rotation: { ...levaSlider(dotGridDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 207 },
         },
         { order: 300 }
       ),

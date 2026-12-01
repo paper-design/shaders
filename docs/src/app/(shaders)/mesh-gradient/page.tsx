@@ -9,7 +9,7 @@ import { meshGradientMeta } from '@paper-design/shaders';
 import { useColors } from '@/helpers/use-colors';
 import { ShaderDetails } from '@/components/shader-details';
 import { meshGradientDef } from '@/shader-defs/mesh-gradient-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,25 +25,28 @@ const MeshGradientWithControls = () => {
     return {
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(meshGradientDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(meshGradientDef, 'scale'), order: 201 },
-          distortion: { value: defaults.distortion, ...levaRange(meshGradientDef, 'distortion'), order: 202 },
-          swirl: { value: defaults.swirl, ...levaRange(meshGradientDef, 'swirl'), order: 203 },
+          speed: { ...levaSlider(meshGradientDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(meshGradientDef, 'scale', defaults.scale), order: 201 },
+          distortion: { ...levaSlider(meshGradientDef, 'distortion', defaults.distortion), order: 202 },
+          swirl: { ...levaSlider(meshGradientDef, 'swirl', defaults.swirl), order: 203 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, ...levaRange(meshGradientDef, 'grainMixer'), order: 204 },
-          grainOverlay: { value: defaults.grainOverlay, ...levaRange(meshGradientDef, 'grainOverlay'), order: 205 },
+          grainMixer: { ...levaSlider(meshGradientDef, 'grainMixer', defaults.grainMixer), order: 204 },
+          grainOverlay: { ...levaSlider(meshGradientDef, 'grainOverlay', defaults.grainOverlay), order: 205 },
         },
         { order: 300 }
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, ...levaRange(meshGradientDef, 'offsetX'), order: 206 },
-          offsetY: { value: defaults.offsetY, ...levaRange(meshGradientDef, 'offsetY'), order: 207 },
-          rotation: { value: defaults.rotation, ...levaRange(meshGradientDef, 'rotation', 1), order: 208 },
+          offsetX: { ...levaSlider(meshGradientDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 206 },
+          offsetY: { ...levaSlider(meshGradientDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 207 },
+          rotation: {
+            ...levaSlider(meshGradientDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }),
+            order: 208,
+          },
         },
         { order: 400 }
       ),

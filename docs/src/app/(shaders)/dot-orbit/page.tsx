@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { dotOrbitDef } from '@/shader-defs/dot-orbit-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -26,12 +26,12 @@ const DotOrbitWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(dotOrbitDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(dotOrbitDef, 'scale'), order: 201 },
-          size: { value: defaults.size, ...levaRange(dotOrbitDef, 'size'), order: 202 },
-          sizeRange: { value: defaults.sizeRange, ...levaRange(dotOrbitDef, 'sizeRange'), order: 203 },
-          spreading: { value: defaults.spreading, ...levaRange(dotOrbitDef, 'spreading'), order: 204 },
-          stepsPerColor: { value: defaults.stepsPerColor, ...levaRange(dotOrbitDef, 'stepsPerColor'), order: 205 },
+          speed: { ...levaSlider(dotOrbitDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(dotOrbitDef, 'scale', defaults.scale), order: 201 },
+          size: { ...levaSlider(dotOrbitDef, 'size', defaults.size), order: 202 },
+          sizeRange: { ...levaSlider(dotOrbitDef, 'sizeRange', defaults.sizeRange), order: 203 },
+          spreading: { ...levaSlider(dotOrbitDef, 'spreading', defaults.spreading), order: 204 },
+          stepsPerColor: { ...levaSlider(dotOrbitDef, 'stepsPerColor', defaults.stepsPerColor), order: 205 },
         },
         { order: 200 }
       ),

@@ -13,7 +13,7 @@ import { ShaderDetails } from '@/components/shader-details';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 import { gemSmokeDef } from '@/shader-defs/gem-smoke-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { toHsla } from '@/helpers/color-utils';
 import { useColors } from '@/helpers/use-colors';
 
@@ -72,23 +72,21 @@ const GemSmokeWithControls = () => {
       colorInner: { value: toHsla(defaults.colorInner), order: 101 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(gemSmokeDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(gemSmokeDef, 'scale'), order: 201 },
-          size: { value: defaults.size, ...levaRange(gemSmokeDef, 'size'), order: 202 },
+          speed: { ...levaSlider(gemSmokeDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(gemSmokeDef, 'scale', defaults.scale), order: 201 },
+          size: { ...levaSlider(gemSmokeDef, 'size', defaults.size), order: 202 },
           outerDistortion: {
-            value: defaults.outerDistortion,
-            ...levaRange(gemSmokeDef, 'outerDistortion'),
+            ...levaSlider(gemSmokeDef, 'outerDistortion', defaults.outerDistortion),
             order: 203,
           },
           innerDistortion: {
-            value: defaults.innerDistortion,
-            ...levaRange(gemSmokeDef, 'innerDistortion'),
+            ...levaSlider(gemSmokeDef, 'innerDistortion', defaults.innerDistortion),
             order: 204,
           },
-          outerGlow: { value: defaults.outerGlow, ...levaRange(gemSmokeDef, 'outerGlow'), order: 205 },
-          innerGlow: { value: defaults.innerGlow, ...levaRange(gemSmokeDef, 'innerGlow'), order: 206 },
-          offset: { value: defaults.offset, ...levaRange(gemSmokeDef, 'offset'), order: 207 },
-          angle: { value: defaults.angle, ...levaRange(gemSmokeDef, 'angle', 1), order: 208 },
+          outerGlow: { ...levaSlider(gemSmokeDef, 'outerGlow', defaults.outerGlow), order: 205 },
+          innerGlow: { ...levaSlider(gemSmokeDef, 'innerGlow', defaults.innerGlow), order: 206 },
+          offset: { ...levaSlider(gemSmokeDef, 'offset', defaults.offset, { snaps: [0] }), order: 207 },
+          angle: { ...levaSlider(gemSmokeDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 208 },
         },
         { order: 200 }
       ),

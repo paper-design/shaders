@@ -10,7 +10,7 @@ import { DitheringShape, DitheringShapes, DitheringType, DitheringTypes } from '
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { ditheringDef } from '@/shader-defs/dithering-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -34,19 +34,19 @@ const DitheringWithControls = () => {
       ),
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(ditheringDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(ditheringDef, 'scale'), order: 201 },
+          speed: { ...levaSlider(ditheringDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(ditheringDef, 'scale', defaults.scale), order: 201 },
           type: { value: defaults.type, options: Object.keys(DitheringTypes) as DitheringType[], order: 202 },
           shape: { value: defaults.shape, options: Object.keys(DitheringShapes) as DitheringShape[], order: 203 },
-          size: { value: defaults.size, ...levaRange(ditheringDef, 'size', 0.1), order: 204 },
+          size: { ...levaSlider(ditheringDef, 'size', defaults.size, { step: 0.1 }), order: 204 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, ...levaRange(ditheringDef, 'offsetX'), order: 205 },
-          offsetY: { value: defaults.offsetY, ...levaRange(ditheringDef, 'offsetY'), order: 206 },
-          rotation: { value: defaults.rotation, ...levaRange(ditheringDef, 'rotation', 1), order: 207 },
+          offsetX: { ...levaSlider(ditheringDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 205 },
+          offsetY: { ...levaSlider(ditheringDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 206 },
+          rotation: { ...levaSlider(ditheringDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 207 },
         },
         { order: 300 }
       ),

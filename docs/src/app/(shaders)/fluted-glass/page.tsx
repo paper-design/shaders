@@ -12,7 +12,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { flutedGlassDef } from '@/shader-defs/fluted-glass-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -79,7 +79,7 @@ const FlutedGlassWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(flutedGlassDef, 'scale'), order: 200 },
+          scale: { ...levaSlider(flutedGlassDef, 'scale', defaults.scale), order: 200 },
           shape: {
             value: defaults.shape,
             options: Object.keys(GlassGridShapes) as GlassGridShape[],
@@ -90,31 +90,43 @@ const FlutedGlassWithControls = () => {
             options: Object.keys(GlassDistortionShapes) as GlassDistortionShape[],
             order: 202,
           },
-          size: { value: defaults.size, ...levaRange(flutedGlassDef, 'size'), order: 203 },
-          highlights: { value: defaults.highlights, ...levaRange(flutedGlassDef, 'highlights'), order: 204 },
-          shadows: { value: defaults.shadows, ...levaRange(flutedGlassDef, 'shadows'), order: 205 },
-          angle: { value: defaults.angle, ...levaRange(flutedGlassDef, 'angle', 1), order: 206 },
-          distortion: { value: defaults.distortion, ...levaRange(flutedGlassDef, 'distortion'), order: 207 },
-          shift: { value: defaults.shift, ...levaRange(flutedGlassDef, 'shift'), order: 208 },
-          stretch: { value: defaults.stretch, ...levaRange(flutedGlassDef, 'stretch'), order: 209 },
-          blur: { value: defaults.blur, ...levaRange(flutedGlassDef, 'blur'), order: 210 },
-          edges: { value: defaults.edges, ...levaRange(flutedGlassDef, 'edges'), order: 211 },
+          size: { ...levaSlider(flutedGlassDef, 'size', defaults.size), order: 203 },
+          highlights: { ...levaSlider(flutedGlassDef, 'highlights', defaults.highlights), order: 204 },
+          shadows: { ...levaSlider(flutedGlassDef, 'shadows', defaults.shadows), order: 205 },
+          angle: { ...levaSlider(flutedGlassDef, 'angle', defaults.angle, { step: 1, snaps: [0] }), order: 206 },
+          distortion: { ...levaSlider(flutedGlassDef, 'distortion', defaults.distortion), order: 207 },
+          shift: { ...levaSlider(flutedGlassDef, 'shift', defaults.shift, { snaps: [0] }), order: 208 },
+          stretch: { ...levaSlider(flutedGlassDef, 'stretch', defaults.stretch), order: 209 },
+          blur: { ...levaSlider(flutedGlassDef, 'blur', defaults.blur), order: 210 },
+          edges: { ...levaSlider(flutedGlassDef, 'edges', defaults.edges), order: 211 },
         },
         { order: 200 }
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, ...levaRange(flutedGlassDef, 'grainMixer'), order: 212 },
-          grainOverlay: { value: defaults.grainOverlay, ...levaRange(flutedGlassDef, 'grainOverlay'), order: 213 },
+          grainMixer: { ...levaSlider(flutedGlassDef, 'grainMixer', defaults.grainMixer), order: 212 },
+          grainOverlay: { ...levaSlider(flutedGlassDef, 'grainOverlay', defaults.grainOverlay), order: 213 },
         },
         { order: 300 }
       ),
       Margin: folder(
         {
-          marginLeft: { value: defaults.marginLeft, ...levaRange(flutedGlassDef, 'marginLeft'), order: 214 },
-          marginRight: { value: defaults.marginRight, ...levaRange(flutedGlassDef, 'marginRight'), order: 215 },
-          marginTop: { value: defaults.marginTop, ...levaRange(flutedGlassDef, 'marginTop'), order: 216 },
-          marginBottom: { value: defaults.marginBottom, ...levaRange(flutedGlassDef, 'marginBottom'), order: 217 },
+          marginLeft: {
+            ...levaSlider(flutedGlassDef, 'marginLeft', defaults.marginLeft, { snaps: [0.5] }),
+            order: 214,
+          },
+          marginRight: {
+            ...levaSlider(flutedGlassDef, 'marginRight', defaults.marginRight, { snaps: [0.5] }),
+            order: 215,
+          },
+          marginTop: {
+            ...levaSlider(flutedGlassDef, 'marginTop', defaults.marginTop, { snaps: [0.5] }),
+            order: 216,
+          },
+          marginBottom: {
+            ...levaSlider(flutedGlassDef, 'marginBottom', defaults.marginBottom, { snaps: [0.5] }),
+            order: 217,
+          },
         },
         { order: 400 }
       ),

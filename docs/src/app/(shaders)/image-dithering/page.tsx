@@ -11,7 +11,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { imageDitheringDef } from '@/shader-defs/image-dithering-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -78,12 +78,12 @@ const ImageDitheringWithControls = () => {
       ),
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(imageDitheringDef, 'scale'), order: 200 },
+          scale: { ...levaSlider(imageDitheringDef, 'scale', defaults.scale), order: 200 },
           type: { value: defaults.type, options: Object.keys(DitheringTypes) as DitheringType[], order: 201 },
           originalColors: { value: defaults.originalColors, order: 202 },
           inverted: { value: defaults.inverted, order: 203 },
-          size: { value: defaults.size, ...levaRange(imageDitheringDef, 'size', 0.1), order: 204 },
-          colorSteps: { value: defaults.colorSteps, ...levaRange(imageDitheringDef, 'colorSteps'), order: 205 },
+          size: { ...levaSlider(imageDitheringDef, 'size', defaults.size, { step: 0.1 }), order: 204 },
+          colorSteps: { ...levaSlider(imageDitheringDef, 'colorSteps', defaults.colorSteps), order: 205 },
         },
         { order: 200 }
       ),

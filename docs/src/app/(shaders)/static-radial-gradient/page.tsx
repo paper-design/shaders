@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { staticRadialGradientDef } from '@/shader-defs/static-radial-gradient-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -27,34 +27,30 @@ const StaticRadialGradientWithControls = () => {
       colorBack: { value: toHsla(defaults.colorBack), order: 100 },
       Parameters: folder(
         {
-          scale: { value: defaults.scale, ...levaRange(staticRadialGradientDef, 'scale'), order: 200 },
-          radius: { value: defaults.radius, ...levaRange(staticRadialGradientDef, 'radius'), order: 201 },
+          scale: { ...levaSlider(staticRadialGradientDef, 'scale', defaults.scale), order: 200 },
+          radius: { ...levaSlider(staticRadialGradientDef, 'radius', defaults.radius, { snaps: [1] }), order: 201 },
           focalDistance: {
-            value: defaults.focalDistance,
-            ...levaRange(staticRadialGradientDef, 'focalDistance'),
+            ...levaSlider(staticRadialGradientDef, 'focalDistance', defaults.focalDistance, { snaps: [1] }),
             order: 202,
           },
           focalAngle: {
-            value: defaults.focalAngle,
-            ...levaRange(staticRadialGradientDef, 'focalAngle', 1),
+            ...levaSlider(staticRadialGradientDef, 'focalAngle', defaults.focalAngle, { step: 1, snaps: [0] }),
             order: 203,
           },
-          falloff: { value: defaults.falloff, ...levaRange(staticRadialGradientDef, 'falloff'), order: 204 },
-          mixing: { value: defaults.mixing, ...levaRange(staticRadialGradientDef, 'mixing'), order: 205 },
+          falloff: { ...levaSlider(staticRadialGradientDef, 'falloff', defaults.falloff, { snaps: [0] }), order: 204 },
+          mixing: { ...levaSlider(staticRadialGradientDef, 'mixing', defaults.mixing), order: 205 },
         },
         { order: 200 }
       ),
       Distortion: folder(
         {
-          distortion: { value: defaults.distortion, ...levaRange(staticRadialGradientDef, 'distortion'), order: 206 },
+          distortion: { ...levaSlider(staticRadialGradientDef, 'distortion', defaults.distortion), order: 206 },
           distortionShift: {
-            value: defaults.distortionShift,
-            ...levaRange(staticRadialGradientDef, 'distortionShift'),
+            ...levaSlider(staticRadialGradientDef, 'distortionShift', defaults.distortionShift, { snaps: [0] }),
             order: 207,
           },
           distortionFreq: {
-            value: defaults.distortionFreq,
-            ...levaRange(staticRadialGradientDef, 'distortionFreq'),
+            ...levaSlider(staticRadialGradientDef, 'distortionFreq', defaults.distortionFreq),
             order: 208,
           },
         },
@@ -62,10 +58,9 @@ const StaticRadialGradientWithControls = () => {
       ),
       Grain: folder(
         {
-          grainMixer: { value: defaults.grainMixer, ...levaRange(staticRadialGradientDef, 'grainMixer'), order: 209 },
+          grainMixer: { ...levaSlider(staticRadialGradientDef, 'grainMixer', defaults.grainMixer), order: 209 },
           grainOverlay: {
-            value: defaults.grainOverlay,
-            ...levaRange(staticRadialGradientDef, 'grainOverlay'),
+            ...levaSlider(staticRadialGradientDef, 'grainOverlay', defaults.grainOverlay),
             order: 210,
           },
         },
@@ -73,8 +68,8 @@ const StaticRadialGradientWithControls = () => {
       ),
       Transform: folder(
         {
-          offsetX: { value: defaults.offsetX, ...levaRange(staticRadialGradientDef, 'offsetX'), order: 211 },
-          offsetY: { value: defaults.offsetY, ...levaRange(staticRadialGradientDef, 'offsetY'), order: 212 },
+          offsetX: { ...levaSlider(staticRadialGradientDef, 'offsetX', defaults.offsetX, { snaps: [0] }), order: 211 },
+          offsetY: { ...levaSlider(staticRadialGradientDef, 'offsetY', defaults.offsetY, { snaps: [0] }), order: 212 },
         },
         { order: 500 }
       ),

@@ -10,7 +10,7 @@ import { useColors } from '@/helpers/use-colors';
 import { toHsla } from '@/helpers/color-utils';
 import { ShaderDetails } from '@/components/shader-details';
 import { voronoiDef } from '@/shader-defs/voronoi-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -28,18 +28,18 @@ const VoronoiWithControls = () => {
       colorGap: { value: toHsla(defaults.colorGap), order: 101 },
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(voronoiDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(voronoiDef, 'scale'), order: 201 },
-          stepsPerColor: { value: defaults.stepsPerColor, ...levaRange(voronoiDef, 'stepsPerColor'), order: 202 },
-          glow: { value: defaults.glow, ...levaRange(voronoiDef, 'glow'), order: 203 },
-          gap: { value: defaults.gap, ...levaRange(voronoiDef, 'gap'), order: 204 },
-          distortion: { value: defaults.distortion, ...levaRange(voronoiDef, 'distortion'), order: 205 },
+          speed: { ...levaSlider(voronoiDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(voronoiDef, 'scale', defaults.scale), order: 201 },
+          stepsPerColor: { ...levaSlider(voronoiDef, 'stepsPerColor', defaults.stepsPerColor), order: 202 },
+          glow: { ...levaSlider(voronoiDef, 'glow', defaults.glow), order: 203 },
+          gap: { ...levaSlider(voronoiDef, 'gap', defaults.gap), order: 204 },
+          distortion: { ...levaSlider(voronoiDef, 'distortion', defaults.distortion), order: 205 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(voronoiDef, 'rotation', 1), order: 206 },
+          rotation: { ...levaSlider(voronoiDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 206 },
         },
         { order: 300 }
       ),

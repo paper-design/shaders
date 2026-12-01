@@ -9,7 +9,7 @@ import { warpMeta, WarpPatterns } from '@paper-design/shaders';
 import { useColors } from '@/helpers/use-colors';
 import { ShaderDetails } from '@/components/shader-details';
 import { warpDef } from '@/shader-defs/warp-def';
-import { levaRange } from '@/helpers/leva-range';
+import { levaSlider } from '@/helpers/leva-slider';
 import { ShaderContainer } from '@/components/shader-container';
 import { useUrlParams } from '@/helpers/use-url-params';
 
@@ -25,21 +25,21 @@ const WarpWithControls = () => {
     return {
       Parameters: folder(
         {
-          speed: { value: defaults.speed, ...levaRange(warpDef, 'speed'), order: 200 },
-          scale: { value: defaults.scale, ...levaRange(warpDef, 'scale'), order: 201 },
+          speed: { ...levaSlider(warpDef, 'speed', defaults.speed), order: 200 },
+          scale: { ...levaSlider(warpDef, 'scale', defaults.scale), order: 201 },
           shape: { value: defaults.shape, options: Object.keys(WarpPatterns) as WarpPattern[], order: 202 },
-          softness: { value: defaults.softness, ...levaRange(warpDef, 'softness'), order: 203 },
-          proportion: { value: defaults.proportion, ...levaRange(warpDef, 'proportion'), order: 204 },
-          swirl: { value: defaults.swirl, ...levaRange(warpDef, 'swirl'), order: 205 },
-          swirlIterations: { value: defaults.swirlIterations, ...levaRange(warpDef, 'swirlIterations'), order: 206 },
-          distortion: { value: defaults.distortion, ...levaRange(warpDef, 'distortion'), order: 207 },
-          shapeScale: { value: defaults.shapeScale, ...levaRange(warpDef, 'shapeScale'), order: 208 },
+          softness: { ...levaSlider(warpDef, 'softness', defaults.softness), order: 203 },
+          proportion: { ...levaSlider(warpDef, 'proportion', defaults.proportion, { snaps: [0.5] }), order: 204 },
+          swirl: { ...levaSlider(warpDef, 'swirl', defaults.swirl, { snaps: [1] }), order: 205 },
+          swirlIterations: { ...levaSlider(warpDef, 'swirlIterations', defaults.swirlIterations), order: 206 },
+          distortion: { ...levaSlider(warpDef, 'distortion', defaults.distortion, { snaps: [1] }), order: 207 },
+          shapeScale: { ...levaSlider(warpDef, 'shapeScale', defaults.shapeScale, { snaps: [1] }), order: 208 },
         },
         { order: 200 }
       ),
       Transform: folder(
         {
-          rotation: { value: defaults.rotation, ...levaRange(warpDef, 'rotation', 1), order: 209 },
+          rotation: { ...levaSlider(warpDef, 'rotation', defaults.rotation, { step: 1, snaps: [0] }), order: 209 },
         },
         { order: 300 }
       ),
