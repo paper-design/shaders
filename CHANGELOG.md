@@ -1,5 +1,10 @@
 # Paper Shaders
 
+## Version 0.0.84
+
+- **Spiral**
+  - `Droplet` preset adjusted to look like it did before 0.0.83
+
 ## Version 0.0.83
 
 - **General**
