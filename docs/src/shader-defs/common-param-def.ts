@@ -87,6 +87,11 @@ export const commonParams: Record<string, CommonParamDef> = {
     type: 'number',
     description: 'Maximum pixel count that the shader may process',
   },
+  resolutionScale: {
+    name: 'resolutionScale',
+    type: 'number',
+    description: 'Multiplies the resolution (default is 1)',
+  },
 };
 
 export const animatedCommonParams: CommonParamDef[] = [
@@ -105,6 +110,7 @@ export const animatedCommonParams: CommonParamDef[] = [
   commonParams.originY,
   commonParams.minPixelRatio,
   commonParams.maxPixelCount,
+  commonParams.resolutionScale,
 ];
 
 export const staticCommonParams: CommonParamDef[] = [
@@ -121,6 +127,7 @@ export const staticCommonParams: CommonParamDef[] = [
   commonParams.originY,
   commonParams.minPixelRatio,
   commonParams.maxPixelCount,
+  commonParams.resolutionScale,
 ];
 
 export const staticImageCommonParams: CommonParamDef[] = [
@@ -135,6 +142,7 @@ export const staticImageCommonParams: CommonParamDef[] = [
   commonParams.originY,
   commonParams.minPixelRatio,
   commonParams.maxPixelCount,
+  commonParams.resolutionScale,
 ];
 
 export const animatedImageCommonParams: CommonParamDef[] = [
@@ -151,4 +159,5 @@ export const animatedImageCommonParams: CommonParamDef[] = [
   commonParams.originY,
   commonParams.minPixelRatio,
   commonParams.maxPixelCount,
+  commonParams.resolutionScale,
 ];
