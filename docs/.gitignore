@@ -19,6 +19,7 @@
 
 # production
 /build
+/poster.png
 
 # misc
 .DS_Store

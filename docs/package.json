@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "bake:mesh-gradient": "node examples/mesh-gradient-poster/bake.mjs",
     "llms": "bun src/generate-llms-txt.ts",
     "build": "bun llms && next build && shadcn build",
     "start": "next start",
@@ -30,8 +31,10 @@
     "@types/react": "19.1.0",
     "@types/react-dom": "19.1.1",
     "@tailwindcss/postcss": "4.1.12",
+    "esbuild": "^0.24.0",
     "eslint": "9.17.0",
     "eslint-config-next": "15.1.2",
+    "playwright-core": "1.62.0",
     "postcss": "8.4.49",
     "shadcn": "2.4.0-canary.9",
     "tailwindcss": "4.1.12",

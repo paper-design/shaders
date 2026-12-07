@@ -41,6 +41,8 @@ import {MeshGradient, DotOrbit} from '@paper-design/shaders-react';
 // these settings can be configured in code or designed in Paper
 ```
 
+[Bake a MeshGradient frame into a static PNG →](./docs/examples/mesh-gradient-poster/README.md)
+
 ### Goals:
 
 - Give designers a visual way to use common shaders in their designs
