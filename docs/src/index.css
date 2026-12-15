@@ -4,7 +4,7 @@
   --spacing: 1px;
 
   --default-font-family: 'Matter', system-ui, sans-serif;
-  --font-mono: 'Paper Mono', ui-monospace, monospace;
+  --font-mono: ui-monospace, monospace;
 
   --color-*: initial;
   --color-white: white;
@@ -62,13 +62,6 @@
   src: url('https://paper.design/matter.woff2') format('woff2');
 }
 
-@font-face {
-  font-family: 'Paper Mono';
-  font-style: normal;
-  font-display: swap;
-  src: url('https://paper.design/paper-mono-0.100.woff2') format('woff2');
-}
-
 ::selection {
   background-color: var(--color-selection);
 }
@@ -93,7 +86,7 @@
   }
 
   pre {
-    font-family: 'Paper Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
     line-height: 26px;
   }
