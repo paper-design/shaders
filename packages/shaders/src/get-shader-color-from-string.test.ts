@@ -46,6 +46,27 @@ describe('getShaderColorFromString', () => {
     expect(getShaderColorFromString('hsla(0, 100%, 50%, 0.5)')).toEqual([1, 0, 0, 0.5]);
   });
 
+  test('handles decimal rgb and hsl values', () => {
+    expect(getShaderColorFromString('rgb(127.5, 0, 255)')).toEqual([0.5, 0, 1, 1]);
+    expect(getShaderColorFromString('hsl(120.5, 100%, 50%)')[1]).toBe(1);
+    expect(getShaderColorFromString('hsla(0, 100%, 50%, .5)')).toEqual([1, 0, 0, 0.5]);
+  });
+
+  test('handles space separated rgb and hsl with slash alpha', () => {
+    expect(getShaderColorFromString('rgb(255 0 0)')).toEqual([1, 0, 0, 1]);
+    expect(getShaderColorFromString('rgb(255 0 0 / 0.5)')).toEqual([1, 0, 0, 0.5]);
+    expect(getShaderColorFromString('hsl(0deg 100% 50% / 50%)')).toEqual([1, 0, 0, 0.5]);
+  });
+
+  test('handles percentage alpha', () => {
+    expect(getShaderColorFromString('rgba(255, 0, 0, 25%)')).toEqual([1, 0, 0, 0.25]);
+  });
+
+  test('wraps hue values outside 0-360', () => {
+    expect(getShaderColorFromString('hsl(720, 100%, 50%)')).toEqual([1, 0, 0, 1]);
+    expect(getShaderColorFromString('hsl(-240, 100%, 50%)')).toEqual(getShaderColorFromString('hsl(120, 100%, 50%)'));
+  });
+
   // Test edge cases
   test('handles undefined input', () => {
     expect(getShaderColorFromString(undefined)).toEqual([0.5, 0.5, 0.5, 1]);

@@ -69,30 +69,49 @@ function hexToRgba(hex: string): [number, number, number, number] {
   return [r, g, b, a];
 }
 
+// A CSS number: optional sign, digits with an optional fraction, or a bare fraction like .5
+const num = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)';
+// Channel separator (comma or whitespace) and alpha separator (comma or slash)
+const sep = '\\s*[,\\s]\\s*';
+const alphaPart = `(?:\\s*[,/]\\s*(${num})(%?))?`;
+const rgbaRegex = new RegExp(`^rgba?\\s*\\(\\s*(${num})${sep}(${num})${sep}(${num})${alphaPart}\\s*\\)$`, 'i');
+const hslaRegex = new RegExp(
+  `^hsla?\\s*\\(\\s*(${num})(?:deg)?${sep}(${num})%${sep}(${num})%${alphaPart}\\s*\\)$`,
+  'i'
+);
+
+function parseAlpha(value: string | undefined, percent: string | undefined): number {
+  if (value === undefined) return 1;
+  return percent ? parseFloat(value) / 100 : parseFloat(value);
+}
+
 /** Parse RGBA string to RGBA (0 to 1 range), or null if unparseable */
 function parseRgba(rgba: string): [number, number, number, number] | null {
-  // Match both rgb and rgba patterns
-  const match = rgba.match(/^rgba?\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([0-9.]+))?\s*\)$/i);
+  // Accepts rgb(255, 0, 0), rgba(255, 0, 0, 0.5) and rgb(255 0 0 / 50%)
+  const match = rgba.match(rgbaRegex);
   if (!match) return null;
 
   return [
-    parseInt(match[1] ?? '0') / 255,
-    parseInt(match[2] ?? '0') / 255,
-    parseInt(match[3] ?? '0') / 255,
-    match[4] === undefined ? 1 : parseFloat(match[4]),
+    parseFloat(match[1] ?? '0') / 255,
+    parseFloat(match[2] ?? '0') / 255,
+    parseFloat(match[3] ?? '0') / 255,
+    parseAlpha(match[4], match[5]),
   ];
 }
 
 /** Parse HSLA string, or null if unparseable */
 function parseHsla(hsla: string): [number, number, number, number] | null {
-  const match = hsla.match(/^hsla?\s*\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*(?:,\s*([0-9.]+))?\s*\)$/i);
+  // Accepts hsl(210, 50%, 50%), hsla(210.5, 50%, 50%, 0.5) and hsl(210deg 50% 50% / 50%)
+  const match = hsla.match(hslaRegex);
   if (!match) return null;
 
+  const hue = parseFloat(match[1] ?? '0') % 360;
+
   return [
-    parseInt(match[1] ?? '0'),
-    parseInt(match[2] ?? '0'),
-    parseInt(match[3] ?? '0'),
-    match[4] === undefined ? 1 : parseFloat(match[4]),
+    hue < 0 ? hue + 360 : hue,
+    parseFloat(match[2] ?? '0'),
+    parseFloat(match[3] ?? '0'),
+    parseAlpha(match[4], match[5]),
   ];
 }
 
