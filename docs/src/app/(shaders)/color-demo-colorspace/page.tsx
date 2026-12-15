@@ -223,7 +223,7 @@ export default function Page() {
   // Reset to defaults on mount, so that Leva doesn't show values from other
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
-  usePresetHighlight(gradientDemoCSSPresets, params);
+  usePresetHighlight(gradientDemoCSSPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

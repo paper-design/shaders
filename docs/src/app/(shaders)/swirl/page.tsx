@@ -72,7 +72,7 @@ const SwirlWithControls = () => {
   // shaders when navigating (if two shaders have a colorBack param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, swirlDef, setColors);
-  usePresetHighlight(swirlPresets, params);
+  usePresetHighlight(swirlPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

@@ -66,7 +66,7 @@ const WarpWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, warpDef, setColors);
-  usePresetHighlight(warpPresets, params);
+  usePresetHighlight(warpPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

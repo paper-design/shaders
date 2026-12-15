@@ -74,7 +74,7 @@ const GrainGradientWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, grainGradientDef, setColors);
-  usePresetHighlight(grainGradientPresets, params);
+  usePresetHighlight(grainGradientPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

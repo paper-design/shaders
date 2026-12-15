@@ -1,39 +1,55 @@
 import { useEffect } from 'react';
+import { toHsla } from './color-utils';
 
-export const usePresetHighlight = (presets: Record<string, any>[], levaParams: Record<string, any>) => {
+const isColorString = (value: unknown): value is string =>
+  typeof value === 'string' && /^(#|rgba?\(|hsla?\()/i.test(value);
+
+/** Presets store colors as hex while Leva returns hsl strings, so colors are compared in one format */
+const isSameValue = (presetValue: unknown, levaValue: unknown): boolean => {
+  if (Array.isArray(presetValue) && Array.isArray(levaValue)) {
+    return presetValue.length === levaValue.length && presetValue.every((value, i) => isSameValue(value, levaValue[i]));
+  }
+
+  if (isColorString(presetValue) && isColorString(levaValue)) {
+    return toHsla(presetValue) === toHsla(levaValue);
+  }
+
+  return presetValue === levaValue;
+};
+
+/**
+ * Marks the button of the preset that matches the current Leva values with `data-selected-preset`.
+ * Only params that have a Leva control are compared, the same ones a preset button sets,
+ * so pass the colors along with the params on pages that use them.
+ */
+export const usePresetHighlight = (presets: { name: string; params: object }[], levaValues: Record<string, unknown>) => {
+  const selectedPreset = presets.find(({ params }) =>
+    Object.entries(params).every(
+      ([key, value]) => levaValues[key] === undefined || isSameValue(value, levaValues[key])
+    )
+  )?.name;
+
   useEffect(() => {
-    const highlightPreset = () => {
-      const matchingPreset = presets.find((preset) => {
-        // Remove any property that should not be compared for matching
-        const { frame, ...paramsToCompare } = preset.params;
+    const container = document.querySelector('[data-leva-container]');
+    if (!container) {
+      return;
+    }
 
-        return Object.entries(paramsToCompare).every(([key, value]) => {
-          const levaValue = levaParams[key as keyof typeof levaParams];
-          const presetValue =
-            typeof value === 'string' && value.startsWith('hsla') && value.endsWith(', 1)')
-              ? value.replace('hsla', 'hsl').slice(0, -4) + ')'
-              : value;
-
-          return presetValue === levaValue;
-        });
-      });
-
-      presets.forEach((preset, presetIndex) => {
-        const buttons = document.querySelectorAll<HTMLButtonElement>(`#leva__root button`);
-        if (buttons.length > 0) {
-          if (preset === matchingPreset) {
-            buttons[presetIndex].style.backgroundColor = 'var(--leva-colors-elevation3)';
-          } else {
-            buttons[presetIndex].style.backgroundColor = 'var(--leva-colors-elevation1)';
-          }
+    const markSelectedButton = () => {
+      container.querySelectorAll('button').forEach((button) => {
+        const isSelected = button.textContent === selectedPreset;
+        if (button.hasAttribute('data-selected-preset') !== isSelected) {
+          button.toggleAttribute('data-selected-preset', isSelected);
         }
       });
     };
 
-    // Leva takes a little longer to mount on some examples, so buttons are not present at the time of the
-    // first render. Delaying this hook with a timeout to ensure the buttons are present.
-    const timeoutId = setTimeout(highlightPreset, 1);
+    markSelectedButton();
 
-    return () => clearTimeout(timeoutId);
-  }, [levaParams, presets]);
+    // Leva renders its buttons after the page mounts and re-creates them when a folder is toggled
+    const observer = new MutationObserver(markSelectedButton);
+    observer.observe(container, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  }, [selectedPreset]);
 };

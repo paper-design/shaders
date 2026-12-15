@@ -66,7 +66,7 @@ const VoronoiWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, voronoiDef, setColors);
-  usePresetHighlight(voronoiPresets, params);
+  usePresetHighlight(voronoiPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

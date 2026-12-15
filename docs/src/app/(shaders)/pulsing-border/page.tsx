@@ -106,7 +106,7 @@ const PulsingBorderWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, pulsingBorderDef, setColors);
-  usePresetHighlight(pulsingBorderPresets, params);
+  usePresetHighlight(pulsingBorderPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

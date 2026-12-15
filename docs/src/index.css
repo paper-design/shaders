@@ -43,6 +43,7 @@
     --color-leva-separators: light-dark(#e2e1d8, #3c3c3c);
     --color-leva-button: light-dark(#999997, #777775);
     --color-leva-control-pressed: #777775;
+    --color-leva-button-selected: light-dark(#777775, #999997);
   }
 }
 
@@ -64,6 +65,11 @@
 
 ::selection {
   background-color: var(--color-selection);
+}
+
+/* Set by usePresetHighlight. Leva's own button styles are unlayered, so this rule must stay unlayered too */
+[data-leva-container] button[data-selected-preset] {
+  background-color: var(--color-leva-button-selected);
 }
 
 @layer base {
