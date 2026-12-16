@@ -9,6 +9,10 @@ export function colorPropsAreEqual(prevProps: PropsWithColors, nextProps: PropsW
   }
 
   for (const key in prevProps) {
+    if (!Object.prototype.hasOwnProperty.call(nextProps, key)) {
+      return false;
+    }
+
     if (key === 'colors') {
       const prevIsArray = Array.isArray(prevProps.colors);
       const nextIsArray = Array.isArray(nextProps.colors);
