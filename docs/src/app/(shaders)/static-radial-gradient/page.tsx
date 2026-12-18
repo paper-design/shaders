@@ -96,7 +96,7 @@ const StaticRadialGradientWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, staticRadialGradientDef, setColors);
-  usePresetHighlight(staticRadialGradientPresets, params);
+  usePresetHighlight(staticRadialGradientPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

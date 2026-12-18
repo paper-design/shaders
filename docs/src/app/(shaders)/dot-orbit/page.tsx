@@ -58,7 +58,7 @@ const DotOrbitWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, dotOrbitDef, setColors);
-  usePresetHighlight(dotOrbitPresets, params);
+  usePresetHighlight(dotOrbitPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

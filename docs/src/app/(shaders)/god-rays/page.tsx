@@ -70,7 +70,7 @@ const GodRaysWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, godRaysDef, setColors);
-  usePresetHighlight(godRaysPresets, params);
+  usePresetHighlight(godRaysPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

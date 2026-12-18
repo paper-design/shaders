@@ -65,7 +65,7 @@ const SimplexNoiseWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, simplexNoiseDef, setColors);
-  usePresetHighlight(simplexNoisePresets, params);
+  usePresetHighlight(simplexNoisePresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

@@ -152,7 +152,6 @@ function Track({
       </Rail>
       <Scrubber
         ref={scrubberRef}
-        data-outside={value < min || value > max || undefined}
         style={{ left: `calc(${pos} * (100% - ${scrubberWidth}))` }}
       />
     </TrackWrapper>
@@ -210,7 +209,4 @@ const Scrubber = styled('div', {
   'cursor': 'pointer',
   '$active': 'none $accent1',
   '$hover': 'none $accent3',
-  '&[data-outside]': {
-    opacity: 0.5,
-  },
 });

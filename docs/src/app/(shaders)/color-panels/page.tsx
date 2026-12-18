@@ -76,7 +76,7 @@ const ColorPanelsWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, colorPanelsDef, setColors);
-  usePresetHighlight(colorPanelsPresets, params);
+  usePresetHighlight(colorPanelsPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

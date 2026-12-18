@@ -266,8 +266,8 @@
     {
       "name": "static-radial-gradient",
       "type": "registry:component",
-      "title": "Static radial Gradient Example",
-      "description": "Static radial Gradient shader example.",
+      "title": "Static Radial Gradient Example",
+      "description": "Static Radial Gradient shader example.",
       "dependencies": ["@paper-design/shaders-react"],
       "files": [
         {

@@ -65,7 +65,7 @@ const MetaballsWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, metaballsDef, setColors);
-  usePresetHighlight(metaballsPresets, params);
+  usePresetHighlight(metaballsPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

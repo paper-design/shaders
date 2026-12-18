@@ -116,7 +116,7 @@ const HeatmapWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, heatmapDef, setColors);
-  usePresetHighlight(heatmapPresets, params);
+  usePresetHighlight(heatmapPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

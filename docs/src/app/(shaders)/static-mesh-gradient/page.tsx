@@ -79,7 +79,7 @@ const StaticMeshGradientWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, staticMeshGradientDef, setColors);
-  usePresetHighlight(staticMeshGradientPresets, params);
+  usePresetHighlight(staticMeshGradientPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

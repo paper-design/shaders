@@ -19,6 +19,8 @@ Website: ${BASE_URL}
 
 ## Complete Shader Reference
 
+Number ranges: \`min\` and \`max\` are hard limits, \`recommended\` is the range that gives useful results.
+
 ${sortedShaders
   .map((shader) => {
     const shaderPath = `/${shader.name.toLowerCase().replace(/\s+/g, '-')}`;
@@ -34,13 +36,14 @@ ${shader.params
   .map((param) => {
     let paramInfo = `- **${param.name}** (${param.type}): ${param.description}`;
 
-    if (param.min !== undefined || param.max !== undefined) {
-      const range = [];
-      if (param.min !== undefined) range.push(`min: ${param.min}`);
-      if (param.max !== undefined) range.push(`max: ${param.max}`);
-      if (param.step !== undefined) range.push(`step: ${param.step}`);
-      if (range.length > 0) paramInfo += ` [${range.join(', ')}]`;
+    const range = [];
+    if (param.min !== undefined) range.push(`min: ${param.min}`);
+    if (param.max !== undefined) range.push(`max: ${param.max}`);
+    if (param.step !== undefined) range.push(`step: ${param.step}`);
+    if (param.recommendedRange) {
+      range.push(`recommended: ${param.recommendedRange[0]} to ${param.recommendedRange[1]}`);
     }
+    if (range.length > 0) paramInfo += ` [${range.join(', ')}]`;
 
     if (param.options) {
       const options = param.options.map((opt) => (param.type === 'enum' ? `"${opt}"` : opt)).join(', ');

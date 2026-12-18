@@ -71,7 +71,7 @@ const SmokeRingWithControls = () => {
   // shaders when navigating (if two shaders have a colorInner param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, smokeRingDef, setColors);
-  usePresetHighlight(smokeRingPresets, params);
+  usePresetHighlight(smokeRingPresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (

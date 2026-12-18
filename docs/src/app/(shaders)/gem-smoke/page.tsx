@@ -131,7 +131,7 @@ const GemSmokeWithControls = () => {
   // shaders when navigating (if two shaders have a color1 param for example)
   useResetLevaParams(params, setParams, defaults);
   useUrlParams(params, setParams, gemSmokeDef, setColors);
-  usePresetHighlight(gemSmokePresets, params);
+  usePresetHighlight(gemSmokePresets, { colors, ...params });
   cleanUpLevaParams(params);
 
   return (
